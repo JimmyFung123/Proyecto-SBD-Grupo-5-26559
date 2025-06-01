@@ -40,7 +40,28 @@ CREATE TABLE EMPLEADO_MANT_VIG(
 	tipo VARCHAR (13) NOT NULL,
 	CONSTRAINT tipo_empleado CHECK(tipo IN ('VIGILANCIA','MANTENIMIENTO'))
 );
- 
+CREATE TABLE lugar_geografico (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(10) NOT NULL,
+    tipo VARCHAR(3) NOT NULL,
+    continente VARCHAR(2) NOT NULL,
+    id_padre INT,
+	CONSTRAINT fk_padre FOREIGN KEY (id_padre) REFERENCES lugar_geografico(id),
+    CONSTRAINT tipo_lugar CHECK (tipo IN ('P','CIU','EST')),
+    CONSTRAINT continente_lugar CHECK (continente IN ('AM','AF','AS','EU','OC'))
+);
+
+CREATE TABLE museos(
+	id SERIAL PRIMARY KEY,
+	nombre varchar(20) NOT NULL,
+	tipo_institucion varchar(7) NOT NULL,
+	fecha_fundacion DATE NOT NULL,
+	mision varchar(100) NOT NULL,
+	id_lugar INT NOT NULL,
+	CONSTRAINT FK_lugar FOREIGN KEY(id_lugar) REFERENCES lugar_geografico(id),
+	CONSTRAINT tipo_de_institucion CHECK(tipo_institucion IN ('PUBLICA','PRIVADA'))
+); 
+
 --colocar antes MUSEOS
 CREATE TABLE EVENTOS (
 	id SERIAL NOT NULL,
@@ -56,4 +77,109 @@ CREATE TABLE EVENTOS (
 	CONSTRAINT FK_museo FOREIGN KEY (id_museo) REFERENCES MUSEOS (id),
 	CONSTRAINT PK_evento PRIMARY KEY (id_museo, id),
 	CONSTRAINT tipo_evento CHECK (tipo IN ('EVENTO', 'EXPOSICION'))
+);
+
+CREATE TABLE artistas (
+	id SERIAL PRIMARY KEY,
+	p_nombre VARCHAR(10),
+	s_nombre VARCHAR(10),	
+	p_apellido VARCHAR(10),
+	s_apellido VARCHAR(10),	
+	apodo VARCHAR(10),
+	nacimiento DATE,
+	deceso DATE,
+	id_lugar INT,
+	CONSTRAINT FK_lugar FOREIGN KEY(id_lugar) REFERENCES lugar_geografico(id)
+);
+
+CREATE table obras(
+	id SERIAL PRIMARY KEY,
+	nombre VARCHAR(25) NOT NULL,
+	fecha_elaboracion DATE NOT NULL,
+	tipo VARCHAR(9) NOT NULL,
+	tematica VARCHAR(9) NOT NULL,
+	periodo varchar(10),
+	descrip_mov_art_est varchar(100),
+	descrip_material varchar(100),
+	tamano varchar(11) NOT NULL,
+	CONSTRAINT tipo_de_obra CHECK(tipo IN('PINTURA','ESCULTURA'))
+);
+
+CREATE TABLE art_ob(
+	id_artista INT NOT NULL,
+	id_obra INT NOT NULL,
+	CONSTRAINT FK_artista FOREIGN KEY (id_artista) REFERENCES artistas(id),
+	CONSTRAINT FK_obra FOREIGN KEY (id_obra) REFERENCES obras(id),
+	CONSTRAINT PK_art_ob PRIMARY KEY (id_artista, id_obra)
+);
+
+CREATE TABLE historico_historia_museo(
+	id_museo INT NOT NULL,
+	anio DATE NOT NULL UNIQUE,
+	hechos varchar(300) NOT NULL,
+	CONSTRAINT FK_museo FOREIGN KEY(id_museo) REFERENCES museos(id),
+	CONSTRAINT PK_historico_historia_museo PRIMARY KEY(id_museo, anio)
+);
+
+CREATE TABLE estructura_fisica(
+	id_museo INT NOT NULL,
+	id SERIAL NOT NULL,
+	nombre varchar(15) NOT NULL,
+	tipo varchar(8) NOT NULL,
+	descripcion varchar(60),
+	direccion varchar(75),
+	id_padre_museo INT,
+	id_padre_estructura INT, 
+	CONSTRAINT tipo_estructura CHECK (tipo IN('EDIFICIO','PISO','AREA')),
+	CONSTRAINT FK_museo FOREIGN KEY (id_museo) REFERENCES museos(id),
+	CONSTRAINT PK_estructura PRIMARY KEY(id_museo,id),
+	CONSTRAINT FK_padre_museo FOREIGN KEY (id_padre_museo, id_padre_estructura) REFERENCES estructura_fisica(id_museo, id)
+);
+
+CREATE TABLE sala_exp(
+	id_museo INT NOT NULL,
+	id_estructura INT NOT NULL,
+	id SERIAL NOT NULL,
+	nombre varchar(10),
+	descripcion varchar(75),
+	CONSTRAINT FK_estructura FOREIGN KEY (id_museo,id_estructura) REFERENCES estructura_fisica(id_museo,id),
+	CONSTRAINT PK_sala PRIMARY KEY (id_museo,id_estructura,id)
+);
+
+CREATE TABLE historico_cierre(
+	id_museo INT NOT NULL,
+	id_estructura INT NOT NULL,
+	id_sala INT NOT NULL,
+	fecha_inicio DATE NOT NULL,
+	fecha_fin DATE,
+	CONSTRAINT FK_sala FOREIGN KEY(id_museo,id_estructura,id_sala) REFERENCES sala_exp(id_museo,id_estructura,id),
+	CONSTRAINT PK_historico_cierre PRIMARY KEY(id_museo,id_estructura,id_sala,fecha_inicio)
+);
+
+CREATE TABLE estructura_org(
+	id_museo INT NOT NULL,
+	id SERIAL,
+	nombre varchar(15) NOT NULL,
+	tipo varchar(15) NOT NULL,
+	descripcion varchar(200),
+	id_padre_museo INT NOT NULL,
+	id_padre_estructura INT NOT NULL,
+	CONSTRAINT tipo_estructura CHECK(tipo IN('DIRECCION','DEPARTAMENTO','SECCION','SUBDEPARTAMENTO','SUBSECCION')),
+	CONSTRAINT FK_museo FOREIGN KEY (id_museo) REFERENCES museos(id),
+	CONSTRAINT PK_estructura_org PRIMARY KEY (id_museo, id),
+	CONSTRAINT FK_padre FOREIGN KEY (id_padre_museo,id_padre_estructura) REFERENCES estructura_org(id_museo,id)
+);
+
+-- Colocar antes empleado profesional
+CREATE TABLE historico_empleado(
+	id_museo INT NOT NULL,
+	id_estructura_org INT NOT NULL,
+	id_empleado INT NOT NULL,
+	fecha_inicio DATE NOT NULL,
+	cargo varchar(13),
+	fecha_fin DATE,
+	CONSTRAINT tipo_cargo CHECK(cargo IN('DIRECTOR','CURADOR','RESTAURADOR','ADMINISTRADOR')),
+	CONSTRAINT FK_estructura_org FOREIGN KEY(id_museo,id_estructura_org) REFERENCES estructura_org(id_museo,id),
+	CONSTRAINT FK_empleado FOREIGN KEY(id_empleado) REFERENCES EMPLEADO_PROFESIONAL(id),
+	CONSTRAINT PK_historico_empleado PRIMARY KEY(id_museo,id_estructura_org,id_empleado,fecha_inicio)	
 );
