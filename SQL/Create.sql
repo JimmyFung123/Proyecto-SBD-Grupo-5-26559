@@ -46,9 +46,9 @@ CREATE TABLE EMPLEADO_MANT_VIG(
 );
 CREATE TABLE lugar_geografico (
     id SERIAL PRIMARY KEY,
-    nombre VARCHAR(10) NOT NULL,
+    nombre VARCHAR(15) NOT NULL,
     tipo VARCHAR(3) NOT NULL,
-    continente VARCHAR(2) NOT NULL,
+    continente VARCHAR(2),
     id_padre INT,
 	CONSTRAINT fk_padre FOREIGN KEY (id_padre) REFERENCES lugar_geografico(id),
     CONSTRAINT tipo_lugar CHECK (tipo IN ('P','CIU','EST')),
@@ -57,10 +57,10 @@ CREATE TABLE lugar_geografico (
 
 CREATE TABLE museos(
 	id SERIAL PRIMARY KEY,
-	nombre varchar(20) NOT NULL,
+	nombre varchar(50) NOT NULL,
 	tipo_institucion varchar(7) NOT NULL,
 	fecha_fundacion DATE NOT NULL,
-	mision varchar(100) NOT NULL,
+	mision varchar(200) NOT NULL,
 	id_lugar INT NOT NULL,
 	CONSTRAINT FK_lugar FOREIGN KEY(id_lugar) REFERENCES lugar_geografico(id),
 	CONSTRAINT tipo_de_institucion CHECK(tipo_institucion IN ('PUBLICA','PRIVADA'))
