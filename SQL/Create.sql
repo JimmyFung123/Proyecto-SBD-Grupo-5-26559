@@ -200,10 +200,7 @@ CREATE TABLE colecciones(
     descripcion varchar(500) not null,
     palabra_clave varchar(20) not null,
     orden_recorrido numeric(4) not null,
-    constraint FK_id_museo Foreign Key
-        references museos(id),
-    constraint FK_id_estructura_org Foreign Key
-        references estructura_org(id),
+	constraint FK_id_estructura_org Foreign Key(id_museo,id_estructura_org) references estructura_org(id_museo,id),
     constraint PK_colecciones Primary Key(id_museo,id_estructura_org,id) 
 );
 
@@ -215,20 +212,6 @@ CREATE TABLE historico_cierre(
 	fecha_fin DATE,
 	CONSTRAINT FK_sala FOREIGN KEY(id_museo,id_estructura,id_sala) REFERENCES sala_exp(id_museo,id_estructura,id),
 	CONSTRAINT PK_historico_cierre PRIMARY KEY(id_museo,id_estructura,id_sala,fecha_inicio)
-);
-CREATE TABLE programa_mantenimiento(
-    idcatmuseo integer not null,
-    id_obra integer not null,
-    id serial constraint not null,
-    actividad varchar(100) not null,
-    frecuencia varchar(100) not null,
-    tipo_responsable varchar(30) not null,
-    constraint check_tip_respons check(tipo_responsable in('CURADOR','RESTAURADOR')),
-    constraint FK_idcatmuseo Foreign Key(idcatmuseo)
-        references historico_obras_mov(idcatmuseo),
-    constraint FK_id_obra Foreign Key(id_obra)
-        references obras(id),
-    constraint PK_programa Primary Key(idcatmuseo,id_obra,id)
 );
 
 CREATE TABLE ACT_MANTENIMIENTO( id SERIAL NOT NULL, 
@@ -283,4 +266,41 @@ CREATE TABLE COL_SAL(
 	CONSTRAINT FK_sala FOREIGN KEY (id_museo, id_estructura_fisica, id_sala) REFERENCES SALA_EXP (id_museo,id_estructura_fisica,id),
 	CONSTRAINT FK_coleccion FOREIGN KEY (id_museo, id_estructura_org, id_coleccion) REFERENCES COLECCIONES (id_museo,id_estructura_org,id),
 	CONSTRAINT PK_col_sal PRIMARY KEY(id_museo1,id_estructura_org,id_coleccion,id_museo2, id_estructura_fisica,id_sala)
+);
+
+CREATE TABLE historico_obras_mov(
+    id_obra INTEGER NOT NULL,
+    idcatmuseo SERIAL NOT NULL,
+    fecha_adquisicion date NOT NULL,
+    fecha_fin date,
+    tipo_llegada varchar(50) NOT NULL,
+    destacadas varchar(20) NOT NULL,
+    orden_recorrido numeric(4),
+    valor_monetario numeric(10) NOT NULL,
+    id_emp_pro INTEGER NOT NULL,
+    id_museo INTEGER NOT NULL,
+    id_estructura_org INTEGER NOT NULL,
+    id_coleccion INTEGER NOT NULL,
+    id_mueso INTEGER NOT NULL,
+    id_estructura_fis INTEGER NOT NULL,
+    id_sala_expo INTEGER NOT NULL,
+    constraint check_tipo_llegada CHECK(tipo_llegada in('COMPRADA','DONADA','COMPRADA A OTRO MUSEO','DONADO POR OTRO MUSEO')),
+    constraint check_destacadas CHECK(destacadas in('SI','NO')),
+    constraint PK_obra PRIMARY KEY(id_obra),
+    constraint FK_Obra FOREIGN KEY(id_obra) REFERENCES obras(id),
+    constraint FK_emp  FOREIGN KEY(id_emp_pro) REFERENCES EMPLEADO_PROFESIONAL(id),
+    constraint FK_coleccion FOREIGN KEY(id_museo,id_estructura_org,id_coleccion) REFERENCES colecciones(id_museo,id_estructura_org,id),
+    constraint FK_sala_exp FOREIGN KEY(id_mueso,id_estructura_fis,id_sala_expo) REFERENCES sala_exp(id_museo,id_estructura_fisica,id)
+);
+
+CREATE TABLE programa_mantenimiento(
+    id_obra integer not null,
+	idcatmuseo integer not null,
+    id serial constraint not null,
+    actividad varchar(100) not null,
+    frecuencia varchar(100) not null,
+    tipo_responsable varchar(30) not null,
+    constraint check_tip_respons check(tipo_responsable in('CURADOR','RESTAURADOR')),
+    constraint FK_id_obra Foreign Key(id_obra,idcatmuseo) references historico_obras_mov(id_obra,id), 
+    constraint PK_programa Primary Key(idcatmuseo,id_obra,id)
 );
