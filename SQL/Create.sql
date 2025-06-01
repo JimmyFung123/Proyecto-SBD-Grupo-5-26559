@@ -1,0 +1,59 @@
+CREATE TABLE EMPLEADO_PROFESIONAL(
+	id SERIAL PRIMARY KEY,
+	doc_identidad VARCHAR(15) NOT NULL UNIQUE,
+	primer_nombre VARCHAR(15) NOT NULL,
+	primer_apellido VARCHAR(15) NOT NULL,
+	segundo_apellido VARCHAR (15) NOT NULL,
+	nacimiento DATE NOT NULL,
+	numerotlf VARCHAR (15) NOT NULL,
+	segundo_nombre VARCHAR(15)
+);
+
+CREATE TABLE FORMACION_PROFESIONAL(
+	id SERIAL NOT NULL,
+	id_empleado INT NOT NULL,
+	titulo VARCHAR(20) NOT NULL,
+	fecha DATE NOT NULL,
+	descripcion_esp VARCHAR(100) NOT NULL,
+	CONSTRAINT FK_empleado FOREIGN KEY (id_empleado) REFERENCES EMPLEADO_PROFESIONAL(id),
+	CONSTRAINT PK_formacion PRIMARY KEY (id_empleado,id)
+);
+
+CREATE TABLE IDIOMAS(
+	id SERIAL PRIMARY KEY,
+	nombre VARCHAR(15) NOT NULL UNIQUE
+);
+
+CREATE TABLE E_I(
+	id_empleado INT NOT NULL,
+	id_idioma INT NOT NULL,
+	CONSTRAINT FK_emp FOREIGN KEY (id_empleado) REFERENCES EMPLEADO_PROFESIONAL (id),
+	CONSTRAINT FK_idioma FOREIGN KEY (id_idioma) REFERENCES IDIOMAS (id),
+	CONSTRAINT PK_E_I PRIMARY KEY (id_empleado,id_idioma)
+);
+
+CREATE TABLE EMPLEADO_MANT_VIG(
+	id SERIAL PRIMARY KEY,
+	doc_identidad VARCHAR(15) NOT NULL UNIQUE,
+	nombre VARCHAR(30) NOT NULL,
+	apellido VARCHAR(30) NOT NULL,
+	tipo VARCHAR (13) NOT NULL,
+	CONSTRAINT tipo_empleado CHECK(tipo IN ('VIGILANCIA','MANTENIMIENTO'))
+);
+ 
+--colocar antes MUSEOS
+CREATE TABLE EVENTOS (
+	id SERIAL NOT NULL,
+	id_museo INT NOT NULL,
+	fecha_inicio DATE NOT NULL,
+	fecha_fin DATE NOT NULL,
+	nombre VARCHAR(20) NOT NULL,
+	tipo VARCHAR(10) NOT NULL,
+	descripcion VARCHAR(100) NOT NULL,
+	costo_dolares NUMERIC (3,2),
+	cantidad_visitantes NUMERIC (4,0),
+	institucion_educacional VARCHAR (30),
+	CONSTRAINT FK_museo FOREIGN KEY (id_museo) REFERENCES MUSEOS (id),
+	CONSTRAINT PK_evento PRIMARY KEY (id_museo, id),
+	CONSTRAINT tipo_evento CHECK (tipo IN ('EVENTO', 'EXPOSICION'))
+);
