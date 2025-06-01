@@ -277,7 +277,7 @@ CREATE TABLE COL_SAL(
 	id_estructura_org INT NOT NULL,
 	id_coleccion INT NOT NULL,
 	id_museo INT NOT NULL,
-	id_estructura_fisica NOT NULL,
+	id_estructura_fisica INT NOT NULL,
 	id_sala INT NOT NULL,
 	orden NUMERIC (2,0) NOT NULL,
 	CONSTRAINT FK_sala FOREIGN KEY (id_museo, id_estructura_fisica, id_sala) REFERENCES SALA_EXP (id_museo,id_estructura_fisica,id),
