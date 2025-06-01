@@ -1,6 +1,22 @@
 INSERT INTO lugar_geografico (nombre, tipo,continente) VALUES ('ARGENTINA','P','AM');
+INSERT INTO lugar_geografico(nombre,tipo,continente)VALUES('ALEMANIA','P','EU');
 INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('CIUDAD AUTONOMA','EST',1);
+INSERT INTO lugar_geografico(nombre,tipo,continente,id_padre)VALUES('BUNDESLAND','EST','EU',2);
 INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('BUENOS AIRES','CIU',2);
+INSERT INTO lugar_geografico(nombre,tipo,continente,id_padre)VALUES('DUSSELDORF','CIU','EU',4);
+INSERT INTO lugar_geografico(nombre,tipo,continente,id_padre)VALUES('FRANCFORT DEL MENO','CIU','EU',4);
+
 
 INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DE BELLAS ARTES','PUBLICA','16-07-1895','La misión principal del MNBA se centra en la conservación, exhibición, investigación y difusión del arte y conocimiento cultural.',3);
 INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO DE ARTE MODERNO DE BUENOS AIRES','PUBLICA','11-04-1956','El MAMBA busca ser un centro de referencia para el arte de nuestro tiempo, impulsando la experimentación, el diálogo y el acceso a las prácticas artísticas más relevantes.',3);
+INSERT INTO museos(nombre,tipo_institucion,fecha_fundacion,mision,id_lugar)VALUES('MUSEUM KUNSPALAST','PUBLICA','1913','Preservar, investigar y hacer accesible el arte europeo desde el siglo XIV hasta la actualidad, fomentando la educación y el diálogo intercultural.',6);
+INSERT INTO museos(nombre,tipo_institucion,fecha_fundacion,mision,id_lugar)VALUES('STADEL MUSEUM','PUBLICA','1815','Ser un espacio interdisciplinario que integra artes visuales, música y teatro, reflejando la diversidad cultural de Renania.',7);
+
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('C01X23456','Franz','Muller','Bergow','05-03-1990','+4915112345678');
+
+INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(1,'Artes','23-06-2008','Especializado en reconstruccion de pinturas');
+
+INSERT INTO IDIOMAS(nombre)VALUES('ALEMAN');
+INSERT INTO IDIOMAS(nombre)VALUES('ESPAÑOL');
+
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(1,1);
