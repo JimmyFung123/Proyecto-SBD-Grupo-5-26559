@@ -46,7 +46,7 @@ CREATE TABLE EMPLEADO_MANT_VIG(
 );
 CREATE TABLE lugar_geografico (
     id SERIAL PRIMARY KEY,
-    nombre VARCHAR(15) NOT NULL,
+    nombre VARCHAR(25) NOT NULL,
     tipo VARCHAR(3) NOT NULL,
     continente VARCHAR(2),
     id_padre INT,
