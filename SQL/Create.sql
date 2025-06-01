@@ -244,7 +244,6 @@ CREATE TABLE ACT_MANTENIMIENTO( id SERIAL NOT NULL,
     CONSTRAINT PK_act PRIMARY KEY (id_programa,id,id_obra,idcatmuseo) 
 );
 
--- Colocar antes empleado profesional
 CREATE TABLE historico_empleado(
 	id_museo INT NOT NULL,
 	id_estructura_org INT NOT NULL,
