@@ -62,7 +62,6 @@ CREATE TABLE museos(
 	CONSTRAINT tipo_de_institucion CHECK(tipo_institucion IN ('PUBLICA','PRIVADA'))
 ); 
 
---colocar antes MUSEOS
 CREATE TABLE EVENTOS (
 	id SERIAL NOT NULL,
 	id_museo INT NOT NULL,
@@ -214,7 +213,8 @@ CREATE TABLE historico_cierre(
 	CONSTRAINT PK_historico_cierre PRIMARY KEY(id_museo,id_estructura,id_sala,fecha_inicio)
 );
 
-CREATE TABLE ACT_MANTENIMIENTO( id SERIAL NOT NULL, 
+CREATE TABLE ACT_MANTENIMIENTO( 
+    id SERIAL NOT NULL, 
     id_programa INT NOT NULL, 
     id_obra INT NOT NULL, 
     id_empleado INT NOT NULL, 
