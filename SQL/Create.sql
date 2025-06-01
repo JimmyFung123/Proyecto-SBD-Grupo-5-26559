@@ -296,7 +296,7 @@ CREATE TABLE historico_obras_mov(
 CREATE TABLE programa_mantenimiento(
     id_obra integer not null,
 	idcatmuseo integer not null,
-    id serial constraint not null,
+    id serial not null,
     actividad varchar(100) not null,
     frecuencia varchar(100) not null,
     tipo_responsable varchar(30) not null,
