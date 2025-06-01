@@ -79,28 +79,6 @@ CREATE TABLE EVENTOS (
 	CONSTRAINT tipo_evento CHECK (tipo IN ('EVENTO', 'EXPOSICION'))
 );
 
-CREATE TABLE tipo_tickets(
-    id_museo integer NOT NULL,
-    fecha_inicio date NOT NULL,
-    fecha_fin date,
-    precio_dolares numeric(8,2)NOT NULL,
-    tipo varchar(20) NOT NULL,
-    constraint check_tipo CHECK(tipo in ('ADULTO','INFANTE','ESTUDIANTE','TERCERA EDAD')),
-    constraint FK_museo Foreign Key(id_museo) references museos(id),
-    constraint PK_museo Primary Key(id_museo,fecha_inicio)
-);
-
-CREATE TABLE tickets(
-    id_museo integer not null, 
-    id serial not null,
-    fecha_hora_emision date not null, 
-    monto_dolares numeric(8,2) not null,
-    tipo varchar(20) not null, 
-    constraint check_tipo check(tipo in ('ADULTO','INFANTE','ESTUDIANTE','TERCERA EDAD')),
-    constraint FK_museo Foreign Key (id_museo) references museos(id),
-    constraint PK_museo Primary Key(id_museo,id)
-);
-
 CREATE TABLE artistas (
 	id SERIAL PRIMARY KEY,
 	p_nombre VARCHAR(10),
@@ -135,16 +113,6 @@ CREATE TABLE art_ob(
 	CONSTRAINT PK_art_ob PRIMARY KEY (id_artista, id_obra)
 );
 
-CREATE TABLE dia_horario(
-    id_museo integer not null,
-    dia date not null,
-    hora_apertura date not null,
-    hora_cierre date not null,
-    constraint FK_id_museo Foreign Key(id_museo)
-        references museos(id),
-    constraint PK_dia_horario Primary Key(id_museo,dia)
-);
-
 CREATE TABLE historico_historia_museo(
 	id_museo INT NOT NULL,
 	anio DATE NOT NULL UNIQUE,
@@ -170,11 +138,11 @@ CREATE TABLE estructura_fisica(
 
 CREATE TABLE sala_exp(
 	id_museo INT NOT NULL,
-	id_estructura INT NOT NULL,
+	id_estructura_fisica INT NOT NULL,
 	id SERIAL NOT NULL,
 	nombre varchar(10),
 	descripcion varchar(75),
-	CONSTRAINT FK_estructura FOREIGN KEY (id_museo,id_estructura) REFERENCES estructura_fisica(id_museo,id),
+	CONSTRAINT FK_estructura FOREIGN KEY (id_museo,id_estructura_fisica) REFERENCES estructura_fisica(id_museo,id),
 	CONSTRAINT PK_sala PRIMARY KEY (id_museo,id_estructura,id)
 );
 
@@ -202,22 +170,6 @@ CREATE TABLE estructura_org(
 	CONSTRAINT FK_padre FOREIGN KEY (id_padre_museo,id_padre_estructura) REFERENCES estructura_org(id_museo,id)
 );
 
-CREATE TABLE colecciones(
-    id_museo integer not null,
-    id_estructura_org integer not null,
-    id serial not null,
-    nombre varchar(50) not null,
-    descripcion varchar(500) not null,
-    palabra_clave varchar(20) not null,
-    orden_recorrido numeric(4) not null,
-    constraint FK_id_museo Foreign Key
-        references museos(id),
-    constraint FK_id_estructura_org Foreign Key
-        references estructura_org(id),
-    constraint PK_colecciones Primary Key(id_museo,id_estructura_org,id) 
-);
-
-
 -- Colocar antes empleado profesional
 CREATE TABLE historico_empleado(
 	id_museo INT NOT NULL,
@@ -231,18 +183,28 @@ CREATE TABLE historico_empleado(
 	CONSTRAINT FK_empleado FOREIGN KEY(id_empleado) REFERENCES EMPLEADO_PROFESIONAL(id),
 	CONSTRAINT PK_historico_empleado PRIMARY KEY(id_museo,id_estructura_org,id_empleado,fecha_inicio)	
 );
+CREATE TABLE ASIGNACION_MENSUAL(
+	mes_anio DATE NOT NULL,
+	id_empleado INT NOT NULL,
+	id_museo INT NOT NULL,
+	id_estructura_fisica INT NOT NULL,
+	turno VARCHAR (10) NOT NULL,
+	CONSTRAINT FK_empleado FOREIGN KEY (id_empleado) REFERENCES EMPLEADO_MANT_VIG (id),
+	CONSTRAINT FK_estructura FOREIGN KEY (id_estructura_fisica,id_museo) REFERENCES ESTRUCTURA_FISICA (id,id_museo),
+	CONSTRAINT PK_asignacion PRIMARY KEY (id_museo, mes_ano, id_empleado, id_estructura_fisica),
+	CONSTRAINT tipo_turno CHECK (turno IN ('MATUTINO','NOCTURNO','VESPERTINO'))
+);
 
-CREATE TABLE programa_mantenimiento(
-    idcatmuseo integer not null,
-    id_obra integer not null,
-    id serial constraint not null,
-    actividad varchar(100) not null,
-    frecuencia varchar(100) not null,
-    tipo_responsable varchar(30) not null,
-    constraint check_tip_respons check(tipo_responsable in('CURADOR','RESTAURADOR')),
-    constraint FK_idcatmuseo Foreign Key(idcatmuseo)
-        references historico_obras_mov(idcatmuseo),
-    constraint FK_id_obra Foreign Key(id_obra)
-        references obras(id),
-    constraint PK_programa Primary Key(idcatmuseo,id_obra,id)
+CREATE TABLE COL_SAL(
+	id_museo1 INT NOT NULL,
+	id_museo2 INT NOT NULL,
+	id_estructura_org INT NOT NULL,
+	id_coleccion INT NOT NULL,
+	id_museo INT NOT NULL,
+	id_estructura_fisica NOT NULL,
+	id_sala INT NOT NULL,
+	orden NUMERIC (2,0) NOT NULL,
+	CONSTRAINT FK_sala FOREIGN KEY (id_museo, id_estructura_fisica, id_sala) REFERENCES SALA_EXP (id_museo,id_estructura_fisica,id),
+	CONSTRAINT FK_coleccion FOREIGN KEY (id_museo, id_estructura_org, id_coleccion) REFERENCES COLECCIONES (id_museo,id_estructura_org,id),
+	CONSTRAINT PK_col_sal PRIMARY KEY(id_museo1,id_estructura_org,id_coleccion,id_museo2, id_estructura_fisica,id_sala)
 );
