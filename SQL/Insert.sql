@@ -72,7 +72,7 @@ INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id
 
 --obras CORREN
 INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('EL NACIMIENTO DE LA VIRGEN', '01-01-1685','PINTURA','RELIGIOSA','Arte Siglo XII al Siglo XVIII','ESCUELA ESPAÑOLA S.XVII CON ESTILO BARROCO','SOBRE TELA AL ÓLEO', 'LARGO X ANCHO:50.5 X 64.5 CM');
-
+INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('LA FLAGELACION', '01-01-1600','PINTURA','RELIGIOSA','ARTE SIGLO XII AL SIGLO XVIII','ESCUELA ITALIANA DEL SIGLO XVI CON ESTILO MANIERISMO','SOBRE PAPEL SOBRE CARTON CON TINTA MARRÓN Y PLUMA', 'LARGO X ANCHO:28.8 X 23.8 CM');
 
 --empleado_mant_vig
 INSERT into empleado_mant_vig(doc_identidad, nombre, apellido, tipo) VALUES ('3947','JUAN','GARCIA','VIGILANCIA');
