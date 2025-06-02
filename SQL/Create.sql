@@ -159,7 +159,7 @@ CREATE TABLE historico_historia_museo(
 CREATE TABLE estructura_fisica(
 	id_museo INT NOT NULL,
 	id SERIAL NOT NULL,
-	nombre varchar(15) NOT NULL,
+	nombre varchar(30) NOT NULL,
 	tipo varchar(8) NOT NULL,
 	descripcion varchar(60),
 	direccion varchar(75),
