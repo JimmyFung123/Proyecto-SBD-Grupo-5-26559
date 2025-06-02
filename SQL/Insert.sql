@@ -21,7 +21,7 @@ INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) 
 INSERT INTO museos(nombre,tipo_institucion,fecha_fundacion,mision,id_lugar)VALUES('MUSEUM KUNSPALAST','PUBLICA','12-10-1913','PRESERVAR, INVESTIGAR Y HACER ACCESIBLE EL ARTE EUROPEO DESDE EL SIGLO XIV HASTA LA ACTUALIDAD, FOMENTANDO LA EDUCACIÓN Y EL DIÁLOGO INTERCULTURAL.',8);
 INSERT INTO museos(nombre,tipo_institucion,fecha_fundacion,mision,id_lugar)VALUES('STADEL MUSEUM','PUBLICA','15-03-1815','SER UN ESPACIO INTERDISCIPLINARIO QUE INTEGRA ARTES VISUALES, MÚSICA Y TEATRO, REFLEJANDO LA DIVERSIDAD CULTURAL DE RENANIA.',9);
 INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES('MUSÉE NATIONAL DES ARTE ASIATIQUES - GUIMET','PUBLICA','01-01-1889','PROMOVER EL CONOCIMIENTO Y APRECIACION DE LAS CULTURAS ASIATICAS A TRAVÉS DE SUS EXPOSICIONES Y ACTIVIDADES EDUCATIVAS.',11);
-INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES(' MUSÉE CARNAVALET – HISTOIRE DE PARIS','PUBLICA','25-02-1880','PRESERVAR Y COMPARTIR LA HISTORIA DE PARIS DESDE LA PREHISTORIA HASTA LA ACTUALIDAD.',11);
+INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES('MUSÉE CARNAVALET – HISTOIRE DE PARIS','PUBLICA','25-02-1880','PRESERVAR Y COMPARTIR LA HISTORIA DE PARIS DESDE LA PREHISTORIA HASTA LA ACTUALIDAD.',11);
 INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES ('MUSEO PICASSO MALAGA', 'PUBLICA','27-10-2003','EXHIBIR EL ARTE DE PICASSO CON SU CIUDAD',15);
 INSERT INTO museos(nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DART DE CATALUNYA', 'PUBLICA','11-11-1934', 'SER ESPACIO DE CONOCIMIENTO, DEBATE, VINCULO SOCIAL Y PARTICIPACION PARA EL SERVICIO PUBLICO',13);
 
@@ -59,11 +59,41 @@ INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(1,'06-06-2
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(1,'07-06-2025','10:00:00','19:30:00');
 
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(2,'01-06-2025','11:00:00','20:00:00');
-INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(2,'03-06-2025','11:00:00','19:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(2,'02-06-2025','11:00:00','19:00:00');
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(2,'04-06-2025','11:00:00','19:00:00');
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(2,'05-06-2025','11:00:00','19:00:00');
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(2,'06-06-2025','11:00:00','19:00:00');
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(2,'07-06-2025','11:00:00','20:00:00');
+
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(5,'01-06-2025','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(5,'02-06-2025','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(5,'04-06-2025','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(5,'05-06-2025','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(5,'06-06-2025','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(5,'07-06-2025','10:00:00','18:00:00');
+
+
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(6,'01-06-2025','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(6,'03-06-2025','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(6,'04-06-2025','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(6,'05-06-2025','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(6,'06-06-2025','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(6,'07-06-2025','10:00:00','18:00:00');
+
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(7,'01-06-2025','10:00:00','19:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(7,'02-06-2025','10:00:00','19:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(7,'03-06-2025','10:00:00','19:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(7,'04-06-2025','10:00:00','19:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(7,'05-06-2025','10:00:00','19:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(7,'06-06-2025','10:00:00','19:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(7,'07-06-2025','10:00:00','19:00:00');
+
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(8,'01-06-2025','10:00:00','15:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(8,'03-06-2025','10:00:00','20:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(8,'04-06-2025','10:00:00','20:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(8,'05-06-2025','10:00:00','20:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(8,'06-06-2025','10:00:00','20:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(8,'07-06-2025','10:00:00','20:00:00');
 --estructura fisica
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion) VALUES(3,'EDIFICIO KUNSTPALAST','EDIFICIO','COMPLEJO ARQUITECTÓNICO EHRENHOF (2001)','EHRENHOF 4-5, 40479 DÜSSELDORF');
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PLANTA BAJA','PISO','COLECCIÓN PERMANENTE Y RECEPCIÓN',3,1);
