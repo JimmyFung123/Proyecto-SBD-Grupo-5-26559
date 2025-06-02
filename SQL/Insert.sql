@@ -15,6 +15,14 @@ INSERT INTO lugar_geografico(nombre,tipo, id_padre) VALUES ('CATALUNA','EST',4);
 INSERT INTO lugar_geografico(nombre, tipo, id_padre) VALUES ('BARCELONA','CIU',13);
 INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('CIUDAD AUTONOMA','EST',4);
 INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('MALAGA','CIU',15);
+INSERT INTO lugar_geografico(nombre,tipo,continente) VALUES ('AUSTRIA','P','EU');
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('SALZBURGO','EST',17);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('SALZBURGO','CIU',18);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('RENANIA NORTE-WESTFALIA','EST',2);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('DUISBURG','CIU',20);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('BAD AROLSEN','CIU',7);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('WÜRTTEMBERG','EST',2);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('STUTTGART','CIU',23);
 
 --museos CORREN
 INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DE BELLAS ARTES','PUBLICA','16-07-1895','LA MISIÓN PRINCIPAL DEL MNBA SE CENTRA EN LA CONSERVACIÓN, EXHIBICIÓN, INVESTIGACIÓN Y DIFUSIÓN DEL ARTE Y CONOCIMIENTO CULTURAL.',8);
@@ -117,6 +125,11 @@ INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion,id_padr
 
 --artistas
 INSERT INTO ARTISTAS(P_NOMBRE,S_NOMBRE,P_APELLIDO,APODO,NACIMIENTO,DECESO,ID_LUGAR)VALUES('PABLO','RUIZ','PICASSO','PAU DE GOSOL','25-10-1881','08-04-1973',16);
+INSERT INTO artistas(p_nombre,s_nombre,p_apellido,nacimiento,deceso,id_lugar)VALUES('JOHANN','BAPTIST','HAGENAUER','01-01-1732','01-01-1810',19);
+INSERT INTO artistas(p_nombre,p_apellido,nacimiento,deceso,id_lugar)VALUES('WILHELM','LEHMBRUCK','04-01-1881','25-03-1919',21);
+INSERT INTO artistas(p_nombre,s_nombre,p_apellido,nacimiento,deceso,id_lugar)VALUES('CHRISTIAN','DANIEL','RAUCH','02-01-1777','03-12-1857',22);
+INSERT INTO artistas(p_nombre,s_nombre,p_apellido,apodo,nacimiento,deceso,id_lugar)VALUES('FRANÇOIS','AUGUSTE','RODIN','RODIN','12-11-1840','17-11-1917',12);
+INSERT INTO artistas(p_nombre,s_nombre,p_apellido,nacimiento,deceso,id_lugar)VALUES('JOHANN','HEINRICH','DANNECKER','15-10-1758','08-12-1841',24);
 
 --obras CORREN
 --MUSEO NACIONAL DE BELLAS ARTES
@@ -151,6 +164,14 @@ INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART
 INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES('TROFEO ALEGORICO DEL COMERCIO MARITIMO','01-01-1802','ESCULTURA','ALEGORIA','NEOCLASISMO','ESCULTURA NEOCLASICA CON INFLUENCIA ACADEMICA','TERRACOTA','23 X 11.5 X 8.5 CM');
 INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES('LEON CON EL ESCUDO DE BARCELONA', '01-01-1801','ESCULTURA','HERALDICA','NEOCLASISMO','ESCULTURA HERALDICA CON INFLUENCIA NEOCLASICA','MARMOL','NO ESPECIFICADAS');
 INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES('CAPITEL DE CASTELLTERCOL','01-01-1101','ESCULTURA','ARQUITECTURA','ROMANICO','ELEMENTO ARQUITECTONICO ROMANICO','PIEDRA CALIZA','NO ESPECIFICADAS');
+
+--art_ob
+INSERT INTO art_ob(id_artista,id_obra)VALUES(2,13);
+INSERT INTO art_ob(id_artista,id_obra)VALUES(3,14);
+INSERT INTO art_ob(id_artista,id_obra)VALUES(4,15);
+INSERT INTO art_ob(id_artista,id_obra)VALUES(5,16);
+INSERT INTO art_ob(id_artista,id_obra)VALUES(6,17);
+INSERT INTO art_ob(id_artista,id_obra)VALUES(3,18);
 
 --empleado_mant_vig
 INSERT into empleado_mant_vig(doc_identidad, nombre, apellido, tipo) VALUES ('3947','JUAN','GARCIA','VIGILANCIA');
