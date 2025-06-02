@@ -37,19 +37,38 @@ INSERT INTO IDIOMAS(nombre)VALUES('FRANCES');
 --E-I
 INSERT INTO E_I(id_empleado,id_idioma)VALUES(1,1);
 
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'01-06-2025','11:00:00','18:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'03-06-2025','11:00:00','18:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'04-06-2025','11:00:00','18:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'05-06-2025','11:00:00','21:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'06-06-2025','11:00:00','18:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'07-06-2025','11:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'01-06-2025','11:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'03-06-2025','11:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'04-06-2025','11:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'05-06-2025','11:00:00','21:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'06-06-2025','11:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'07-06-2025','11:00:00','18:00:00');
 
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'01-06-2025','10:00:00','18:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'03-06-2025','10:00:00','18:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'04-06-2025','10:00:00','21:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'05-06-2025','10:00:00','21:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'06-06-2025','10:00:00','18:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'07-06-2025','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'01-06-2025','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'03-06-2025','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'04-06-2025','10:00:00','21:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'05-06-2025','10:00:00','21:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'06-06-2025','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'07-06-2025','10:00:00','18:00:00');
+
+--estructura fisica
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion) VALUES(3,'EDIFICIO KUNSTPALAST','EDIFICIO','Complejo arquitectónico Ehrenhof (2001)','Ehrenhof 4-5, 40479 Düsseldorf');
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PLANTA BAJA','PISO','Colección permanente y recepción',3,1);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PISO 1','PISO','Pintura alemana s. XIX y Escuela de Düsseldorf',3,1);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PISO 2','PISO','Arte gráfico y gabinete de dibujos',3,1);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'SALA RUBENS','AREA','Obras flamencas y barrocas',3,2);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'GALERIA MODERNA','AREA','Expresionismo y vanguardias',3,3);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'ATRIO CENTRAL','AREA','Esculturas y eventos temporales',3,2);
+
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion) VALUES(4,'EDIFICIO PRINCIPAL','EDIFICIO','Sede histórica neorrenacentista (1878)','Schaumainkai 63, 60596 Frankfurt');
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SOTANO','PISO','Exposiciones temporales y arte contemporáneo',4,8);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'PLANTA BAJA','PISO','Colección medieval, renacimiento y barroco',4,8);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'PISO 1','PISO','Arte moderno (s. XIX-XX)',4,8);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SALA DURERO','AREA','Obras de Alberto Durero y maestros alemanes',4,11);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'GALERIA REMBRANDT','AREA','Pinturas del Siglo de Oro holandés',4,11);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'ALA IMPRESIONISTA','AREA','Monet, Van Gogh y postimpresionismo',4,12);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SALA BACON','AREA','Arte contemporáneo (s. XX-XXI)',4,10);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'JARDIN ESCULTURAS','AREA','Exterior con esculturas modernas','Acceso por Holbeinsteg',4,8);
 
 --obras CORREN
 INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('EL NACIMIENTO DE LA VIRGEN', '01-01-1685','PINTURA','RELIGIOSA','Arte Siglo XII al Siglo XVIII','ESCUELA ESPAÑOLA S.XVII CON ESTILO BARROCO','SOBRE TELA AL ÓLEO', 'LARGO X ANCHO:50.5 X 64.5 CM');
