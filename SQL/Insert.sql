@@ -185,6 +185,25 @@ INSERT INTO EMPLEADO_MANT_VIG(DOC_IDENTIDAD, NOMBRE, APELLIDO, TIPO) VALUES ('93
 INSERT INTO EMPLEADO_MANT_VIG(DOC_IDENTIDAD, NOMBRE, APELLIDO, TIPO) VALUES ('2865','HANS','MULLER','VIGILANCIA');
 INSERT INTO EMPLEADO_MANT_VIG(DOC_IDENTIDAD, NOMBRE, APELLIDO, TIPO) VALUES ('6174','KATRIN','SCHNEIDER','MANTENIMIENTO');
 
+--Estructura organizacional
+--Guimet
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (5, 'DIRECCIÓN', 'DIRECCION', 'ENCARGADA DE LA GESTIÓN Y ESTRATEGIA DEL MUSEO.', NULL, NULL);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (5, 'CONSERVACIÓN Y COLECCIONES', 'DEPARTAMENTO', 'SUPERVISA LA PRESERVACIÓN Y CONSERVACIÓN DE LAS COLECCIONES ASIÁTICAS.', NULL, NULL);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (5, 'INVESTIGACIÓN', 'DEPARTAMENTO', 'ESTUDIA Y CATALOGA LAS COLECCIONES DEL MUSEO.', NULL, NULL);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (5, 'EDUCACIÓN Y MEDIACIÓN CULTURAL', 'DEPARTAMENTO', 'DESARROLLA PROGRAMAS EDUCATIVOS Y VISITAS GUIADAS SOBRE EL ARTE ASIÁTICO.', NULL, NULL);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (5, 'ADMINISTRACIÓN', 'DEPARTAMENTO', 'MANEJA PRESUPUESTOS, RECURSOS HUMANOS Y LOGÍSTICA DEL MUSEO.', NULL, NULL);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (5, 'COMUNICACIÓN Y EVENTOS', 'DEPARTAMENTO', 'PROMUEVE EL MUSEO Y ORGANIZA EXPOSICIONES INTERNACIONALES.', NULL, NULL);
+
+
+--Carnavalet
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'DIRECCIÓN GENERAL', 'DIRECCION', 'ENCARGADA DE LA GESTIÓN Y ESTRATEGIA DEL MUSEO.', NULL, NULL);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'DE PARTMAENTO DE CONSERVACIÓN', 'DEPARTAMENTO', 'SUPERVISA LA PRESERVACIÓN DE LAS COLECCIONES.', NULL, NULL);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'INVESTIGACIÓN', 'DEPARTAMENTO', 'ESTUDIA Y CATALOGA LAS COLECCIONES DEL MUSEO.', NULL, NULL);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'EDUCACIÓN Y MEDIACIÓN CULTURAL', 'DEPARTAMENTO', 'DESARROLLA PROGRAMAS EDUCATIVOS Y VISITAS GUIADAS.', NULL, NULL);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, ' GESTIÓN Y ADMINISTRACIÓN', 'DEPARTAMENTO', 'MANEJA PRESUPUESTOS, RECURSOS HUMANOS Y LOGÍSTICA.', 1, NULL);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'COMUNICACIÓN', 'DEPARTAMENTO', 'PROMUEVE EL MUSEO Y ORGANIZA EXPOSICIONES.', NULL, NULL);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'RESTAURACIÓN', 'SECCION', 'ENCARGADA DE LA RESTAURACIÓN DE PIEZAS.', 1, 2);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'ARCHIVOS HISTÓRICOS', 'SECCION', 'GESTIÓN DE DOCUMENTOS Y REGISTROS HISTÓRICOS.', 1, 3);
 
 
 
