@@ -16,19 +16,19 @@ INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('CIUDAD AUTONOMA',
 INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('MALAGA','CIU',14);
 
 --museos CORREN
-INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DE BELLAS ARTES','PUBLICA','16-07-1895','La misión principal del MNBA se centra en la conservación, exhibición, investigación y difusión del arte y conocimiento cultural.',5);
-INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO DE ARTE MODERNO DE BUENOS AIRES','PUBLICA','11-04-1956','El MAMBA busca ser un centro de referencia para el arte de nuestro tiempo, impulsando la experimentación, el diálogo y el acceso a las prácticas artísticas más relevantes.',5);
-INSERT INTO museos(nombre,tipo_institucion,fecha_fundacion,mision,id_lugar)VALUES('MUSEUM KUNSPALAST','PUBLICA','12-10-1913','Preservar, investigar y hacer accesible el arte europeo desde el siglo XIV hasta la actualidad, fomentando la educación y el diálogo intercultural.',8);
-INSERT INTO museos(nombre,tipo_institucion,fecha_fundacion,mision,id_lugar)VALUES('STADEL MUSEUM','PUBLICA','15-03-1815','Ser un espacio interdisciplinario que integra artes visuales, música y teatro, reflejando la diversidad cultural de Renania.',9);
+INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DE BELLAS ARTES','PUBLICA','16-07-1895','LA MISIÓN PRINCIPAL DEL MNBA SE CENTRA EN LA CONSERVACIÓN, EXHIBICIÓN, INVESTIGACIÓN Y DIFUSIÓN DEL ARTE Y CONOCIMIENTO CULTURAL.',5);
+INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO DE ARTE MODERNO DE BUENOS AIRES','PUBLICA','11-04-1956','EL MAMBA BUSCA SER UN CENTRO DE REFERENCIA PARA EL ARTE DE NUESTRO TIEMPO, IMPULSANDO LA EXPERIMENTACIÓN, EL DIÁLOGO Y EL ACCESO A LAS PRÁCTICAS ARTÍSTICAS MÁS RELEVANTES.',5);
+INSERT INTO museos(nombre,tipo_institucion,fecha_fundacion,mision,id_lugar)VALUES('MUSEUM KUNSPALAST','PUBLICA','12-10-1913','PRESERVAR, INVESTIGAR Y HACER ACCESIBLE EL ARTE EUROPEO DESDE EL SIGLO XIV HASTA LA ACTUALIDAD, FOMENTANDO LA EDUCACIÓN Y EL DIÁLOGO INTERCULTURAL.',8);
+INSERT INTO museos(nombre,tipo_institucion,fecha_fundacion,mision,id_lugar)VALUES('STADEL MUSEUM','PUBLICA','15-03-1815','SER UN ESPACIO INTERDISCIPLINARIO QUE INTEGRA ARTES VISUALES, MÚSICA Y TEATRO, REFLEJANDO LA DIVERSIDAD CULTURAL DE RENANIA.',9);
 INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES('MUSÉE NATIONAL DES ARTE ASIATIQUES - GUIMET','PUBLICA','01-01-1889','PROMOVER EL CONOCIMIENTO Y APRECIACION DE LAS CULTURAS ASIATICAS A TRAVÉS DE SUS EXPOSICIONES Y ACTIVIDADES EDUCATIVAS.',11);
 INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES(' MUSÉE CARNAVALET – HISTOIRE DE PARIS','PUBLICA','25-02-1880','PRESERVAR Y COMPARTIR LA HISTORIA DE PARIS DESDE LA PREHISTORIA HASTA LA ACTUALIDAD.',11);
 INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES ('MUSEO PICASSO MALAGA', 'PUBLICA','27-10-2003','EXHIBIR EL ARTE DE PICASSO CON SU CIUDAD',15);
 INSERT INTO museos(nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DART DE CATALUNYA', 'PUBLICA','11-11-1934', 'SER ESPACIO DE CONOCIMIENTO, DEBATE, VINCULO SOCIAL Y PARTICIPACION PARA EL SERVICIO PUBLICO',13);
 
 --empleados profesionales 
-INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('C01X23456','Franz','Muller','Bergow','05-03-1990','+4915112345678');
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('C01X23456','FRANZ','MULLER','BERGOW','05-03-1990','+4915112345678');
 --formacion_profesional
-INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(1,'Artes','23-06-2008','Especializado en reconstruccion de pinturas');
+INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(1,'ARTES','23-06-2008','ESPECIALIZADO EN RECONSTRUCCION DE PINTURAS');
 --idiomas CORREN
 INSERT INTO IDIOMAS(nombre)VALUES('ALEMAN');
 INSERT INTO IDIOMAS(nombre)VALUES('ESPAÑOL');
@@ -52,23 +52,23 @@ INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'06-06-2
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'07-06-2025','10:00:00','18:00:00');
 
 --estructura fisica
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion) VALUES(3,'EDIFICIO KUNSTPALAST','EDIFICIO','Complejo arquitectónico Ehrenhof (2001)','Ehrenhof 4-5, 40479 Düsseldorf');
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PLANTA BAJA','PISO','Colección permanente y recepción',3,1);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PISO 1','PISO','Pintura alemana s. XIX y Escuela de Düsseldorf',3,1);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PISO 2','PISO','Arte gráfico y gabinete de dibujos',3,1);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'SALA RUBENS','AREA','Obras flamencas y barrocas',3,2);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'GALERIA MODERNA','AREA','Expresionismo y vanguardias',3,3);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'ATRIO CENTRAL','AREA','Esculturas y eventos temporales',3,2);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion) VALUES(3,'EDIFICIO KUNSTPALAST','EDIFICIO','COMPLEJO ARQUITECTÓNICO EHRENHOF (2001)','EHRENHOF 4-5, 40479 DÜSSELDORF');
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PLANTA BAJA','PISO','COLECCIÓN PERMANENTE Y RECEPCIÓN',3,1);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PISO 1','PISO','PINTURA ALEMANA S. XIX Y ESCUELA DE DÜSSELDORF',3,1);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PISO 2','PISO','ARTE GRÁFICO Y GABINETE DE DIBUJOS',3,1);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'SALA RUBENS','AREA','OBRAS FLAMENCAS Y BARROCAS',3,2);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'GALERIA MODERNA','AREA','EXPRESIONISMO Y VANGUARDIAS',3,3);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'ATRIO CENTRAL','AREA','ESCULTURAS Y EVENTOS TEMPORALES',3,2);
 
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion) VALUES(4,'EDIFICIO PRINCIPAL','EDIFICIO','Sede histórica neorrenacentista (1878)','Schaumainkai 63, 60596 Frankfurt');
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SOTANO','PISO','Exposiciones temporales y arte contemporáneo',4,8);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'PLANTA BAJA','PISO','Colección medieval, renacimiento y barroco',4,8);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'PISO 1','PISO','Arte moderno (s. XIX-XX)',4,8);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SALA DURERO','AREA','Obras de Alberto Durero y maestros alemanes',4,11);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'GALERIA REMBRANDT','AREA','Pinturas del Siglo de Oro holandés',4,11);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'ALA IMPRESIONISTA','AREA','Monet, Van Gogh y postimpresionismo',4,12);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SALA BACON','AREA','Arte contemporáneo (s. XX-XXI)',4,10);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion,id_padre_museo,id_padre_estructura) VALUES(4,'JARDIN ESCULTURAS','AREA','Exterior con esculturas modernas','Acceso por Holbeinsteg',4,8);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion) VALUES(4,'EDIFICIO PRINCIPAL','EDIFICIO','SEDE HISTÓRICA NEORRENACENTISTA (1878)','SCHAUMAINKAI 63, 60596 FRANKFURT');
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SOTANO','PISO','EXPOSICIONES TEMPORALES Y ARTE CONTEMPORÁNEO',4,8);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'PLANTA BAJA','PISO','COLECCIÓN MEDIEVAL, RENACIMIENTO Y BARROCO',4,8);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'PISO 1','PISO','ARTE MODERNO (S. XIX-XX)',4,8);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SALA DURERO','AREA','OBRAS DE ALBERTO DURERO Y MAESTROS ALEMANES',4,11);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'GALERIA REMBRANDT','AREA','PINTURAS DEL SIGLO DE ORO HOLANDÉS',4,11);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'ALA IMPRESIONISTA','AREA','MONET, VAN GOGH Y POSTIMPRESIONISMO',4,12);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SALA BACON','AREA','ARTE CONTEMPORÁNEO (S. XX-XXI)',4,10);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion,id_padre_museo,id_padre_estructura) VALUES(4,'JARDIN ESCULTURAS','AREA','EXTERIOR CON ESCULTURAS MODERNAS','ACCESO POR HOLBEINSTEG',4,8);
 
 --obras CORREN
 --MUSEO NACIONAL DE BELLAS ARTES
@@ -88,13 +88,13 @@ INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_m
 INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES  ('LA BASTILLA EN LLAMAS', '1789-07-14', 'PINTURA', 'HISTÓRICO', 'REVOLUCIÓN FRANCESA', 'MOVIMIENTO EXPRESIVO, COLORES INTENSOS', 'ÓLEO SOBRE TELA', 'LARGO X ANCHO: 130 X 95 X 3 CM');
 INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('VISTA DE NOTRE-DAME', '1600-01-01', 'PINTURA', 'ARQUITECTURA', 'RENACIMIENTO FRANCÉS', 'PERSPECTIVA DETALLADA, JUEGO DE LUCES', 'ÓLEO SOBRE MADERA', 'LARGO X ANCHO: 135 X 95 X 3 CM');
 --KUNSTPALAST escultura
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('Diana cazadora','01-01-1760','ESCULTURA','MITOLOGIA','150x60x60','ROCOCÓ','Escultura rococó con movimiento elegante','Mármol de Carrara');
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('El pensador','01-01-1910','ESCULTURA','FIGURA','70x50x50','EXPRESION','Versión expresionista del famoso tema','Bronce patinado');
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('Busto de Goethe','01-01-1825','ESCULTURA','RETRATO','60x40x40','NEOCLASICO','Retrato idealizado del poeta','Mármol');
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('DIANA CAZADORA','01-01-1760','ESCULTURA','MITOLOGIA','150x60x60','ROCOCÓ','ESCULTURA ROCOCÓ CON MOVIMIENTO ELEGANTE','MÁRMOL DE CARRARA');
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('El pensador','01-01-1910','ESCULTURA','FIGURA','70x50x50','EXPRESION','VERSIÓN EXPRESIONISTA DEL FAMOSO TEMA','BRONCE PATINADO');
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('Busto de Goethe','01-01-1825','ESCULTURA','RETRATO','60x40x40','NEOCLASICO','RETRATO IDEALIZADO DEL POETA','MÁRMOL');
 --stadel escultura
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('Eva','01-01-1881','ESCULTURA','RELIGION','180x60x60','REALISMO','Figura bíblica con tratamiento moderno','Mármol');
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('Busto de Schiller','01-01-1805','ESCULTURA','RETRATO','60x50x50','NEOCLASICO','Retrato idealizado del poeta','Yeso original');
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('Torso femenino','01-01-1925','ESCULTURA','FIGURA','50x40x30','MODERNO','Fragmento corporal modernista','Bronce');
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('Eva','01-01-1881','ESCULTURA','RELIGION','180x60x60','REALISMO','FIGURA BÍBLICA CON TRATAMIENTO MODERNO','MÁRMOL');
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('Busto de Schiller','01-01-1805','ESCULTURA','RETRATO','60x50x50','NEOCLASICO','RETRATO IDEALIZADO DEL POETA','YESO ORIGINAL');
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('Torso femenino','01-01-1925','ESCULTURA','FIGURA','50x40x30','MODERNO','FRAGMENTO CORPORAL MODERNISTA','BRONCE');
 --PINTURAS MUSEO PICASSO
 INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES ('LAS TRES GRACIAS','01-01-1923','PINTURA','MITOLOGIA','CLASICISMO','CUBISMO CON INFLUENCIA CLASICA','OLEO Y CARBONCILLO EN LIENZO','200 X 150 CM');
 INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES ('CHICA DE LA CALLE','01-01-1899','PINTURA','REALISMO','MODERNISMO','REALISMO SOCIAL CON INFLUENCIA MODERNISTA','OLEO EN LIENZO','46 X 55 CM');
