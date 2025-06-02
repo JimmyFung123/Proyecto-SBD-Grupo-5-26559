@@ -120,8 +120,8 @@ CREATE TABLE artistas (
 CREATE TABLE dia_horario(
     id_museo integer not null,
     dia date not null,
-    hora_apertura date not null,
-    hora_cierre date not null,
+    hora_apertura time not null,
+    hora_cierre time not null,
     constraint FK_id_museo Foreign Key(id_museo)
         references museos(id),
     constraint PK_dia_horario Primary Key(id_museo,dia)
