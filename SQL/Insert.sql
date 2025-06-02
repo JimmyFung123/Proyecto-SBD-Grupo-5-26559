@@ -1,30 +1,40 @@
+--lugares geograficos
 INSERT INTO lugar_geografico (nombre, tipo,continente) VALUES ('ARGENTINA','P','AM');
 INSERT INTO lugar_geografico(nombre,tipo,continente)VALUES('ALEMANIA','P','EU');
 INSERT INTO lugar_geografico (nombre, tipo, continente) VALUES ('FRANCIA','P','EU');
---los inserts de arriba deben hacerse separados para que cargue
+INSERT INTO lugar_geografico(nombre,tipo, continente) VALUES ('ESPAÑA','P','EU');
 INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('CIUDAD AUTONOMA','EST',1);
 INSERT INTO lugar_geografico(nombre,tipo,id_padre)VALUES('BUNDESLAND','EST',2);
-INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('BUENOS AIRES','CIU',2);
-INSERT INTO lugar_geografico(nombre,tipo,id_padre)VALUES('DUSSELDORF','CIU',4);
-INSERT INTO lugar_geografico(nombre,tipo,id_padre)VALUES('FRANCFORT DEL MENO','CIU',4);
+INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('BUENOS AIRES','CIU',5);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre)VALUES('DUSSELDORF','CIU',6);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre)VALUES('FRANCFORT DEL MENO','CIU',6);
 INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('ILE-DE-FRANCE','EST',3);
-INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('PARIS','CIU',9);
+INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('PARIS','CIU',10);
+INSERT INTO lugar_geografico(nombre,tipo, id_padre) VALUES ('CATALUNA','EST',4);
+INSERT INTO lugar_geografico(nombre, tipo, id_padre) VALUES ('BARCELONA','CIU',12);
+INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('CIUDAD AUTONOMA','EST',4);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('MALAGA','CIU',14);
 
+--museos
+INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DE BELLAS ARTES','PUBLICA','16-07-1895','La misión principal del MNBA se centra en la conservación, exhibición, investigación y difusión del arte y conocimiento cultural.',5);
+INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO DE ARTE MODERNO DE BUENOS AIRES','PUBLICA','11-04-1956','El MAMBA busca ser un centro de referencia para el arte de nuestro tiempo, impulsando la experimentación, el diálogo y el acceso a las prácticas artísticas más relevantes.',5);
+INSERT INTO museos(nombre,tipo_institucion,fecha_fundacion,mision,id_lugar)VALUES('MUSEUM KUNSPALAST','PUBLICA','12-10-1913','Preservar, investigar y hacer accesible el arte europeo desde el siglo XIV hasta la actualidad, fomentando la educación y el diálogo intercultural.',8);
+INSERT INTO museos(nombre,tipo_institucion,fecha_fundacion,mision,id_lugar)VALUES('STADEL MUSEUM','PUBLICA','15-03-1815','Ser un espacio interdisciplinario que integra artes visuales, música y teatro, reflejando la diversidad cultural de Renania.',9);
+INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES('MUSÉE NATIONAL DES ARTE ASIATIQUES - GUIMET','PUBLICA','01-01-1889','PROMOVER EL CONOCIMIENTO Y APRECIACION DE LAS CULTURAS ASIATICAS A TRAVÉS DE SUS EXPOSICIONES Y ACTIVIDADES EDUCATIVAS.',11);
+INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES(' MUSÉE CARNAVALET – HISTOIRE DE PARIS','PUBLICA','25-02-1880','PRESERVAR Y COMPARTIR LA HISTORIA DE PARIS DESDE LA PREHISTORIA HASTA LA ACTUALIDAD.',11);
+INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES ('MUSEO PICASSO MALAGA', 'PUBLICA','27-10-2003','EXHIBIR EL ARTE DE PICASSO CON SU CIUDAD',15);
+INSERT INTO museos(nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DART DE CATALUNYA', 'PUBLICA','11-11-1934', 'SER ESPACIO DE CONOCIMIENTO, DEBATE, VINCULO SOCIAL Y PARTICIPACION PARA EL SERVICIO PUBLICO',13);
 
-INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DE BELLAS ARTES','PUBLICA','16-07-1895','La misión principal del MNBA se centra en la conservación, exhibición, investigación y difusión del arte y conocimiento cultural.',3);
-INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO DE ARTE MODERNO DE BUENOS AIRES','PUBLICA','11-04-1956','El MAMBA busca ser un centro de referencia para el arte de nuestro tiempo, impulsando la experimentación, el diálogo y el acceso a las prácticas artísticas más relevantes.',3);
-INSERT INTO museos(nombre,tipo_institucion,fecha_fundacion,mision,id_lugar)VALUES('MUSEUM KUNSPALAST','PUBLICA','12-10-1913','Preservar, investigar y hacer accesible el arte europeo desde el siglo XIV hasta la actualidad, fomentando la educación y el diálogo intercultural.',6);
-INSERT INTO museos(nombre,tipo_institucion,fecha_fundacion,mision,id_lugar)VALUES('STADEL MUSEUM','PUBLICA','15-03-1815','Ser un espacio interdisciplinario que integra artes visuales, música y teatro, reflejando la diversidad cultural de Renania.',7);
-INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES('MUSÉE NATIONAL DES ARTE ASIATIQUES - GUIMET','PUBLICA','01-01-1889','PROMOVER EL CONOCIMIENTO Y APRECIACION DE LAS CULTURAS ASIATICAS A TRAVÉS DE SUS EXPOSICIONES Y ACTIVIDADES EDUCATIVAS.',10);
-INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES(' MUSÉE CARNAVALET – HISTOIRE DE PARIS','PUBLICA','25-02-1880','PRESERVAR Y COMPARTIR LA HISTORIA DE PARIS DESDE LA PREHISTORIA HASTA LA ACTUALIDAD.',10);
-
+--empleados profesionales
 INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('C01X23456','Franz','Muller','Bergow','05-03-1990','+4915112345678');
-
+--formacion_profesional
 INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(1,'Artes','23-06-2008','Especializado en reconstruccion de pinturas');
-
+--idiomas
 INSERT INTO IDIOMAS(nombre)VALUES('ALEMAN');
 INSERT INTO IDIOMAS(nombre)VALUES('ESPAÑOL');
+INSERT INTO IDIOMAS(nombre)VALUES('FRANCES');
 
+--E-I
 INSERT INTO E_I(id_empleado,id_idioma)VALUES(1,1);
 
 INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'TUESDAY','11:00:00','18:00:00');
@@ -41,13 +51,7 @@ INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'FRIDAY'
 INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'SATURDAY','10:00:00','18:00:00');
 INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'SUNDAY','10:00:00','18:00:00');
 
-INSERT INTO lugar_geografico(nombre, tipo,continente) VALUES ('ESPANA','P','EU');
-INSERT INTO lugar_geografico(nombre, tipo, id_padre) VALUES ('CIUDAD AUTONOMA','EST','1');
-INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('MALAGA','CIU','2');
 
-INSERT INTO lugar_geografico(nombre,tipo, id_padre) VALUES ('CATALUNA','EST',1);
-INSERT INTO lugar_geografico(nombre, tipo, id_padre) VALUES ('BARCELONA','CIU','4');
 
-INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES ('MUSEO PICASSO MALAGA', 'PUBLICA','27-10-2003','EXHIBIR EL ARTE DE PICASSO CON SU CIUDAD','3');
-INSERT INTO museos(nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DART DE CATALUNYA', 'PUBLICA','11-11-1934', 'SER ESPACIO DE CONOCIMIENTO, DEBATE, VINCULO SOCIAL Y PARTICIPACION PARA EL SERVICIO PUBLICO','5');
+
 
