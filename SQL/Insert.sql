@@ -288,7 +288,7 @@ INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo,
 INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (1, 'DEPARTAMENTO DE RECURSOS HUMANOS', 'DEPARTAMENTO', 'ENCARGADO DE LA GESTIÓN DEL PERSONAL DEL MUSEO.', 1, 15);
 INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (1, 'DEPARTAMENTO DE MARKETING Y COMUNICACION', 'DEPARTAMENTO', 'ENCARGADA DE LA PRESENCIA ONLINE Y DE LA IMAGEN DEL MUSEO Y DIFUSION DE LAS ACTIVIDADES DEL MISMO.', 1, 15);
 --Kunstpalast
-30 antes 15INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion)VALUES(3,'DIRECCIÓN','DIRECCION','DIRECCIÓN GENERAL DEL MUSEO');
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion)VALUES(3,'DIRECCIÓN','DIRECCION','DIRECCIÓN GENERAL DEL MUSEO');
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'CURADURÍA','DEPARTAMENTO','DEPARTAMENTO DE CURADORES Y CONTENIDO ARTÍSTICO',3,30);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'ARTE MODERNO','SECCION','SECCIÓN DE ARTE MODERNO Y CONTEMPORÁNEO',3,31);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'ARTE ANTIGUO','SECCION','SECCIÓN DE ARTE ANTIGUO Y PINTURA CLÁSICA',3,31);
@@ -300,7 +300,7 @@ INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_pa
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'COMUNICACIÓN','DEPARTAMENTO','DEPARTAMENTO DE PRENSA Y RELACIONES PÚBLICAS',3,30);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'EXPOSICIONES TEMPORALES','SECCION','ORGANIZACIÓN DE EXPOSICIONES TEMPORALES',3,31);
 --STADEL
-41 antes 26INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion)VALUES(4,'DIRECCIÓN','DIRECCION','DIRECCIÓN GENERAL DEL MUSEO');
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion)VALUES(4,'DIRECCIÓN','DIRECCION','DIRECCIÓN GENERAL DEL MUSEO');
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'CURADURÍA','DEPARTAMENTO','DEPARTAMENTO DE INVESTIGACIÓN Y CURADURÍA',4,41);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'PINTURA ANTIGUA','SECCION','COLECCIÓN DE PINTURA ANTIGUA (HASTA 1800)',4,42);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'ARTE MODERNO','SECCION','COLECCIÓN DE ARTE MODERNO (1800-1945)',4,42);
