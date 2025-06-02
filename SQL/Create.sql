@@ -104,11 +104,11 @@ CREATE TABLE tickets(
 
 CREATE TABLE artistas (
 	id SERIAL PRIMARY KEY,
-	p_nombre VARCHAR(10),
-	s_nombre VARCHAR(10),	
-	p_apellido VARCHAR(10),
-	s_apellido VARCHAR(10),	
-	apodo VARCHAR(10),
+	p_nombre VARCHAR(15),
+	s_nombre VARCHAR(15),	
+	p_apellido VARCHAR(15),
+	s_apellido VARCHAR(15),	
+	apodo VARCHAR(15),
 	nacimiento DATE,
 	deceso DATE,
 	id_lugar INT,

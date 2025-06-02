@@ -88,6 +88,7 @@ INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(7,'05-06-2
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(7,'06-06-2025','10:00:00','19:00:00');
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(7,'07-06-2025','10:00:00','19:00:00');
 
+
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(8,'01-06-2025','10:00:00','15:00:00');
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(8,'03-06-2025','10:00:00','20:00:00');
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(8,'04-06-2025','10:00:00','20:00:00');
@@ -114,7 +115,7 @@ INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion,id_padre_museo,id_padre_estructura) VALUES(4,'JARDIN ESCULTURAS','AREA','EXTERIOR CON ESCULTURAS MODERNAS','ACCESO POR HOLBEINSTEG',4,8);
 
 --artistas
-INSERT INTO ARTISTAS(P_NOMBREE,S_NOMBRE,P_APELLIDO,S_APELLIDO,APODO,NACIMIENTO,DECESO,ID_LUGAR)VALUES('PABLO','RUIZ','PICASSO','','PAU DE GOSOL','25-10-1881','08-04-1973',15);
+INSERT INTO ARTISTAS(P_NOMBRE,S_NOMBRE,P_APELLIDO,APODO,NACIMIENTO,DECESO,ID_LUGAR)VALUES('PABLO','RUIZ','PICASSO','PAU DE GOSOL','25-10-1881','08-04-1973',15);
 
 --obras CORREN
 --MUSEO NACIONAL DE BELLAS ARTES
