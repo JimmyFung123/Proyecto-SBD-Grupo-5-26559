@@ -1,4 +1,4 @@
---lugares geograficos
+--lugares geograficos CORREN
 INSERT INTO lugar_geografico (nombre, tipo,continente) VALUES ('ARGENTINA','P','AM');
 INSERT INTO lugar_geografico(nombre,tipo,continente)VALUES('ALEMANIA','P','EU');
 INSERT INTO lugar_geografico (nombre, tipo, continente) VALUES ('FRANCIA','P','EU');
@@ -15,7 +15,7 @@ INSERT INTO lugar_geografico(nombre, tipo, id_padre) VALUES ('BARCELONA','CIU',1
 INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('CIUDAD AUTONOMA','EST',4);
 INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('MALAGA','CIU',14);
 
---museos
+--museos CORREN
 INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DE BELLAS ARTES','PUBLICA','16-07-1895','La misión principal del MNBA se centra en la conservación, exhibición, investigación y difusión del arte y conocimiento cultural.',5);
 INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO DE ARTE MODERNO DE BUENOS AIRES','PUBLICA','11-04-1956','El MAMBA busca ser un centro de referencia para el arte de nuestro tiempo, impulsando la experimentación, el diálogo y el acceso a las prácticas artísticas más relevantes.',5);
 INSERT INTO museos(nombre,tipo_institucion,fecha_fundacion,mision,id_lugar)VALUES('MUSEUM KUNSPALAST','PUBLICA','12-10-1913','Preservar, investigar y hacer accesible el arte europeo desde el siglo XIV hasta la actualidad, fomentando la educación y el diálogo intercultural.',8);
@@ -25,11 +25,11 @@ INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar)
 INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES ('MUSEO PICASSO MALAGA', 'PUBLICA','27-10-2003','EXHIBIR EL ARTE DE PICASSO CON SU CIUDAD',15);
 INSERT INTO museos(nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DART DE CATALUNYA', 'PUBLICA','11-11-1934', 'SER ESPACIO DE CONOCIMIENTO, DEBATE, VINCULO SOCIAL Y PARTICIPACION PARA EL SERVICIO PUBLICO',13);
 
---empleados profesionales
+--empleados profesionales 
 INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('C01X23456','Franz','Muller','Bergow','05-03-1990','+4915112345678');
 --formacion_profesional
 INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(1,'Artes','23-06-2008','Especializado en reconstruccion de pinturas');
---idiomas
+--idiomas CORREN
 INSERT INTO IDIOMAS(nombre)VALUES('ALEMAN');
 INSERT INTO IDIOMAS(nombre)VALUES('ESPAÑOL');
 INSERT INTO IDIOMAS(nombre)VALUES('FRANCES');
@@ -50,6 +50,9 @@ INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'THURSDA
 INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'FRIDAY','10:00:00','21:00:00');
 INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'SATURDAY','10:00:00','18:00:00');
 INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'SUNDAY','10:00:00','18:00:00');
+
+--obras CORREN
+INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('EL NACIMIENTO DE LA VIRGEN', '01-01-1685','PINTURA','RELIGIOSA','Arte Siglo XII al Siglo XVIII','ESCUELA ESPAÑOLA S.XVII CON ESTILO BARROCO','SOBRE TELA AL ÓLEO', 'LARGO X ANCHO:50.5 X 64.5 CM');
 
 
 

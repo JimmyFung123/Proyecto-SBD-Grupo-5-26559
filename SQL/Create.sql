@@ -129,14 +129,14 @@ CREATE TABLE dia_horario(
 
 CREATE table obras(
 	id SERIAL PRIMARY KEY,
-	nombre VARCHAR(25) NOT NULL,
+	nombre VARCHAR(50) NOT NULL,
 	fecha_elaboracion DATE NOT NULL,
 	tipo VARCHAR(9) NOT NULL,
-	tematica VARCHAR(9) NOT NULL,
-	periodo varchar(10),
+	tematica VARCHAR(15) NOT NULL,
+	tamano varchar(40) NOT NULL,
+	periodo varchar(30),
 	descrip_mov_art_est varchar(100),
 	descrip_material varchar(100),
-	tamano varchar(11) NOT NULL,
 	CONSTRAINT tipo_de_obra CHECK(tipo IN('PINTURA','ESCULTURA'))
 );
 
