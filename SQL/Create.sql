@@ -182,7 +182,7 @@ CREATE TABLE sala_exp(
 CREATE TABLE estructura_org(
 	id_museo INT NOT NULL,
 	id SERIAL NOT NULL,
-	nombre varchar(40) NOT NULL,
+	nombre varchar(50) NOT NULL,
 	tipo varchar(15) NOT NULL,
 	descripcion varchar(200),
 	id_padre_museo INT,
