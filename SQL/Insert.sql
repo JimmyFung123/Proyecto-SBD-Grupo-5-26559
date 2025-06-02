@@ -87,6 +87,7 @@ INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_m
 INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('ESTATUA DE LUIS XIV', '1700-01-01', 'ESCULTURA', 'HISTÓRICO', 'PERIODO BARROCO', 'ESTILO BARROCO, DETALLES ORNAMENTALES', 'BRONCE', 'LARGO X ANCHO X PROFUNDIDAD: 220 X 120 X 90 CM');
 INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES  ('LA BASTILLA EN LLAMAS', '1789-07-14', 'PINTURA', 'HISTÓRICO', 'REVOLUCIÓN FRANCESA', 'MOVIMIENTO EXPRESIVO, COLORES INTENSOS', 'ÓLEO SOBRE TELA', 'LARGO X ANCHO: 130 X 95 X 3 CM');
 INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('VISTA DE NOTRE-DAME', '1600-01-01', 'PINTURA', 'ARQUITECTURA', 'RENACIMIENTO FRANCÉS', 'PERSPECTIVA DETALLADA, JUEGO DE LUCES', 'ÓLEO SOBRE MADERA', 'LARGO X ANCHO: 135 X 95 X 3 CM');
+<<<<<<< HEAD
 --KUNSTPALAST escultura
 INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('Diana cazadora','01-01-1760','ESCULTURA','MITOLOGIA','150x60x60','ROCOCÓ','Escultura rococó con movimiento elegante','Mármol de Carrara');
 INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('El pensador','01-01-1910','ESCULTURA','FIGURA','70x50x50','EXPRESION','Versión expresionista del famoso tema','Bronce patinado');
@@ -96,6 +97,9 @@ INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_
 INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('Busto de Schiller','01-01-1805','ESCULTURA','RETRATO','60x50x50','NEOCLASICO','Retrato idealizado del poeta','Yeso original');
 INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('Torso femenino','01-01-1925','ESCULTURA','FIGURA','50x40x30','MODERNO','Fragmento corporal modernista','Bronce');
 
+=======
+
+>>>>>>> e4e96a497f9269f3274ff94400d093b842f15921
 
 --empleado_mant_vig
 INSERT into empleado_mant_vig(doc_identidad, nombre, apellido, tipo) VALUES ('3947','JUAN','GARCIA','VIGILANCIA');
