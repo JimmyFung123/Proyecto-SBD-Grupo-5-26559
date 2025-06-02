@@ -23,7 +23,13 @@ INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('DUISBURG','CIU',20);
 INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('BAD AROLSEN','CIU',7);
 INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('WÜRTTEMBERG','EST',2);
 INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('STUTTGART','CIU',23);
-
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('ANDALUCIA','EST',4);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('SEVILLA','CIU',25);
+INSERT INTO lugar_geografico(nombre,tipo, continente) VALUES ('ITALIA','P','EU');
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('VENETO','EST',27);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('VENECIA','CIU',28);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('TOSCANA','EST',27);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('FLORENCIA','CIU',30);
 --museos CORREN
 INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DE BELLAS ARTES','PUBLICA','16-07-1895','LA MISIÓN PRINCIPAL DEL MNBA SE CENTRA EN LA CONSERVACIÓN, EXHIBICIÓN, INVESTIGACIÓN Y DIFUSIÓN DEL ARTE Y CONOCIMIENTO CULTURAL.',8);
 INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO DE ARTE MODERNO DE BUENOS AIRES','PUBLICA','11-04-1956','EL MAMBA BUSCA SER UN CENTRO DE REFERENCIA PARA EL ARTE DE NUESTRO TIEMPO, IMPULSANDO LA EXPERIMENTACIÓN, EL DIÁLOGO Y EL ACCESO A LAS PRÁCTICAS ARTÍSTICAS MÁS RELEVANTES.',8);
@@ -133,9 +139,9 @@ INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, i
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'PRIMER PISO', 'PISO', 'SALAS DEDICADAS A LA HISTORIA DE PARÍS.', NULL, 6, 17);
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'SEGUNDO PISO', 'PISO', 'ESPACIOS ADMINISTRATIVOS Y ARCHIVO.', NULL, 6, 17);
 -- Pisos en Hôtel Le Pelletier
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'PLANTA BAJA', 'PISO', 'ORANGERIE Y RECEPCIÓN.', NULL, 2, 18);
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'PRIMER PISO', 'PISO', 'EXPOSICIONES ESPECIALES Y TEMPORALES.', NULL, 2, 18);
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'SEGUNDO PISO', 'PISO', 'SALAS DE ARCHIVO Y ESTUDIO.', NULL, 2, 18);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'PLANTA BAJA', 'PISO', 'ORANGERIE Y RECEPCIÓN.', NULL, 6, 18);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'PRIMER PISO', 'PISO', 'EXPOSICIONES ESPECIALES Y TEMPORALES.', NULL, 6, 18);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'SEGUNDO PISO', 'PISO', 'SALAS DE ARCHIVO Y ESTUDIO.', NULL, 6, 18);
 -- Areas en Hôtel Carnavalet
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'GALERÍA REVOLUCIÓN', 'AREA', 'COLECCIONES SOBRE LA REVOLUCIÓN FRANCESA.', NULL, 6, 19);
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'SALÓN SIGLO XIX', 'AREA', 'ARTE Y OBJETOS DEL SIGLO XIX.', NULL, 6, 20);
@@ -177,37 +183,43 @@ INSERT INTO artistas(p_nombre,s_nombre,p_apellido,nacimiento,deceso,id_lugar)VAL
 INSERT INTO artistas(p_nombre,s_nombre,p_apellido,apodo,nacimiento,deceso,id_lugar)VALUES('FRANÇOIS','AUGUSTE','RODIN','RODIN','12-11-1840','17-11-1917',12);
 INSERT INTO artistas(p_nombre,s_nombre,p_apellido,nacimiento,deceso,id_lugar)VALUES('JOHANN','HEINRICH','DANNECKER','15-10-1758','08-12-1841',24);
 
+INSERT INTO ARTISTAS(p_nombre,p_apellido,nacimiento,id_lugar) VALUES ('VALENTINA','LIERNUR', '01-01-1979', 8 );
+INSERT INTO ARTISTAS(p_nombre,p_apellido,nacimiento,deceso,id_lugar) VALUES ('ALBERTO','GRECO', '17-01-1979','14-10-1965', 8 );
+INSERT INTO ARTISTAS(p_nombre,p_apellido,s_apellido,nacimiento,deceso,id_lugar) VALUES ('JUAN','DE VALDÉS','LEAL', '04-05-1622','15-10-1690', 26 );
+INSERT INTO ARTISTAS(p_nombre,p_apellido,nacimiento,deceso,apodo,id_lugar) VALUES ('JACOPO','NEGRETI', '01-01-1544','17-10-1628','PALMA EL JOVEN', 29 );
+INSERT INTO ARTISTAS(p_nombre,p_apellido,nacimiento,deceso,id_lugar) VALUES ('BICCI','DI LORENZO', '01-01-1373','06-05-1452', 31 );
+INSERT INTO ARTISTAS(p_nombre,p_apellido,s_apellido,nacimiento,id_lugar) VALUES ('MAX','GÓMEZ','CANLE', '01-01-1972', 8 );
 --obras CORREN
 --MUSEO NACIONAL DE BELLAS ARTES
-INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('EL NACIMIENTO DE LA VIRGEN', '01-01-1685','PINTURA','RELIGIOSA','ARTE DEL SIGLO XII AL SIGLO XVIII','ESCUELA ESPAÑOLA S.XVII CON ESTILO BARROCO','SOBRE TELA AL ÓLEO', 'LARGO X ANCHO: 50.5 X 64.5 CM');  
-INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('LA FLAGELACION', '01-01-1600','PINTURA','RELIGIOSA','ARTE DEL SIGLO XII AL SIGLO XVIII','ESCUELA ITALIANA DEL SIGLO XVI CON ESTILO MANIERISMO','SOBRE PAPEL SOBRE CARTON CON TINTA MARRÓN Y PLUMA', 'LARGO X ANCHO: 28.8 X 23.8 CM'); 
-INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('SANTA URSULA', '01-01-1427','PINTURA','GÓTICO/RELIGIOSO','ARTE DEL SIGLO XII AL SIGLO XVIII','ESCUELA ITALIANA DEL SIGLO XIV CON ESTILO MEDIEVAL','SOBRE TABLA CON TEMPLE Y ORO', 'LARGO X ANCHO: 31.5 X 21.5 CM');
+INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('EL NACIMIENTO DE LA VIRGEN', '01-01-1685','PINTURA','RELIGIOSA','ARTE DEL SIGLO XII AL SIGLO XVIII','ESCUELA ESPAÑOLA S.XVII CON ESTILO BARROCO','SOBRE TELA AL ÓLEO', 'LARGO X ANCHO: 50.5 X 64.5');  
+INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('LA FLAGELACION', '01-01-1600','PINTURA','RELIGIOSA','ARTE DEL SIGLO XII AL SIGLO XVIII','ESCUELA ITALIANA DEL SIGLO XVI CON ESTILO MANIERISMO','SOBRE PAPEL SOBRE CARTON CON TINTA MARRÓN Y PLUMA', 'LARGO X ANCHO: 28.8 X 23.8'); 
+INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('SANTA URSULA', '01-01-1427','PINTURA','GÓTICO/RELIGIOSO','ARTE DEL SIGLO XII AL SIGLO XVIII','ESCUELA ITALIANA DEL SIGLO XIV CON ESTILO MEDIEVAL','SOBRE TABLA CON TEMPLE Y ORO', 'LARGO X ANCHO: 31.5 X 21.5');
 --MUSEO DE ARTE MODERNO DE BUENOS AIRES
-INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('EL SALON DE LA BELLA SOMBRA', '01-01-2019','PINTURA','SURREALISMO','ARTE CONTEMPORÁNEO','REALISMO MAGICO/NEOSURREALISMO CON ELEMENTOS DE FIGURACION CONTEMPORÁNEA,','SOBRE TELA AL ÓLEO', 'LARGO X ANCHO: 50 X 40 CM');
-INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('RETRATO DE MARTA Y TOMÁS', '01-01-1955','PINTURA','RETRATO DOBLE','ARTE CONTEMPORÁNEO','NEOFIGURACIÓN/ARTE CONCEPTUAL CON ELEMENTOS DEL ESTILO PICÓRICO','TÉMPERA SOBRE PAPEL', 'LARGO X ANCHO: 64 X 50 CM');
-INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('SEÑORA EN LAS VÍAS', '01-01-2021','PINTURA','INTROSPECCIÓN COTIDIANA','ARTE CONTEMPORÁNEO','MOVIMIENTO DE FIGURACION CONTEMPORANEA Y REALISMO ATMÓSFERICO','SOBRE TELA AL ÓLEO', 'LARGO X ANCHO: 113 X 99 CM');
+INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('EL SALON DE LA BELLA SOMBRA', '01-01-2019','PINTURA','SURREALISMO','ARTE CONTEMPORÁNEO','REALISMO MAGICO/NEOSURREALISMO CON ELEMENTOS DE FIGURACION CONTEMPORÁNEA,','SOBRE TELA AL ÓLEO', 'LARGO X ANCHO: 50 X 40');
+INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('RETRATO DE MARTA Y TOMÁS', '01-01-1955','PINTURA','RETRATO DOBLE','ARTE CONTEMPORÁNEO','NEOFIGURACIÓN/ARTE CONCEPTUAL CON ELEMENTOS DEL ESTILO PICÓRICO','TÉMPERA SOBRE PAPEL', 'LARGO X ANCHO: 64 X 50');
+INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('SEÑORA EN LAS VÍAS', '01-01-2021','PINTURA','INTROSPECCIÓN COTIDIANA','ARTE CONTEMPORÁNEO','MOVIMIENTO DE FIGURACION CONTEMPORANEA Y REALISMO ATMÓSFERICO','SOBRE TELA AL ÓLEO', 'LARGO X ANCHO: 113 X 99');
 --Guimet
-INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('BUDA DE GANDHARA', '0100-01-01', 'ESCULTURA', 'RELIGIOSO', ' PERIODO GRECO-BÚDICO', 'INFLUENCIA GRECO-BÚDICA, EXPRESIÓN SERENA', 'PIEDRA TALLADA', 'LARGO X ANCHO X PROFUNDIDAD: 150 X 80 X 50 CM');
-INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('BUDA Y BODHISATTVAS', '1100-01-01', 'ESCULTURA', 'RELIGIOSO', 'DINASTÍA SONG', 'ICONOGRAFÍA BUDISTA, DETALLES DORADOS', 'BRONCE', 'LARGO X ANCHO X PROFUNDIDAD: 160 X 90 X 60 CM');
-INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('RETRATO DE EMPERADOR', '1700-01-01', 'PINTURA', 'HISTÓRICO', 'DINASTÍA QING', 'DINASTÍA QING, DETALLES REALISTAS', 'ÓLEO SOBRE SEDA', 'LARGO X ANCHO: 100 X 70 X 2 CM');
+INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('BUDA DE GANDHARA', '0100-01-01', 'ESCULTURA', 'RELIGIOSO', ' PERIODO GRECO-BÚDICO', 'INFLUENCIA GRECO-BÚDICA, EXPRESIÓN SERENA', 'PIEDRA TALLADA', 'LARGO X ANCHO X PROFUNDIDAD: 150 X 80 X 50');
+INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('BUDA Y BODHISATTVAS', '1100-01-01', 'ESCULTURA', 'RELIGIOSO', 'DINASTÍA SONG', 'ICONOGRAFÍA BUDISTA, DETALLES DORADOS', 'BRONCE', 'LARGO X ANCHO X PROFUNDIDAD: 160 X 90 X 60');
+INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('RETRATO DE EMPERADOR', '1700-01-01', 'PINTURA', 'HISTÓRICO', 'DINASTÍA QING', 'DINASTÍA QING, DETALLES REALISTAS', 'ÓLEO SOBRE SEDA', 'LARGO X ANCHO: 100 X 70');
 --carnavalet
-INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('ESTATUA DE LUIS XIV', '1700-01-01', 'ESCULTURA', 'HISTÓRICO', 'PERIODO BARROCO', 'ESTILO BARROCO, DETALLES ORNAMENTALES', 'BRONCE', 'LARGO X ANCHO X PROFUNDIDAD: 220 X 120 X 90 CM');
-INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES  ('LA BASTILLA EN LLAMAS', '1789-07-14', 'PINTURA', 'HISTÓRICO', 'REVOLUCIÓN FRANCESA', 'MOVIMIENTO EXPRESIVO, COLORES INTENSOS', 'ÓLEO SOBRE TELA', 'LARGO X ANCHO: 130 X 95 X 3 CM');
-INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('VISTA DE NOTRE-DAME', '1600-01-01', 'PINTURA', 'ARQUITECTURA', 'RENACIMIENTO FRANCÉS', 'PERSPECTIVA DETALLADA, JUEGO DE LUCES', 'ÓLEO SOBRE MADERA', 'LARGO X ANCHO: 135 X 95 X 3 CM');
+INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('ESTATUA DE LUIS XIV', '1700-01-01', 'ESCULTURA', 'HISTÓRICO', 'PERIODO BARROCO', 'ESTILO BARROCO, DETALLES ORNAMENTALES', 'BRONCE', 'LARGO X ANCHO X PROFUNDIDAD: 220 X 120 X 90');
+INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES  ('LA BASTILLA EN LLAMAS', '1789-07-14', 'PINTURA', 'HISTÓRICO', 'REVOLUCIÓN FRANCESA', 'MOVIMIENTO EXPRESIVO, COLORES INTENSOS', 'ÓLEO SOBRE TELA', 'LARGO X ANCHO: 130 X 95');
+INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('VISTA DE NOTRE-DAME', '1600-01-01', 'PINTURA', 'ARQUITECTURA', 'RENACIMIENTO FRANCÉS', 'PERSPECTIVA DETALLADA, JUEGO DE LUCES', 'ÓLEO SOBRE MADERA', 'LARGO X ANCHO: 135 X 95');
 --KUNSTPALAST escultura
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('DIANA CAZADORA','01-01-1760','ESCULTURA','MITOLOGIA','150x60x60','ROCOCÓ','ESCULTURA ROCOCÓ CON MOVIMIENTO ELEGANTE','MÁRMOL DE CARRARA');
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('EL PENSADOR','01-01-1910','ESCULTURA','FIGURA','70x50x50','EXPRESION','VERSIÓN EXPRESIONISTA DEL FAMOSO TEMA','BRONCE PATINADO');
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('BUSTO DE GOETHE','01-01-1825','ESCULTURA','RETRATO','60x40x40','NEOCLASICO','RETRATO IDEALIZADO DEL POETA','MÁRMOL');
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('DIANA CAZADORA','01-01-1760','ESCULTURA','MITOLOGIA','LARGO X ANCHO X PROFUNDIDAD: 150 X 60 X60','ROCOCÓ','ESCULTURA ROCOCÓ CON MOVIMIENTO ELEGANTE','MÁRMOL DE CARRARA');
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('EL PENSADOR','01-01-1910','ESCULTURA','FIGURA','LARGO X ANCHO X PROFUNDIDAD: 70 X 50 X 50','EXPRESION','VERSIÓN EXPRESIONISTA DEL FAMOSO TEMA','BRONCE PATINADO');
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('BUSTO DE GOETHE','01-01-1825','ESCULTURA','RETRATO','LARGO X ANCHO X PROFUNDIDAD: 60 X 40 X 40','NEOCLASICO','RETRATO IDEALIZADO DEL POETA','MÁRMOL');
 --stadel escultura
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('EVA','01-01-1881','ESCULTURA','RELIGION','180x60x60','REALISMO','FIGURA BÍBLICA CON TRATAMIENTO MODERNO','MÁRMOL');
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('BUSTO DE SCHILLER','01-01-1805','ESCULTURA','RETRATO','60x50x50','NEOCLASICO','RETRATO IDEALIZADO DEL POETA','YESO ORIGINAL');
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('TORSO FEMENINO','01-01-1925','ESCULTURA','FIGURA','50x40x30','MODERNO','FRAGMENTO CORPORAL MODERNISTA','BRONCE');
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('EVA','01-01-1881','ESCULTURA','RELIGION','LARGO X ANCHO X PROFUNDIDAD: 180 X 60 X 60','REALISMO','FIGURA BÍBLICA CON TRATAMIENTO MODERNO','MÁRMOL');
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('BUSTO DE SCHILLER','01-01-1805','ESCULTURA','RETRATO','LARGO X ANCHO X PROFUNDIDAD: 60 X 50 X 50','NEOCLASICO','RETRATO IDEALIZADO DEL POETA','YESO ORIGINAL');
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('TORSO FEMENINO','01-01-1925','ESCULTURA','FIGURA','LARGO X ANCHO X PROFUNDIDAD: 50 X 40 X 30','MODERNO','FRAGMENTO CORPORAL MODERNISTA','BRONCE');
 --PINTURAS MUSEO PICASSO
-INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES ('LAS TRES GRACIAS','01-01-1923','PINTURA','MITOLOGIA','CLASICISMO','CUBISMO CON INFLUENCIA CLASICA','OLEO Y CARBONCILLO EN LIENZO','200 X 150 CM');
-INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES ('CHICA DE LA CALLE','01-01-1899','PINTURA','REALISMO','MODERNISMO','REALISMO SOCIAL CON INFLUENCIA MODERNISTA','OLEO EN LIENZO','46 X 55 CM');
-INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES('MATERNIDAD','01-01-1923','PINTURA','MATERNIDAD','NEOCLASICISMO','NEOCLASICISMO CON INFLUENCIA SENTIMENTAL','CARBONCILLO EN LIENZO COLOREADA','130 X 97 CM');
+INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES ('LAS TRES GRACIAS','01-01-1923','PINTURA','MITOLOGIA','CLASICISMO','CUBISMO CON INFLUENCIA CLASICA','OLEO Y CARBONCILLO EN LIENZO','LARGO X ANCHO: 200 X 150');
+INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES ('CHICA DE LA CALLE','01-01-1899','PINTURA','REALISMO','MODERNISMO','REALISMO SOCIAL CON INFLUENCIA MODERNISTA','OLEO EN LIENZO','LARGO X ANCHO: 46 X 55');
+INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES('MATERNIDAD','01-01-1923','PINTURA','MATERNIDAD','NEOCLASICISMO','NEOCLASICISMO CON INFLUENCIA SENTIMENTAL','CARBONCILLO EN LIENZO COLOREADA','LARGO X ANCHO: 130 X 97');
 --ESCULTURAS MUSEO DE CATALUNYA
-INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES('TROFEO ALEGORICO DEL COMERCIO MARITIMO','01-01-1802','ESCULTURA','ALEGORIA','NEOCLASISMO','ESCULTURA NEOCLASICA CON INFLUENCIA ACADEMICA','TERRACOTA','23 X 11.5 X 8.5 CM');
+INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES('TROFEO ALEGORICO DEL COMERCIO MARITIMO','01-01-1802','ESCULTURA','ALEGORIA','NEOCLASISMO','ESCULTURA NEOCLASICA CON INFLUENCIA ACADEMICA','TERRACOTA','LARGO X ANCHO X PROFUNDIDAD: 23 X 11.5 X 8.5');
 INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES('LEON CON EL ESCUDO DE BARCELONA', '01-01-1801','ESCULTURA','HERALDICA','NEOCLASISMO','ESCULTURA HERALDICA CON INFLUENCIA NEOCLASICA','MARMOL','NO ESPECIFICADAS');
 INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES('CAPITEL DE CASTELLTERCOL','01-01-1101','ESCULTURA','ARQUITECTURA','ROMANICO','ELEMENTO ARQUITECTONICO ROMANICO','PIEDRA CALIZA','NO ESPECIFICADAS');
 
@@ -218,6 +230,13 @@ INSERT INTO art_ob(id_artista,id_obra)VALUES(4,15);
 INSERT INTO art_ob(id_artista,id_obra)VALUES(5,16);
 INSERT INTO art_ob(id_artista,id_obra)VALUES(6,17);
 INSERT INTO art_ob(id_artista,id_obra)VALUES(3,18);
+
+INSERT INTO art_ob(id_artista,id_obra)VALUES(7,6);
+INSERT INTO art_ob(id_artista,id_obra)VALUES(8,5);
+INSERT INTO art_ob(id_artista,id_obra)VALUES(9,1);
+INSERT INTO art_ob(id_artista,id_obra)VALUES(10,2);
+INSERT INTO art_ob(id_artista,id_obra)VALUES(11,3);
+INSERT INTO art_ob(id_artista,id_obra)VALUES(12,4);
 
 --empleado_mant_vig
 INSERT into empleado_mant_vig(doc_identidad, nombre, apellido, tipo) VALUES ('3947','JUAN','GARCIA','VIGILANCIA');
@@ -243,13 +262,13 @@ INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo,
 
 --Carnavalet
 INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'DIRECCIÓN GENERAL', 'DIRECCION', 'ENCARGADA DE LA GESTIÓN Y ESTRATEGIA DEL MUSEO.', NULL, NULL);
-INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'DE PARTMAENTO DE CONSERVACIÓN', 'DEPARTAMENTO', 'SUPERVISA LA PRESERVACIÓN DE LAS COLECCIONES.', NULL, NULL);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'DEPARTMAENTO DE CONSERVACIÓN', 'DEPARTAMENTO', 'SUPERVISA LA PRESERVACIÓN DE LAS COLECCIONES.', NULL, NULL);
 INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'INVESTIGACIÓN', 'DEPARTAMENTO', 'ESTUDIA Y CATALOGA LAS COLECCIONES DEL MUSEO.', NULL, NULL);
 INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'EDUCACIÓN Y MEDIACIÓN CULTURAL', 'DEPARTAMENTO', 'DESARROLLA PROGRAMAS EDUCATIVOS Y VISITAS GUIADAS.', NULL, NULL);
-INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, ' GESTIÓN Y ADMINISTRACIÓN', 'DEPARTAMENTO', 'MANEJA PRESUPUESTOS, RECURSOS HUMANOS Y LOGÍSTICA.', 1, NULL);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'GESTIÓN Y ADMINISTRACIÓN', 'DEPARTAMENTO', 'MANEJA PRESUPUESTOS, RECURSOS HUMANOS Y LOGÍSTICA.', NULL, NULL);
 INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'COMUNICACIÓN', 'DEPARTAMENTO', 'PROMUEVE EL MUSEO Y ORGANIZA EXPOSICIONES.', NULL, NULL);
-INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'RESTAURACIÓN', 'SECCION', 'ENCARGADA DE LA RESTAURACIÓN DE PIEZAS.', 1, 2);
-INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'ARCHIVOS HISTÓRICOS', 'SECCION', 'GESTIÓN DE DOCUMENTOS Y REGISTROS HISTÓRICOS.', 1, 3);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'RESTAURACIÓN', 'SECCION', 'ENCARGADA DE LA RESTAURACIÓN DE PIEZAS.', 6, 8);
+INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (6, 'ARCHIVOS HISTÓRICOS', 'SECCION', 'GESTIÓN DE DOCUMENTOS Y REGISTROS HISTÓRICOS.', 6, 9);
 
 
 
