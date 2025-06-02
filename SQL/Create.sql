@@ -131,7 +131,7 @@ CREATE table obras(
 	fecha_elaboracion DATE NOT NULL,
 	tipo VARCHAR(9) NOT NULL,
 	tematica VARCHAR(30) NOT NULL,
-	tamano varchar(30) NOT NULL,
+	tamano varchar(55) NOT NULL,
 	periodo varchar(40),
 	descrip_mov_art_est varchar(100),
 	descrip_material varchar(100),
