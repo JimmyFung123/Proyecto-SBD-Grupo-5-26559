@@ -1,11 +1,12 @@
 INSERT INTO lugar_geografico (nombre, tipo,continente) VALUES ('ARGENTINA','P','AM');
 INSERT INTO lugar_geografico(nombre,tipo,continente)VALUES('ALEMANIA','P','EU');
 INSERT INTO lugar_geografico (nombre, tipo, continente) VALUES ('FRANCIA','P','EU');
+--los inserts de arriba deben hacerse separados para que cargue
 INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('CIUDAD AUTONOMA','EST',1);
-INSERT INTO lugar_geografico(nombre,tipo,continente,id_padre)VALUES('BUNDESLAND','EST','EU',2);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre)VALUES('BUNDESLAND','EST',2);
 INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('BUENOS AIRES','CIU',2);
-INSERT INTO lugar_geografico(nombre,tipo,continente,id_padre)VALUES('DUSSELDORF','CIU','EU',4);
-INSERT INTO lugar_geografico(nombre,tipo,continente,id_padre)VALUES('FRANCFORT DEL MENO','CIU','EU',4);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre)VALUES('DUSSELDORF','CIU',4);
+INSERT INTO lugar_geografico(nombre,tipo,id_padre)VALUES('FRANCFORT DEL MENO','CIU',4);
 INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('ILE-DE-FRANCE','EST',3);
 INSERT INTO lugar_geografico (nombre, tipo, id_padre) VALUES ('PARIS','CIU',9);
 
