@@ -51,6 +51,19 @@ INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'05-06-2
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'06-06-2025','10:00:00','18:00:00');
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'07-06-2025','10:00:00','18:00:00');
 
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(1,'01-06-2025','10:00:00','19:30:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(1,'03-06-2025','11:00:00','19:30:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(1,'04-06-2025','11:00:00','19:30:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(1,'05-06-2025','11:00:00','19:30:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(1,'06-06-2025','11:00:00','19:30:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(1,'07-06-2025','10:00:00','19:30:00');
+
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(2,'01-06-2025','11:00:00','20:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(2,'03-06-2025','11:00:00','19:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(2,'04-06-2025','11:00:00','19:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(2,'05-06-2025','11:00:00','19:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(2,'06-06-2025','11:00:00','19:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(2,'07-06-2025','11:00:00','20:00:00');
 --estructura fisica
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion) VALUES(3,'EDIFICIO KUNSTPALAST','EDIFICIO','COMPLEJO ARQUITECTÓNICO EHRENHOF (2001)','EHRENHOF 4-5, 40479 DÜSSELDORF');
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PLANTA BAJA','PISO','COLECCIÓN PERMANENTE Y RECEPCIÓN',3,1);
