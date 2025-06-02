@@ -40,3 +40,14 @@ INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'THURSDA
 INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'FRIDAY','10:00:00','21:00:00');
 INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'SATURDAY','10:00:00','18:00:00');
 INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'SUNDAY','10:00:00','18:00:00');
+
+INSERT INTO lugar_geografico(nombre, tipo,continente) VALUES ('ESPANA','P','EU');
+INSERT INTO lugar_geografico(nombre, tipo, id_padre) VALUES ('CIUDAD AUTONOMA','EST','1');
+INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('MALAGA','CIU','2');
+
+INSERT INTO lugar_geografico(nombre,tipo, id_padre) VALUES ('CATALUNA','EST',1);
+INSERT INTO lugar_geografico(nombre, tipo, id_padre) VALUES ('BARCELONA','CIU','4');
+
+INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES ('MUSEO PICASSO MALAGA', 'PUBLICA','27-10-2003','EXHIBIR EL ARTE DE PICASSO CON SU CIUDAD','3');
+INSERT INTO museos(nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DART DE CATALUNYA', 'PUBLICA','11-11-1934', 'SER ESPACIO DE CONOCIMIENTO, DEBATE, VINCULO SOCIAL Y PARTICIPACION PARA EL SERVICIO PUBLICO','5');
+
