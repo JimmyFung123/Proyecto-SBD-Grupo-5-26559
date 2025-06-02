@@ -1,6 +1,4 @@
--- Database: PROYECTO BD
 
--- DROP DATABASE IF EXISTS "PROYECTO BD";
 
 CREATE TABLE EMPLEADO_PROFESIONAL(
 	id SERIAL PRIMARY KEY,
@@ -132,9 +130,9 @@ CREATE table obras(
 	nombre VARCHAR(50) NOT NULL,
 	fecha_elaboracion DATE NOT NULL,
 	tipo VARCHAR(9) NOT NULL,
-	tematica VARCHAR(15) NOT NULL,
-	tamano varchar(40) NOT NULL,
-	periodo varchar(30),
+	tematica VARCHAR(30) NOT NULL,
+	tamano varchar(30) NOT NULL,
+	periodo varchar(40),
 	descrip_mov_art_est varchar(100),
 	descrip_material varchar(100),
 	CONSTRAINT tipo_de_obra CHECK(tipo IN('PINTURA','ESCULTURA'))
