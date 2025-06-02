@@ -73,6 +73,15 @@ INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id
 --obras CORREN
 INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('EL NACIMIENTO DE LA VIRGEN', '01-01-1685','PINTURA','RELIGIOSA','Arte Siglo XII al Siglo XVIII','ESCUELA ESPAÑOLA S.XVII CON ESTILO BARROCO','SOBRE TELA AL ÓLEO', 'LARGO X ANCHO:50.5 X 64.5 CM');
 INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('LA FLAGELACION', '01-01-1600','PINTURA','RELIGIOSA','ARTE SIGLO XII AL SIGLO XVIII','ESCUELA ITALIANA DEL SIGLO XVI CON ESTILO MANIERISMO','SOBRE PAPEL SOBRE CARTON CON TINTA MARRÓN Y PLUMA', 'LARGO X ANCHO:28.8 X 23.8 CM');
+--Guimet
+INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('BUDA DE GANDHARA', '0100-01-01', 'ESCULTURA', 'RELIGIOSO', ' PERIODO GRECO-BÚDICO', 'INFLUENCIA GRECO-BÚDICA, EXPRESIÓN SERENA', 'PIEDRA TALLADA', '150CM X 80CM X 50CM');
+INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('BUDA Y BODHISATTVAS', '1100-01-01', 'ESCULTURA', 'RELIGIOSO', 'DINASTÍA SONG', 'ICONOGRAFÍA BUDISTA, DETALLES DORADOS', 'BRONCE', '160CM X 90CM X 60CM');
+INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('RETRATO DE EMPERADOR', '1700-01-01', 'PINTURA', 'HISTÓRICO', 'DINASTÍA QING', 'DINASTÍA QING, DETALLES REALISTAS', 'ÓLEO SOBRE SEDA', '100CM X 70CM X 2CM');
+--carnavalet
+INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('ESTATUA DE LUIS XIV', '1700-01-01', 'ESCULTURA', 'HISTÓRICO', 'PERIODO BARROCO', 'ESTILO BARROCO, DETALLES ORNAMENTALES', 'BRONCE', '220CM X 120CM X 90CM');
+INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES  ('LA BASTILLA EN LLAMAS', '1789-07-14', 'PINTURA', 'HISTÓRICO', 'REVOLUCIÓN FRANCESA', 'MOVIMIENTO EXPRESIVO, COLORES INTENSOS', 'ÓLEO SOBRE TELA', '130CM X 95CM X 3CM');
+INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('VISTA DE NOTRE-DAME', '1600-01-01', 'PINTURA', 'ARQUITECTURA', 'RENACIMIENTO FRANCÉS', 'PERSPECTIVA DETALLADA, JUEGO DE LUCES', 'ÓLEO SOBRE MADERA', '135CM X 95CM X 3CM');
+
 
 --empleado_mant_vig
 INSERT into empleado_mant_vig(doc_identidad, nombre, apellido, tipo) VALUES ('3947','JUAN','GARCIA','VIGILANCIA');
