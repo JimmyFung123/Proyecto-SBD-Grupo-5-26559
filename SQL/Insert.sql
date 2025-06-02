@@ -26,3 +26,17 @@ INSERT INTO IDIOMAS(nombre)VALUES('ALEMAN');
 INSERT INTO IDIOMAS(nombre)VALUES('ESPAÑOL');
 
 INSERT INTO E_I(id_empleado,id_idioma)VALUES(1,1);
+
+INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'TUESDAY','11:00:00','18:00:00');
+INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'WEDNESDAY','11:00:00','18:00:00');
+INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'THURSDAY','11:00:00','21:00:00');
+INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'FRIDAY','11:00:00','18:00:00');
+INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'SATURDAY','11:00:00','18:00:00');
+INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'SUNDAY','11:00:00','18:00:00');
+
+INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'TUESDAY','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'WEDNESDAY','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'THURSDAY','10:00:00','21:00:00');
+INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'FRIDAY','10:00:00','21:00:00');
+INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'SATURDAY','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'SUNDAY','10:00:00','18:00:00');
