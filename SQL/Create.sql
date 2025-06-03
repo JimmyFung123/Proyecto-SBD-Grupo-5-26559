@@ -157,9 +157,9 @@ CREATE TABLE historico_historia_museo(
 CREATE TABLE estructura_fisica(
 	id_museo INT NOT NULL,
 	id SERIAL NOT NULL,
-	nombre varchar(30) NOT NULL,
+	nombre varchar(50) NOT NULL,
 	tipo varchar(8) NOT NULL,
-	descripcion varchar(60),
+	descripcion varchar(150),
 	direccion varchar(75),
 	id_padre_museo INT,
 	id_padre_estructura INT, 
@@ -173,7 +173,7 @@ CREATE TABLE sala_exp(
 	id_museo INT NOT NULL,
 	id_estructura_fisica INT NOT NULL,
 	id SERIAL NOT NULL,
-	nombre varchar(10),
+	nombre varchar(25),
 	descripcion varchar(75),
 	CONSTRAINT FK_estructura FOREIGN KEY (id_museo,id_estructura_fisica) REFERENCES estructura_fisica(id_museo,id),
 	CONSTRAINT PK_sala PRIMARY KEY (id_museo,id_estructura_fisica,id)
