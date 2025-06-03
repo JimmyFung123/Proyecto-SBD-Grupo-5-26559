@@ -243,14 +243,13 @@ CREATE TABLE ASIGNACION_MENSUAL(
 
 CREATE TABLE COL_SAL(
 	id_museo1 INT NOT NULL,
-	id_museo2 INT NOT NULL,
 	id_estructura_org INT NOT NULL,
 	id_coleccion INT NOT NULL,
-	id_museo INT NOT NULL,
+	id_museo2 INT NOT NULL,
 	id_estructura_fisica INT NOT NULL,
 	id_sala INT NOT NULL,
 	orden NUMERIC (2,0) NOT NULL,
-	CONSTRAINT FK_sala FOREIGN KEY (id_museo, id_estructura_fisica, id_sala) REFERENCES SALA_EXP (id_museo,id_estructura_fisica,id),
+	CONSTRAINT FK_sala FOREIGN KEY (id_museo2, id_estructura_fisica, id_sala) REFERENCES SALA_EXP (id_museo,id_estructura_fisica,id),
 	CONSTRAINT FK_coleccion FOREIGN KEY (id_museo, id_estructura_org, id_coleccion) REFERENCES COLECCIONES (id_museo,id_estructura_org,id),
 	CONSTRAINT PK_col_sal PRIMARY KEY(id_museo1,id_estructura_org,id_coleccion,id_museo2, id_estructura_fisica,id_sala)
 );

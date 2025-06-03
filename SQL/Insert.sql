@@ -431,3 +431,7 @@ INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUE
 INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 29, 'ARTE ORIENTAL', 'PIEZAS DE ARTE ASIÁTICO EN PARÍS.');
 INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 29, 'INFLUENCIA ASIA', 'IMPACTO DEL ARTE ASIÁTICO EN LA HISTORIA PARISINA.');
 
+--Eventos
+INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes) VALUES (5, '30-01-2025', '08-05-2025', 'ARTE JEMER', 'EXPOSICION', 'EXPOSICIÓN DE BRONCES REALES DE ANGKOR, CON 240 OBRAS.', 12.00, 300,);
+INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES (6, '20-04-2025', '02-06-2025', 'MACARONS MASTERCLASS', 'EVENTO', 'CLASE DE REPOSTERÍA CON UN CHEF EXPERTO EN MACARONS.', 60.00, 150, 'INSTITUTO DE COCINA DE PARÍS');
+INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES (6, '23-05-2024', '01-08-2024', 'TOUR GASTRONÓMICO', 'EVENTO', 'RECORRIDO VIP POR LA GASTRONOMÍA PARISINA EN LE MARAIS.', 85.00, 100, 'ACADEMIA FRANCESA DE GOURMET');
