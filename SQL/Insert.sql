@@ -426,3 +426,4 @@ INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUE
 -- Salas en Colección Asiática
 INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 29, 'ARTE ORIENTAL', 'PIEZAS DE ARTE ASIÁTICO EN PARÍS.');
 INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 29, 'INFLUENCIA ASIA', 'IMPACTO DEL ARTE ASIÁTICO EN LA HISTORIA PARISINA.');
+
