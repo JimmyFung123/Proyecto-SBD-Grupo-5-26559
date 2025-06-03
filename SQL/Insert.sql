@@ -132,47 +132,47 @@ INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion,id_padr
 
 --Estructura física Carnavalet
 -- Edificios principales
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'HÔTEL CARNAVALET', 'EDIFICIO', 'EDIFICIO PRINCIPAL DEL MUSEO.', '23 RUE DE SÉVIGNÉ, 75003 PARÍS', NULL, NULL);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'HÔTEL CARNAVALET', 'EDIFICIO', 'EDIFICIO PRINCIPAL DEL MUSEO.', '23 RUE DE SÉVIGNÉ, 75003 PARÍS', NULL, NULL);--17
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'HÔTEL LE PELLETIER', 'EDIFICIO', 'SEGUNDO EDIFICIO DEL MUSEO.', '12 RUE DES FRANCS BOURGEOIS, 75003 PARÍS', NULL, NULL);
 -- Pisos en Hôtel Carnavalet
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'PLANTA BAJA', 'PISO', 'EXPOSICIONES PERMANENTES Y RECEPCIÓN.', NULL, 6, 17);
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'PRIMER PISO', 'PISO', 'SALAS DEDICADAS A LA HISTORIA DE PARÍS.', NULL, 6, 17);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'PRIMER PISO', 'PISO', 'SALAS DEDICADAS A LA HISTORIA DE PARÍS.', NULL, 6, 17);--20
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'SEGUNDO PISO', 'PISO', 'ESPACIOS ADMINISTRATIVOS Y ARCHIVO.', NULL, 6, 17);
 -- Pisos en Hôtel Le Pelletier
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'PLANTA BAJA', 'PISO', 'ORANGERIE Y RECEPCIÓN.', NULL, 6, 18);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'PLANTA BAJA', 'PISO', 'ORANGERIE Y RECEPCIÓN.', NULL, 6, 18);--22
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'PRIMER PISO', 'PISO', 'EXPOSICIONES ESPECIALES Y TEMPORALES.', NULL, 6, 18);
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'SEGUNDO PISO', 'PISO', 'SALAS DE ARCHIVO Y ESTUDIO.', NULL, 6, 18);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'SEGUNDO PISO', 'PISO', 'SALAS DE ARCHIVO Y ESTUDIO.', NULL, 6, 18);--24
 -- Areas en Hôtel Carnavalet
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'GALERÍA REVOLUCIÓN', 'AREA', 'COLECCIONES SOBRE LA REVOLUCIÓN FRANCESA.', NULL, 6, 19);
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'SALÓN SIGLO XIX', 'AREA', 'ARTE Y OBJETOS DEL SIGLO XIX.', NULL, 6, 20);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'SALÓN SIGLO XIX', 'AREA', 'ARTE Y OBJETOS DEL SIGLO XIX.', NULL, 6, 20);--26
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'BIBLIOTECA HISTÓRICA', 'AREA', 'ARCHIVOS Y DOCUMENTOS HISTÓRICOS.', NULL, 6, 21);
 -- Areas en Hôtel Le Pelletier
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'ORANGERIE', 'AREA', 'ESPACIO DE RECEPCIÓN Y EXPOSICIONES TEMPORALES.', NULL, 6, 22);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'ORANGERIE', 'AREA', 'ESPACIO DE RECEPCIÓN Y EXPOSICIONES TEMPORALES.', NULL, 6, 22);--28
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'COLECCIÓN ASIÁTICA', 'AREA', 'SALA DEDICADA AL ARTE ASIÁTICO Y SU INFLUENCIA.', NULL, 6, 23);
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'ARCHIVO ESTUDIOS', 'AREA', 'GESTIÓN DOCUMENTAL Y ESTUDIO DE COLECCIONES.', NULL, 6, 24);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (6, 'ARCHIVO ESTUDIOS', 'AREA', 'GESTIÓN DOCUMENTAL Y ESTUDIO DE COLECCIONES.', NULL, 6, 24);--30
 
 --Estructura física GUIMET
 -- Edificios principales
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'EDIFICIO PRINCIPAL', 'EDIFICIO', 'COLECCIÓN PERMANENTE DE ARTE ASIÁTICO.', '6 PLACE D’IÉNA, 75116 PARÍS', NULL, NULL);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'EDIFICIO PRINCIPAL', 'EDIFICIO', 'COLECCIÓN PERMANENTE DE ARTE ASIÁTICO.', '6 PLACE D’IÉNA, 75116 PARÍS', NULL, NULL);--31
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'HÔTEL D’HEIDELBACH', 'EDIFICIO', 'EXPOSICIONES ESPECIALES Y PANTEÓN BUDISTA.', '19 AVENUE D’IÉNA, 75116 PARÍS', NULL, NULL);
 -- Pisos en Edificio Principal
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'PLANTA BAJA', 'PISO', 'RECEPCIÓN Y TIENDA DEL MUSEO.', NULL, 5, 31);
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'PRIMER PISO', 'PISO', 'COLECCIONES DE ARTE CHINO Y JAPONÉS.', NULL, 5, 31);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'PRIMER PISO', 'PISO', 'COLECCIONES DE ARTE CHINO Y JAPONÉS.', NULL, 5, 31);--34
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'SEGUNDO PISO', 'PISO', 'ARTE DEL SUDESTE ASIÁTICO Y LA INDIA.', NULL, 5, 31);
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'TERCER PISO', 'PISO', 'ARTE BUDISTA Y TIBETANO.', NULL, 5, 31);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'TERCER PISO', 'PISO', 'ARTE BUDISTA Y TIBETANO.', NULL, 5, 31);--36
 -- Pisos en Hôtel d’Heidelbach
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'PLANTA BAJA', 'PISO', 'PANTEÓN BUDISTA Y ESPACIO DE MEDITACIÓN.', NULL, 5, 32);
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'PRIMER PISO', 'PISO', 'EXPOSICIONES ESPECIALES Y COLECCIONES PRIVADAS.', NULL, 5, 32);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'PRIMER PISO', 'PISO', 'EXPOSICIONES ESPECIALES Y COLECCIONES PRIVADAS.', NULL, 5, 32);--38
 -- Areas en Edificio Principal
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'ZONA BIENVENIDA', 'AREA', 'ÁREA DE RECEPCIÓN Y TIENDA DEL MUSEO.', NULL, 5, 33);
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'ARTE CHINO', 'AREA', 'SALA DEDICADA AL ARTE CHINO.', NULL, 5, 34);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'ARTE CHINO', 'AREA', 'SALA DEDICADA AL ARTE CHINO.', NULL, 5, 34);--40
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'ARTE JAPONÉS', 'AREA', 'SALA DEDICADA AL ARTE JAPONÉS.', NULL, 5, 34);
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'ARTE SUDESTE ASIÁTICO', 'AREA', 'ESCULTURA KHMER Y ARTE DE TAILANDIA.', NULL, 5, 35);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'ARTE SUDESTE ASIÁTICO', 'AREA', 'ESCULTURA KHMER Y ARTE DE TAILANDIA.', NULL, 5, 35);--42
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'ARTE INDIA', 'AREA', 'MINIATURAS MOGOLES Y ARTE HINDÚ.', NULL, 5, 35);
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'ARTE BUDISTA', 'AREA', 'ESTATUAS DE BUDA Y ARTE RITUAL BUDISTA.', NULL, 5, 36);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (5, 'ARTE BUDISTA', 'AREA', 'ESTATUAS DE BUDA Y ARTE RITUAL BUDISTA.', NULL, 5, 36);--44
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (2, 'ARTE TIBETANO', 'AREA', 'MANDALAS Y TANKAS TIBETANOS.', NULL, 5, 36);
 -- Areas en Hôtel d’Heidelbach
-INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (2, 'PANTEÓN BUDISTA', 'AREA', 'ESTATUAS Y ESPACIO DE MEDITACIÓN.', NULL, 5, 37);
+INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (2, 'PANTEÓN BUDISTA', 'AREA', 'ESTATUAS Y ESPACIO DE MEDITACIÓN.', NULL, 5, 37);--46
 INSERT INTO estructura_fisica (id_museo, nombre, tipo, descripcion, direccion, id_padre_museo, id_padre_estructura) VALUES (2, 'EXPO ESPECIAL', 'AREA', 'ÁREA PARA EXPOSICIONES TEMPORALES.', NULL, 5, 38);
 
 --artistas
@@ -312,3 +312,45 @@ INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_pa
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'DESARROLLO','DEPARTAMENTO','RECAUDACIÓN DE FONDOS Y DESARROLLO INSTITUCIONAL',4,41);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'DIGITALIZACIÓN','SUBDEPARTAMENTO','PROYECTOS DIGITALES Y COLECCIÓN ONLINE',4,42);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'ARQUITECTURA','SUBDEPARTAMENTO','MANTENIMIENTO Y PROYECTOS ARQUITECTÓNICOS',4,49);
+
+
+--Salas_exp
+
+--Salas_exp GUIMET 
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES 
+-- Salas en Arte Chino
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 40, 'DINASTÍA TANG', 'PIEZAS DE LA DINASTÍA TANG.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 40, 'CERÁMICA CHINA', 'COLECCIÓN DE CERÁMICA ANTIGUA CHINA.');
+-- SALAS EN ARTE JAPONÉS
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 41, 'UKIYO-E', 'PINTURAS Y GRABADOS JAPONESES.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 41, 'ARTE SAMURAI', 'ARTE Y OBJETOS RELACIONADOS CON LOS SAMURÁIS.');
+-- SALAS EN ARTE SUDESTE ASIÁTICO
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 42, 'ESCULTURA KHMER', 'ESCULTURA DE CAMBOYA Y ÉPOCA KHMER.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 42, 'ARTE TAILANDIA', 'ARTE BUDISTA DE TAILANDIA.');
+-- SALAS EN ARTE INDIA
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 43, 'MINIATURAS MOGOLES', 'PINTURA EN MINIATURA DE LA ÉPOCA MOGOL.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 43, 'ARTE HINDÚ', 'ESCULTURA Y ARTE RELIGIOSO HINDÚ.');
+-- SALAS EN ARTE BUDISTA
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 44, 'BUDAS GANDHARA', 'ESTATUAS DE BUDA INFLUENCIADAS POR EL ARTE GRECO-BUDISTA.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 44, 'ICONOGRAFÍA BUDISTA', 'REPRESENTACIONES Y SÍMBOLOS DEL BUDISMO.');
+-- SALAS EN ARTE TIBETANO
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 45, 'MANDALAS', 'COLECCIÓN DE MANDALAS TIBETANOS.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 45, 'ARTE RITUAL', 'OBJETOS RITUALES USADOS EN PRÁCTICAS TIBETANAS.');
+-- SALAS EN PANTEÓN BUDISTA
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 46, 'SALA BUDAS', 'SALÓN DE ESTATUAS BUDISTAS.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 46, 'MEDITACIÓN', 'ESPACIO DEDICADO A LA MEDITACIÓN BUDISTA.');
+-- SALAS EN EXPO ESPECIAL
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 47, 'EXPOSICIÓN TEMPORAL', 'COLECCIÓN ESPECIAL SEGÚN LA TEMPORADA.');
+
+
+--Salas_exp Carnavalet
+-- Salas en Galería Revolución
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 25, 'REVOLUCIÓN', 'EXHIBICIÓN DE OBJETOS Y DOCUMENTOS DE LA REVOLUCIÓN FRANCESA.');
+-- Salas en Salón Siglo XIX
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 26, 'ARTE MOBILIARIO', 'ARTE, MOBILIARIO Y OBJETOS REPRESENTATIVOS DEL SIGLO XIX.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 26, 'HISTORIA S. XIX', 'EXPOSICIÓN SOBRE LOS EVENTOS HISTÓRICOS DEL SIGLO XIX.');
+-- Salas en Orangerie
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 28, 'EXPO TEMP', 'SALA DE EXPOSICIONES TEMPORALES.');
+-- Salas en Colección Asiática
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 29, 'ARTE ORIENTAL', 'PIEZAS DE ARTE ASIÁTICO EN PARÍS.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 29, 'INFLUENCIA ASIA', 'IMPACTO DEL ARTE ASIÁTICO EN LA HISTORIA PARISINA.');
