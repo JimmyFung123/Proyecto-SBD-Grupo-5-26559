@@ -30,6 +30,11 @@ INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('VENETO','EST',27);
 INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('VENECIA','CIU',28);
 INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('TOSCANA','EST',27);
 INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ('FLORENCIA','CIU',30);
+INSERT INTO lugar_geografico (nombre,tipo,id_padre) VALUES ('AUVERNIA-RÓDANO-ALPES', 'EST', 3); 
+INSERT INTO lugar_geografico (nombre,tipo,id_padre) VALUES ('LYON', 'CIU', 32); 
+INSERT INTO lugar_geografico (nombre,tipo,id_padre) VALUES ('BORGOÑA-FRANCO CONDADO', 'EST', 3);
+INSERT INTO lugar_geografico (nombre,tipo,id_padre) VALUES ('DIJON', 'CIU', 34);
+
 --museos CORREN
 INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DE BELLAS ARTES','PUBLICA','16-07-1895','LA MISIÓN PRINCIPAL DEL MNBA SE CENTRA EN LA CONSERVACIÓN, EXHIBICIÓN, INVESTIGACIÓN Y DIFUSIÓN DEL ARTE Y CONOCIMIENTO CULTURAL.',8);
 INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO DE ARTE MODERNO DE BUENOS AIRES','PUBLICA','11-04-1956','EL MAMBA BUSCA SER UN CENTRO DE REFERENCIA PARA EL ARTE DE NUESTRO TIEMPO, IMPULSANDO LA EXPERIMENTACIÓN, EL DIÁLOGO Y EL ACCESO A LAS PRÁCTICAS ARTÍSTICAS MÁS RELEVANTES.',8);
@@ -189,6 +194,10 @@ INSERT INTO ARTISTAS(p_nombre,p_apellido,s_apellido,nacimiento,deceso,id_lugar) 
 INSERT INTO ARTISTAS(p_nombre,p_apellido,nacimiento,deceso,apodo,id_lugar) VALUES ('JACOPO','NEGRETI', '01-01-1544','17-10-1628','PALMA EL JOVEN', 29 );
 INSERT INTO ARTISTAS(p_nombre,p_apellido,nacimiento,deceso,id_lugar) VALUES ('BICCI','DI LORENZO', '01-01-1373','06-05-1452', 31 );
 INSERT INTO ARTISTAS(p_nombre,p_apellido,s_apellido,nacimiento,id_lugar) VALUES ('MAX','GÓMEZ','CANLE', '01-01-1972', 8 );
+
+INSERT INTO artistas (p_nombre,p_apellido,nacimiento, deceso, id_lugar) VALUES ('ANTOINE','COYSEVOX','29-09-1640', '10-10-1720', 33); 
+INSERT INTO artistas (p_nombre,p_apellido,nacimiento, deceso, id_lugar) VALUES ('JEAN-BAPTISTE','LALLEMAND','17-08-1716', '01-01-1803', 35); 
+
 --obras CORREN
 --MUSEO NACIONAL DE BELLAS ARTES
 INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ('EL NACIMIENTO DE LA VIRGEN', '01-01-1685','PINTURA','RELIGIOSA','ARTE DEL SIGLO XII AL SIGLO XVIII','ESCUELA ESPAÑOLA S.XVII CON ESTILO BARROCO','SOBRE TELA AL ÓLEO', 'LARGO X ANCHO: 50.5 X 64.5');  
@@ -238,6 +247,10 @@ INSERT INTO art_ob(id_artista,id_obra)VALUES(9,1);
 INSERT INTO art_ob(id_artista,id_obra)VALUES(10,2);
 INSERT INTO art_ob(id_artista,id_obra)VALUES(11,3);
 INSERT INTO art_ob(id_artista,id_obra)VALUES(12,4);
+
+--obras francesas
+INSERT INTO art_ob(id_artista,id_obra) VALUES (10, 13);
+INSERT INTO art_ob(id_artista,id_obra) VALUES (11, 14);
 
 --empleado_mant_vig
 INSERT into empleado_mant_vig(doc_identidad, nombre, apellido, tipo) VALUES ('3947','JUAN','GARCIA','VIGILANCIA');
