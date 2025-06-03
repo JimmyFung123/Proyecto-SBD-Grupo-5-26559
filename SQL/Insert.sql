@@ -348,30 +348,34 @@ INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo,
 INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (1, 'DEPARTAMENTO DE RECURSOS HUMANOS', 'DEPARTAMENTO', 'ENCARGADO DE LA GESTIÓN DEL PERSONAL DEL MUSEO.', 1, 15);
 INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (1, 'DEPARTAMENTO DE MARKETING Y COMUNICACION', 'DEPARTAMENTO', 'ENCARGADA DE LA PRESENCIA ONLINE Y DE LA IMAGEN DEL MUSEO Y DIFUSION DE LAS ACTIVIDADES DEL MISMO.', 1, 15);
 --Kunstpalast
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion)VALUES(3,'DIRECCIÓN','DIRECCION','DIRECCIÓN GENERAL DEL MUSEO');
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'CURADURÍA','DEPARTAMENTO','DEPARTAMENTO DE CURADORES Y CONTENIDO ARTÍSTICO',3,30);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'ARTE MODERNO','SECCION','SECCIÓN DE ARTE MODERNO Y CONTEMPORÁNEO',3,31);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'ARTE ANTIGUO','SECCION','SECCIÓN DE ARTE ANTIGUO Y PINTURA CLÁSICA',3,31);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'CONSERVACIÓN','DEPARTAMENTO','DEPARTAMENTO DE RESTAURACIÓN Y CONSERVACIÓN',3,30);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'RESTAURACIÓN PINTURA','SUBSECCION','TALLER DE RESTAURACIÓN DE PINTURA',3,34);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'RESTAURACIÓN ESCULTURA','SUBSECCION','TALLER DE RESTAURACIÓN DE ESCULTURA',3,34);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion)VALUES(3,'DIRECCIÓN','DIRECCION','DIRECCIÓN GENERAL DEL MUSEO');--30
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'CURADURÍA','DEPARTAMENTO','DEPARTAMENTO DE CURADORES Y CONTENIDO ARTÍSTICO',3,30);--31
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'ARTE MODERNO','SECCION','SECCIÓN DE ARTE MODERNO Y CONTEMPORÁNEO',3,31);--32
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'ARTE ANTIGUO','SECCION','SECCIÓN DE ARTE ANTIGUO Y PINTURA CLÁSICA',3,31);--33
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'CONSERVACIÓN','DEPARTAMENTO','DEPARTAMENTO DE RESTAURACIÓN Y CONSERVACIÓN',3,30);--34
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'TALLERES RESTAURACIÓN','SECCIÓN','AGRUPA TALLERES TÉCNICOS',3,34);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'LABORATORIOS','SUBDEPARTAMENTO','UNIDAD DE LABORATORIOS',3,35);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'RESTAURACIÓN PINTURA','SUBSECCION','TALLER DE RESTAURACIÓN DE PINTURA',3,36);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'RESTAURACIÓN ESCULTURA','SUBSECCION','TALLER DE RESTAURACIÓN DE ESCULTURA',3,36);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'EDUCACIÓN','DEPARTAMENTO','DEPARTAMENTO DE PROGRAMAS EDUCATIVOS',3,30);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'ADMINISTRACIÓN','DEPARTAMENTO','DEPARTAMENTO ADMINISTRATIVO Y FINANCIERO',3,30);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'COMUNICACIÓN','DEPARTAMENTO','DEPARTAMENTO DE PRENSA Y RELACIONES PÚBLICAS',3,30);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'EXPOSICIONES TEMPORALES','SECCION','ORGANIZACIÓN DE EXPOSICIONES TEMPORALES',3,31);
 --STADEL
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion)VALUES(4,'DIRECCIÓN','DIRECCION','DIRECCIÓN GENERAL DEL MUSEO');
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'CURADURÍA','DEPARTAMENTO','DEPARTAMENTO DE INVESTIGACIÓN Y CURADURÍA',4,41);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'PINTURA ANTIGUA','SECCION','COLECCIÓN DE PINTURA ANTIGUA (HASTA 1800)',4,42);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'ARTE MODERNO','SECCION','COLECCIÓN DE ARTE MODERNO (1800-1945)',4,42);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'ARTE CONTEMPORÁNEO','SECCION','COLECCIÓN DE ARTE CONTEMPORÁNEO (DESDE 1945)',4,42);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'GRÁFICA','SECCION','GABINETE DE ESTAMPAS Y DIBUJOS',4,42);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'CONSERVACIÓN','DEPARTAMENTO','LABORATORIOS DE CONSERVACIÓN Y RESTAURACIÓN',4,41);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'EDUCACIÓN','DEPARTAMENTO','DEPARTAMENTO DE EDUCACIÓN Y PROGRAMAS PÚBLICOS',4,41);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'BIBLIOTECA','DEPARTAMENTO','BIBLIOTECA ESPECIALIZADA EN HISTORIA DEL ARTE',4,41);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'DESARROLLO','DEPARTAMENTO','RECAUDACIÓN DE FONDOS Y DESARROLLO INSTITUCIONAL',4,41);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'DIGITALIZACIÓN','SUBDEPARTAMENTO','PROYECTOS DIGITALES Y COLECCIÓN ONLINE',4,42);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'ARQUITECTURA','SUBDEPARTAMENTO','MANTENIMIENTO Y PROYECTOS ARQUITECTÓNICOS',4,49);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'CURADURÍA','DEPARTAMENTO','DEPARTAMENTO DE INVESTIGACIÓN Y CURADURÍA',4,43);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'PINTURA ANTIGUA','SECCION','COLECCIÓN DE PINTURA ANTIGUA (HASTA 1800)',4,44);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'ARTE MODERNO','SECCION','COLECCIÓN DE ARTE MODERNO (1800-1945)',4,44);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'ARTE CONTEMPORÁNEO','SECCION','COLECCIÓN DE ARTE CONTEMPORÁNEO (DESDE 1945)',4,44);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'GRÁFICA','SECCION','GABINETE DE ESTAMPAS Y DIBUJOS',4,44);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'CONSERVACIÓN','DEPARTAMENTO','LABORATORIOS DE CONSERVACIÓN Y RESTAURACIÓN',4,43);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'EDUCACIÓN','DEPARTAMENTO','DEPARTAMENTO DE EDUCACIÓN Y PROGRAMAS PÚBLICOS',4,43);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'BIBLIOTECA','DEPARTAMENTO','BIBLIOTECA ESPECIALIZADA EN HISTORIA DEL ARTE',4,43);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'DESARROLLO','DEPARTAMENTO','RECAUDACIÓN DE FONDOS Y DESARROLLO INSTITUCIONAL',4,43);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'TECNOLOGÍA','SECCIÓN','SOPORTE TECNOLÓGICO Y DIGITAL',4,44);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'DIGITALIZACIÓN','SUBDEPARTAMENTO','PROYECTOS DIGITALES Y COLECCIÓN ONLINE',4,53);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'INFRAESTRUCTURA','SECCIÓN','GESTIÓN DE ESPACIOS FÍSICOS',4,51);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'ARQUITECTURA','SUBDEPARTAMENTO','MANTENIMIENTO Y PROYECTOS ARQUITECTÓNICOS',4,55);
 --museo de arte moderno de buenos aires
 INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (2, 'DIRECCIÓN GENERAL', 'DIRECCION', 'ENCARGADA DE SUPERVISAR LAS AREAS ABARCADAS POR LOS DEPARTAMENTOS Y DE DEFINIR LA VISION ESTRATEGICA E INTEGRAL DEL MUSEO.', NULL, NULL);
 INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo, id_padre_estructura) VALUES (2, 'DEPARTAMENTO DE CURADURIA Y COLECCIONES', 'DEPARTAMENTO', 'ENCARGADO DE LA GESTION, CATALOGACION Y DOCUMENTACION DE LAS COLECCIONES.', 2, 53);
