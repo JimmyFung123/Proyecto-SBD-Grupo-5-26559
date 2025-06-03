@@ -173,7 +173,7 @@ CREATE TABLE sala_exp(
 	id_museo INT NOT NULL,
 	id_estructura_fisica INT NOT NULL,
 	id SERIAL NOT NULL,
-	nombre varchar(25),
+	nombre varchar(50),
 	descripcion varchar(75),
 	CONSTRAINT FK_estructura FOREIGN KEY (id_museo,id_estructura_fisica) REFERENCES estructura_fisica(id_museo,id),
 	CONSTRAINT PK_sala PRIMARY KEY (id_museo,id_estructura_fisica,id)

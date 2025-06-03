@@ -186,17 +186,18 @@ INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'PISO 1','PISO','ARTE INTERNACIONAL DEL SIGLO XX Y ARTE ARGENTINO DEL SIGLO XX, SALAS DE EXPOSICION TEMPORALES',1,48);
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'PISO 2','PISO','SALAS DE EXPOSICIÓN TEMPORALES Y TERRAZAS',1,48);
 --PLANTA BAJA
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'ARTE FRANCÉS SIGLO XIX','AREA','ROMANTICISMO, REALISMO, IMPRESIONISMO',1,49);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'ARTE EUROPEO SIGLO XVIII','AREA','MANIERISMO Y BARROCO, COLECCION GUERRICO Y COLECCION HIRSCH',1,49);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'ARTE ARGENTINO SIGLO XIX','AREA','ESCENAS COSTUMBRISTAS,RETRATOS Y PAISAJES',1,49);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'ARTE FRANCÉS','AREA','ROMANTICISMO, REALISMO, IMPRESIONISMO',1,49);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'ARTE EUROPEO','AREA','MANIERISMO Y BARROCO, COLECCION GUERRICO Y COLECCION HIRSCH',1,49);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'ARTE ARGENTINO','AREA','ESCENAS COSTUMBRISTAS,RETRATOS Y PAISAJES',1,49);
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'ARTE COLONIAL','AREA','ARTE RELIGIOSO,RETRATOS Y ESCENAS BÍBLICAS',1,49);
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'BIBLIOTECA','AREA','DOCUMENTACION DE OBRAS Y COLECCIONES BIBLIOGRAFICAS',1,49);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'EXPOSICION TEMPORARIA','AREA','ARTE A GRAN FORMATO',1,49);
 --PISO 1
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'REALISMO SOCIAL','AREA','ENFOQUE EN LA ESCUELA DE LA BOCA ENTRE 1920-1945',1,50);
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'EXPOSICIÓN TEMPORARIA','AREA','ENFOCADA EN EVENTOS Y COLECCIONES TEMPORALES',1,50);
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'ARTE CONCRETO','AREA','ENFOQUE EN EL ARTE ABSTRACTO ENTRE 1945-1970',1,50);
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'ARTE LATINOAMERICANO','AREA','ENFOQUE EN ARTE ARGENTINO ENTRE 1910-1945',1,50);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'MODERNISMO ENTRE SIGLOS','AREA','MODERNISMO,SIMBOLISMOS Y PAISAJES ENTRE 1910-1925',1,50);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'MODERNISMO ENTRE SIGLOS','AREA','MODERNISMO,SIMBOLISMOS Y PAISAJES',1,50);
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'VANGUARDIAS RIOPLATENSES','AREA','COLECCIÓN MARIA LUISA BEMBERG ENTRE 1920-1945',1,50);
 --PISO 2
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(1,'EXPOSICIÓN TEMPORARIA','AREA','ENFOQUE EVENTOS Y COLECCIONES TEMPORALES',1,51);
@@ -205,28 +206,28 @@ INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id
 
 --estructura fisica MUSEO DE ARTE MODERNO DE BUENOS AIRES
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion) VALUES(2,'EDIFICIO PRINCIPAL','EDIFICIO','ESPACIOS DIAFANOS,TECHOS ALTOS Y TEMATICA INDUSTRIAL','AVENIDA SAN JUAN 350, C1147AAO, BUENOS AIRES.');
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PLANTA BAJA','PISO','ENFOCADO PRINCIPALMENTE A EXPOSICIONES TEMPORALES A GRAN ESCALA Y COLECCIONES ROTATIVAS',2,65);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PISO 1','PISO','COLECCIONES PERMANENTES DE ARTE ENFOCADO EN CUBISMO,ABSTRACCIONISMO,SURREALISMO Y EXPOSICIONES TEMPORALES DE MENOR ESCALA',2,65);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PISO 2','PISO','TEMÁTICAS SOCIALES, POLÍTICAS, IDENTARIAS Y TECNOLÓGICAS',2,65);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PISO 3','PISO','ENFOCADO EN PROYECTOS ESPECIALES E INVESTIGACIONES EN CURSO, ENFOCADO EN ACTIVIDADES EDUCATIVAS',2,65);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PLANTA BAJA','PISO','ENFOCADO PRINCIPALMENTE A EXPOSICIONES TEMPORALES A GRAN ESCALA Y COLECCIONES ROTATIVAS',2,66);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PISO 1','PISO','COLECCIONES PERMANENTES DE ARTE ENFOCADO EN CUBISMO,ABSTRACCIONISMO,SURREALISMO Y EXPOSICIONES TEMPORALES DE MENOR ESCALA',2,66);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PISO 2','PISO','TEMÁTICAS SOCIALES, POLÍTICAS, IDENTARIAS Y TECNOLÓGICAS',2,66);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PISO 3','PISO','ENFOCADO EN PROYECTOS ESPECIALES E INVESTIGACIONES EN CURSO, ENFOCADO EN ACTIVIDADES EDUCATIVAS',2,66);
 
 --PLANTA BAJA
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'EXPOSICIÓN TEMPORAL A GRAN ESCALA','AREA','ENFOCADA EN OBRAS DE GRAN TAMAÑO Y FORMATO',2,66);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PROPUESTAS NOVEDOSAS','AREA','ENFOCADA EN PROPUESTAS DE OBRAS VANGUARDISTAS Y EXPERIMENTALES',2,66);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PINTURA-FOTOGRAFIA','AREA','PINTURAS Y FOTOGRAFIAS DE GRAN FORMATO',2,66);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'EXPOSICIÓN TEMPORAL A GRAN ESCALA','AREA','ENFOCADA EN OBRAS DE GRAN TAMAÑO Y FORMATO',2,67);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PROPUESTAS NOVEDOSAS','AREA','ENFOCADA EN PROPUESTAS DE OBRAS VANGUARDISTAS Y EXPERIMENTALES',2,67);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PINTURA-FOTOGRAFIA','AREA','PINTURAS Y FOTOGRAFIAS DE GRAN FORMATO',2,67);
 --PISO 1
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'ARTE MODERNO ARGENTINO','AREA','COLECCIÓN PERMANENTE DE ARTE ARGENTINO INDIVIDUAL Y COLABORATIVO DEL SIGLO XX',2,67);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'ARTE MODERNO INTERNACIONAL','AREA','COLECCIÓN PERMANENTE DE ARTE INTERNACIONAL INDIVIDUAL Y COLABORATIVO DEL SIGLO XX',2,67);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'ARTE MODERNO ARGENTINO','AREA','COLECCIÓN PERMANENTE DE ARTE ARGENTINO INDIVIDUAL Y COLABORATIVO DEL SIGLO XX',2,68);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'ARTE MODERNO INTERNACIONAL','AREA','COLECCIÓN PERMANENTE DE ARTE INTERNACIONAL INDIVIDUAL Y COLABORATIVO DEL SIGLO XX',2,68);
 --PISO 2
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'EXPOSICIONES TEMPORALES DE BAJA ESCALA','AREA','EXPOSICIONES DE ENFOQUE CONCEPTUAL DE ARTISTAS EMERGENTES',2,68);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'ARTE SOCIAL','AREA','ENFOCADO EN OBRAS DE TEMATICAS SOCIALES Y POLITICAS',2,68);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'ESCULTURA CONCEPTUAL','AREA','ENFOQUE EN LA ESCULTURA CONTEMPORANEA DE ARTISTAS DE TRAYECTORIA MEDIA',2,68);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'VIDEOARTE','AREA','ENFOQUE EN FOTOGRAFIA DIGITAL Y ARTE INMERSIVO',2,68);
---PISO 3
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PROYECTOS ESPECIALES','AREA','PROYECTOS DOCUMENTALES EN CURSO DE MENOR ESCALA',2,69);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'INVESTIGACIONES','AREA','INVESTIGACIONES DOCUMENTALES INDIVIDUALES Y GRUPALES EN CURSO',2,69);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'EXPOSICIONES INTIMAS','AREA','EXPOSICIONES EXCLUSIVAS DE MENOR ESCALA',2,69);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'EXPOSICIONES TEMPORALES DE BAJA ESCALA','AREA','EXPOSICIONES DE ENFOQUE CONCEPTUAL DE ARTISTAS EMERGENTES',2,69);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'ARTE SOCIAL','AREA','ENFOCADO EN OBRAS DE TEMATICAS SOCIALES Y POLITICAS',2,69);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'ESCULTURA CONCEPTUAL','AREA','ENFOQUE EN LA ESCULTURA CONTEMPORANEA DE ARTISTAS DE TRAYECTORIA MEDIA',2,69);
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'VIDEOARTE','AREA','ENFOQUE EN FOTOGRAFIA DIGITAL Y ARTE INMERSIVO',2,69);
+--PISO 3
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PROYECTOS ESPECIALES','AREA','PROYECTOS DOCUMENTALES EN CURSO DE MENOR ESCALA',2,70);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'INVESTIGACIONES','AREA','INVESTIGACIONES DOCUMENTALES INDIVIDUALES Y GRUPALES EN CURSO',2,70);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'EXPOSICIONES INTIMAS','AREA','EXPOSICIONES EXCLUSIVAS DE MENOR ESCALA',2,70);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'VIDEOARTE','AREA','ENFOQUE EN FOTOGRAFIA DIGITAL Y ARTE INMERSIVO',2,70);
 --artistas
 INSERT INTO ARTISTAS(P_NOMBRE,S_NOMBRE,P_APELLIDO,APODO,NACIMIENTO,DECESO,ID_LUGAR)VALUES('PABLO','RUIZ','PICASSO','PAU DE GOSOL','25-10-1881','08-04-1973',16);
 INSERT INTO artistas(p_nombre,s_nombre,p_apellido,nacimiento,deceso,id_lugar)VALUES('JOHANN','BAPTIST','HAGENAUER','01-01-1732','01-01-1810',19);
@@ -431,3 +432,37 @@ INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUE
 INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 29, 'ARTE ORIENTAL', 'PIEZAS DE ARTE ASIÁTICO EN PARÍS.');
 INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 29, 'INFLUENCIA ASIA', 'IMPACTO DEL ARTE ASIÁTICO EN LA HISTORIA PARISINA.');
 
+--SALAS_EXP del Museo Nacional de Bellas Artes
+--arte frances
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 52, 'ARTE FRANCES DEL SIGLO XIX', 'PINTURAS Y ESCULTURAS DE ARTISTAS FRANCESES DEL SIGLO XIX.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 52, 'ARTE FRANCES COLECCION SANTAMARINA', 'COLECCIÓN DONADA POR MERCEDES SANTAMARINA EN 1970.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 52, 'AGUSTE RODIN', 'COLECCIÓN DE ESCULTURAS DEL ESCULTOR AGUSTE RODIN.');
+--arte europeo
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO DEL SIGLO XVII AL XIX', 'PINTURAS Y ESCULTURAS DE EUROPEAS DE LA COLECCIÓN GUERRICO.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO DEL SIGLO XII AL XVI', 'OBRAS QUE PARTEN DEL ARTE MEDIEVAL AL NEOCLASISISMO TEMPRANO.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO DEL SIGLO XVIII', 'OBRAS DESTACADAS DEL ROROCÓ Y DEL NEOCLASISISMO TEMPRANO.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO BARROCO', 'OBRAS DESTACADAS DEL BARROCO Y MANIERISMO.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO DEL SIGLO XV AL XVIII', 'OBRAS ENFOCADAS EN LA COLECCIÓN HIRSCH.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE PAISES BAJOS SIGLO XVII', 'OBRAS ENFOCADAS EN ARTISTAS HOLANDESES DEL SIGLO XVII.');
+--arte argentino
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 54, 'ARTE ARGENTINO SIGLO XIX', 'PINTURAS Y ESCULTURAS DESTACADAS DE ARTISTAS ARGENTINOS.');
+--arte colonial
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 55, 'ARTE DE LOS ANTIGUOS PUEBLOS ANDINOS', 'OBRAS DE PUEBLOS COMO LOS NAZCA,INCA,HUARI,ETC.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 55, 'ARTE COLONIAL', 'OBRAS DE ARTE SACRO Y DECORATIVO DURANTE EL PERIODO VIRREINAL.');
+--REALISMO SOCIAL
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 58, 'ESCUELA DE LA BOCA Y REALISMO SOCIAL', 'OBRAS DE CONCEPTO SOCIAL ENTRE 1920-1945');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 58, 'ARTE MODERNO DE ENTREGUERREAS', 'OBRAS ENTRE LA PRIMERA Y SEGUNDA GUERRA MUNDIAL.');
+--MODERNISMO ENTRE SIGLOS
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 62, 'MODERNISMO ENTRE SIGLOS', 'OBRAS MODERNISTAS ENTRE 1900-1920.');
+--EXPOSICION TEMPORARIA
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 57, 'PABELLON DE EXPOSICIONES TEMPORARIAS', 'SALA DE EXPOSICIONES TEMPORALES DE GRAN ESCALA EN PLANTA BAJA.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 59, 'SALA DE EXPOSICIONES TEMPORALES', 'SALA DE EXPOSICIONES TEMPORALES DE MENOR ESCALA EN EL PRIMER PISO.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 64, 'SALA DE EXPOSICIONES', 'SALA DE EXPOSICIONES ESPECIALES EN EL SEGUNDO PISO.');
+--ARTE CONCRETO
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 60, 'ARTE CONCRETO Y ABSTRACCION', 'OBRAS ABSTRACTAS ENTRE 1945-1970.');
+--ARTE LATINOAMERICANO
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 61, 'ARTE LATINOAMERICANO Y ARGENTINO', 'OBRAS DE ARTISTAS LATINOS ENTRE 1910-1945.');
+--VANGUARDIAS RIOPLATENSES
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 63, 'VANGUARDIAS RIOPLATENSES 1910-1925', 'OBRAS DE ARTISTAS PIONEROS DE RIO DE LA PLATA.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 63, 'VANGUARDIAS RIOPLATENSES 1920-1950', 'COLECCION ESPECIFICA DE LA ARTISTA MARIA LUISA BEMBERG.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 63, 'VANGUARDIAS EUROPEAS Y RIOPLATENSES 1920-1945', 'OBRAS DE ARTISTAS ARGENTINOS CON INSPIRACION EN LA VANGUARDIA EUROPEA.');
