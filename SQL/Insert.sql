@@ -172,23 +172,24 @@ INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(8,'06-06-2
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(8,'07-06-2025','10:00:00','20:00:00');
 
 --estructura fisica
+--kunstpalast
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion) VALUES(3,'EDIFICIO KUNSTPALAST','EDIFICIO','COMPLEJO ARQUITECTÓNICO EHRENHOF (2001)','EHRENHOF 4-5, 40479 DÜSSELDORF');
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PLANTA BAJA','PISO','COLECCIÓN PERMANENTE Y RECEPCIÓN',3,1);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PISO 1','PISO','PINTURA ALEMANA S. XIX Y ESCUELA DE DÜSSELDORF',3,1);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PISO 2','PISO','ARTE GRÁFICO Y GABINETE DE DIBUJOS',3,1);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'SALA RUBENS','AREA','OBRAS FLAMENCAS Y BARROCAS',3,2);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'GALERIA MODERNA','AREA','EXPRESIONISMO Y VANGUARDIAS',3,3);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'ATRIO CENTRAL','AREA','ESCULTURAS Y EVENTOS TEMPORALES',3,2);
-
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion) VALUES(4,'EDIFICIO PRINCIPAL','EDIFICIO','SEDE HISTÓRICA NEORRENACENTISTA (1878)','SCHAUMAINKAI 63, 60596 FRANKFURT');
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SOTANO','PISO','EXPOSICIONES TEMPORALES Y ARTE CONTEMPORÁNEO',4,8);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'PLANTA BAJA','PISO','COLECCIÓN MEDIEVAL, RENACIMIENTO Y BARROCO',4,8);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'PISO 1','PISO','ARTE MODERNO (S. XIX-XX)',4,8);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SALA DURERO','AREA','OBRAS DE ALBERTO DURERO Y MAESTROS ALEMANES',4,11);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'GALERIA REMBRANDT','AREA','PINTURAS DEL SIGLO DE ORO HOLANDÉS',4,11);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'ALA IMPRESIONISTA','AREA','MONET, VAN GOGH Y POSTIMPRESIONISMO',4,12);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SALA BACON','AREA','ARTE CONTEMPORÁNEO (S. XX-XXI)',4,10);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion,id_padre_museo,id_padre_estructura) VALUES(4,'JARDIN ESCULTURAS','AREA','EXTERIOR CON ESCULTURAS MODERNAS','ACCESO POR HOLBEINSTEG',4,8);
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PLANTA BAJA','PISO','COLECCIÓN PERMANENTE Y RECEPCIÓN',3,1);--2
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PISO 1','PISO','PINTURA ALEMANA S. XIX Y ESCUELA DE DÜSSELDORF',3,1);--3
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'PISO 2','PISO','ARTE GRÁFICO Y GABINETE DE DIBUJOS',3,1);--4
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'SALA RUBENS','AREA','OBRAS FLAMENCAS Y BARROCAS',3,2);--5
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'GALERIA MODERNA','AREA','EXPRESIONISMO Y VANGUARDIAS',3,3);--6
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(3,'ATRIO CENTRAL','AREA','ESCULTURAS Y EVENTOS TEMPORALES',3,2);--7
+--stadel
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion) VALUES(4,'EDIFICIO PRINCIPAL','EDIFICIO','SEDE HISTÓRICA NEORRENACENTISTA (1878)','SCHAUMAINKAI 63, 60596 FRANKFURT');--8
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SOTANO','PISO','EXPOSICIONES TEMPORALES Y ARTE CONTEMPORÁNEO',4,8);--9
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'PLANTA BAJA','PISO','COLECCIÓN MEDIEVAL, RENACIMIENTO Y BARROCO',4,8);--10
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'PISO 1','PISO','ARTE MODERNO (S. XIX-XX)',4,8);--11
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SALA DURERO','AREA','OBRAS DE ALBERTO DURERO Y MAESTROS ALEMANES',4,10);--12
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'GALERIA REMBRANDT','AREA','PINTURAS DEL SIGLO DE ORO HOLANDÉS',4,10);--13
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'ALA IMPRESIONISTA','AREA','MONET, VAN GOGH Y POSTIMPRESIONISMO',4,11);--14
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(4,'SALA BACON','AREA','ARTE CONTEMPORÁNEO (S. XX-XXI)',4,9);--15
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion,id_padre_museo,id_padre_estructura) VALUES(4,'JARDIN ESCULTURAS','AREA','EXTERIOR CON ESCULTURAS MODERNAS','ACCESO POR HOLBEINSTEG',4,8);--16
 
 --Estructura física Carnavalet
 -- Edificios principales
@@ -416,7 +417,7 @@ INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_pa
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'CONSERVACIÓN','DEPARTAMENTO','DEPARTAMENTO DE RESTAURACIÓN Y CONSERVACIÓN',3,30);--34
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'TALLERES RESTAURACIÓN','SECCION','AGRUPA TALLERES TÉCNICOS',3,34);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'LABORATORIOS','SUBDEPARTAMENTO','UNIDAD DE LABORATORIOS',3,35);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'RESTAURACIÓN PINTURA','SUBSECCION','TALLER DE RESTAURACIÓN DE PINTURA',3,36);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'RESTAURACIÓN PINTURA','SUBSECCION','TALLER DE RESTAURACIÓN DE PINTURA',3,36);--37
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'RESTAURACIÓN ESCULTURA','SUBSECCION','TALLER DE RESTAURACIÓN DE ESCULTURA',3,36);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'EDUCACIÓN','DEPARTAMENTO','DEPARTAMENTO DE PROGRAMAS EDUCATIVOS',3,30);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'ADMINISTRACIÓN','DEPARTAMENTO','DEPARTAMENTO ADMINISTRATIVO Y FINANCIERO',3,30);
@@ -424,7 +425,7 @@ INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_pa
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(3,'EXPOSICIONES TEMPORALES','SECCION','ORGANIZACIÓN DE EXPOSICIONES TEMPORALES',3,31);
 --STADEL
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion)VALUES(4,'DIRECCIÓN','DIRECCION','DIRECCIÓN GENERAL DEL MUSEO');
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'CURADURÍA','DEPARTAMENTO','DEPARTAMENTO DE INVESTIGACIÓN Y CURADURÍA',4,43);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'CURADURÍA','DEPARTAMENTO','DEPARTAMENTO DE INVESTIGACIÓN Y CURADURÍA',4,43);--44
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'PINTURA ANTIGUA','SECCION','COLECCIÓN DE PINTURA ANTIGUA (HASTA 1800)',4,44);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'ARTE MODERNO','SECCION','COLECCIÓN DE ARTE MODERNO (1800-1945)',4,44);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'ARTE CONTEMPORÁNEO','SECCION','COLECCIÓN DE ARTE CONTEMPORÁNEO (DESDE 1945)',4,44);
@@ -456,90 +457,114 @@ INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo,
 
 --Salas_exp GUIMET 
 -- Salas en Arte Chino
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 40, 'DINASTÍA TANG', 'PIEZAS DE LA DINASTÍA TANG.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 40, 'CERÁMICA CHINA', 'COLECCIÓN DE CERÁMICA ANTIGUA CHINA.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 40, 'DINASTÍA TANG', 'PIEZAS DE LA DINASTÍA TANG.');--1
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 40, 'CERÁMICA CHINA', 'COLECCIÓN DE CERÁMICA ANTIGUA CHINA.');--2
 -- SALAS EN ARTE JAPONÉS
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 41, 'UKIYO-E', 'PINTURAS Y GRABADOS JAPONESES.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 41, 'ARTE SAMURAI', 'ARTE Y OBJETOS RELACIONADOS CON LOS SAMURÁIS.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 41, 'UKIYO-E', 'PINTURAS Y GRABADOS JAPONESES.');--3
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 41, 'ARTE SAMURAI', 'ARTE Y OBJETOS RELACIONADOS CON LOS SAMURÁIS.');--4
 -- SALAS EN ARTE SUDESTE ASIÁTICO
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 42, 'ESCULTURA KHMER', 'ESCULTURA DE CAMBOYA Y ÉPOCA KHMER.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 42, 'ARTE TAILANDIA', 'ARTE BUDISTA DE TAILANDIA.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 42, 'ESCULTURA KHMER', 'ESCULTURA DE CAMBOYA Y ÉPOCA KHMER.');--5
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 42, 'ARTE TAILANDIA', 'ARTE BUDISTA DE TAILANDIA.');--6
 -- SALAS EN ARTE INDIA
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 43, 'MINIATURAS MOGOLES', 'PINTURA EN MINIATURA DE LA ÉPOCA MOGOL.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 43, 'ARTE HINDÚ', 'ESCULTURA Y ARTE RELIGIOSO HINDÚ.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 43, 'MINIATURAS MOGOLES', 'PINTURA EN MINIATURA DE LA ÉPOCA MOGOL.');--7
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 43, 'ARTE HINDÚ', 'ESCULTURA Y ARTE RELIGIOSO HINDÚ.');--8
 -- SALAS EN ARTE BUDISTA
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 44, 'BUDAS GANDHARA', 'ESTATUAS DE BUDA INFLUENCIADAS POR EL ARTE GRECO-BUDISTA.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 44, 'ICONOGRAFÍA BUDISTA', 'REPRESENTACIONES Y SÍMBOLOS DEL BUDISMO.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 44, 'BUDAS GANDHARA', 'ESTATUAS DE BUDA INFLUENCIADAS POR EL ARTE GRECO-BUDISTA.');--9
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 44, 'ICONOGRAFÍA BUDISTA', 'REPRESENTACIONES Y SÍMBOLOS DEL BUDISMO.');--10
 -- SALAS EN ARTE TIBETANO
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 45, 'MANDALAS', 'COLECCIÓN DE MANDALAS TIBETANOS.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 45, 'ARTE RITUAL', 'OBJETOS RITUALES USADOS EN PRÁCTICAS TIBETANAS.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 45, 'MANDALAS', 'COLECCIÓN DE MANDALAS TIBETANOS.');--11
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 45, 'ARTE RITUAL', 'OBJETOS RITUALES USADOS EN PRÁCTICAS TIBETANAS.');--12
 -- SALAS EN PANTEÓN BUDISTA
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 46, 'SALA BUDAS', 'SALÓN DE ESTATUAS BUDISTAS.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 46, 'MEDITACIÓN', 'ESPACIO DEDICADO A LA MEDITACIÓN BUDISTA.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 46, 'SALA BUDAS', 'SALÓN DE ESTATUAS BUDISTAS.');--13
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 46, 'MEDITACIÓN', 'ESPACIO DEDICADO A LA MEDITACIÓN BUDISTA.');--14
 -- SALAS EN EXPO ESPECIAL
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 47, 'EXPOSICIÓN TEMPORAL', 'COLECCIÓN ESPECIAL SEGÚN LA TEMPORADA.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (5, 47, 'EXPOSICIÓN TEMPORAL', 'COLECCIÓN ESPECIAL SEGÚN LA TEMPORADA.');--15
 
 
 --Salas_exp Carnavalet
 -- Salas en Galería Revolución
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 25, 'REVOLUCIÓN', 'EXHIBICIÓN DE OBJETOS Y DOCUMENTOS DE LA REVOLUCIÓN FRANCESA.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 25, 'REVOLUCIÓN', 'EXHIBICIÓN DE OBJETOS Y DOCUMENTOS DE LA REVOLUCIÓN FRANCESA.');--16
 -- Salas en Salón Siglo XIX
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 26, 'ARTE MOBILIARIO', 'ARTE, MOBILIARIO Y OBJETOS REPRESENTATIVOS DEL SIGLO XIX.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 26, 'HISTORIA S. XIX', 'EXPOSICIÓN SOBRE LOS EVENTOS HISTÓRICOS DEL SIGLO XIX.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 26, 'ARTE MOBILIARIO', 'ARTE, MOBILIARIO Y OBJETOS REPRESENTATIVOS DEL SIGLO XIX.');--17
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 26, 'HISTORIA S. XIX', 'EXPOSICIÓN SOBRE LOS EVENTOS HISTÓRICOS DEL SIGLO XIX.');--18
 -- Salas en Orangerie
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 28, 'EXPO TEMP', 'SALA DE EXPOSICIONES TEMPORALES.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 28, 'EXPO TEMP', 'SALA DE EXPOSICIONES TEMPORALES.');--19
 -- Salas en Colección Asiática
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 29, 'ARTE ORIENTAL', 'PIEZAS DE ARTE ASIÁTICO EN PARÍS.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 29, 'INFLUENCIA ASIA', 'IMPACTO DEL ARTE ASIÁTICO EN LA HISTORIA PARISINA.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 29, 'ARTE ORIENTAL', 'PIEZAS DE ARTE ASIÁTICO EN PARÍS.');--20
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (6, 29, 'INFLUENCIA ASIA', 'IMPACTO DEL ARTE ASIÁTICO EN LA HISTORIA PARISINA.');--21
 
 --SALAS_EXP del Museo Nacional de Bellas Artes
 --arte frances
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 52, 'ARTE FRANCES DEL SIGLO XIX', 'PINTURAS Y ESCULTURAS DE ARTISTAS FRANCESES DEL SIGLO XIX.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 52, 'ARTE FRANCES COLECCION SANTAMARINA', 'COLECCIÓN DONADA POR MERCEDES SANTAMARINA EN 1970.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 52, 'AGUSTE RODIN', 'COLECCIÓN DE ESCULTURAS DEL ESCULTOR AGUSTE RODIN.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 52, 'ARTE FRANCES DEL SIGLO XIX', 'PINTURAS Y ESCULTURAS DE ARTISTAS FRANCESES DEL SIGLO XIX.');--22
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 52, 'ARTE FRANCES COLECCION SANTAMARINA', 'COLECCIÓN DONADA POR MERCEDES SANTAMARINA EN 1970.');--23
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 52, 'AGUSTE RODIN', 'COLECCIÓN DE ESCULTURAS DEL ESCULTOR AGUSTE RODIN.');--24
 --arte europeo
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO DEL SIGLO XVII AL XIX', 'PINTURAS Y ESCULTURAS DE EUROPEAS DE LA COLECCIÓN GUERRICO.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO DEL SIGLO XII AL XVI', 'OBRAS QUE PARTEN DEL ARTE MEDIEVAL AL NEOCLASISISMO TEMPRANO.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO DEL SIGLO XVIII', 'OBRAS DESTACADAS DEL ROROCÓ Y DEL NEOCLASISISMO TEMPRANO.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO BARROCO', 'OBRAS DESTACADAS DEL BARROCO Y MANIERISMO.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO DEL SIGLO XV AL XVIII', 'OBRAS ENFOCADAS EN LA COLECCIÓN HIRSCH.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE PAISES BAJOS SIGLO XVII', 'OBRAS ENFOCADAS EN ARTISTAS HOLANDESES DEL SIGLO XVII.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO DEL SIGLO XVII AL XIX', 'PINTURAS Y ESCULTURAS DE EUROPEAS DE LA COLECCIÓN GUERRICO.');--25
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO DEL SIGLO XII AL XVI', 'OBRAS QUE PARTEN DEL ARTE MEDIEVAL AL NEOCLASISISMO TEMPRANO.');--26
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO DEL SIGLO XVIII', 'OBRAS DESTACADAS DEL ROROCÓ Y DEL NEOCLASISISMO TEMPRANO.');--27
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO BARROCO', 'OBRAS DESTACADAS DEL BARROCO Y MANIERISMO.');--28
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE EUROPEO DEL SIGLO XV AL XVIII', 'OBRAS ENFOCADAS EN LA COLECCIÓN HIRSCH.');--29
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 53, 'ARTE PAISES BAJOS SIGLO XVII', 'OBRAS ENFOCADAS EN ARTISTAS HOLANDESES DEL SIGLO XVII.');--30
 --arte argentino
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 54, 'ARTE ARGENTINO SIGLO XIX', 'PINTURAS Y ESCULTURAS DESTACADAS DE ARTISTAS ARGENTINOS.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 54, 'ARTE ARGENTINO SIGLO XIX', 'PINTURAS Y ESCULTURAS DESTACADAS DE ARTISTAS ARGENTINOS.');--31
 --arte colonial
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 55, 'ARTE DE LOS ANTIGUOS PUEBLOS ANDINOS', 'OBRAS DE PUEBLOS COMO LOS NAZCA,INCA,HUARI,ETC.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 55, 'ARTE COLONIAL', 'OBRAS DE ARTE SACRO Y DECORATIVO DURANTE EL PERIODO VIRREINAL.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 55, 'ARTE DE LOS ANTIGUOS PUEBLOS ANDINOS', 'OBRAS DE PUEBLOS COMO LOS NAZCA,INCA,HUARI,ETC.');--32
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 55, 'ARTE COLONIAL', 'OBRAS DE ARTE SACRO Y DECORATIVO DURANTE EL PERIODO VIRREINAL.');--33
 --REALISMO SOCIAL
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 58, 'ESCUELA DE LA BOCA Y REALISMO SOCIAL', 'OBRAS DE CONCEPTO SOCIAL ENTRE 1920-1945');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 58, 'ARTE MODERNO DE ENTREGUERREAS', 'OBRAS ENTRE LA PRIMERA Y SEGUNDA GUERRA MUNDIAL.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 58, 'ESCUELA DE LA BOCA Y REALISMO SOCIAL', 'OBRAS DE CONCEPTO SOCIAL ENTRE 1920-1945');--34
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 58, 'ARTE MODERNO DE ENTREGUERREAS', 'OBRAS ENTRE LA PRIMERA Y SEGUNDA GUERRA MUNDIAL.');--35
 --MODERNISMO ENTRE SIGLOS
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 62, 'MODERNISMO ENTRE SIGLOS', 'OBRAS MODERNISTAS ENTRE 1900-1920.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 62, 'MODERNISMO ENTRE SIGLOS', 'OBRAS MODERNISTAS ENTRE 1900-1920.');--36
 --EXPOSICION TEMPORARIA
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 57, 'PABELLON DE EXPOSICIONES TEMPORARIAS', 'SALA DE EXPOSICIONES TEMPORALES DE GRAN ESCALA EN PLANTA BAJA.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 59, 'SALA DE EXPOSICIONES TEMPORALES', 'SALA DE EXPOSICIONES TEMPORALES DE MENOR ESCALA EN EL PRIMER PISO.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 64, 'SALA DE EXPOSICIONES', 'SALA DE EXPOSICIONES ESPECIALES EN EL SEGUNDO PISO.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 57, 'PABELLON DE EXPOSICIONES TEMPORARIAS', 'SALA DE EXPOSICIONES TEMPORALES DE GRAN ESCALA EN PLANTA BAJA.');--37
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 59, 'SALA DE EXPOSICIONES TEMPORALES', 'SALA DE EXPOSICIONES TEMPORALES DE MENOR ESCALA EN EL PRIMER PISO.');--38
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 64, 'SALA DE EXPOSICIONES', 'SALA DE EXPOSICIONES ESPECIALES EN EL SEGUNDO PISO.');--39
 --ARTE CONCRETO
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 60, 'ARTE CONCRETO Y ABSTRACCION', 'OBRAS ABSTRACTAS ENTRE 1945-1970.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 60, 'ARTE CONCRETO Y ABSTRACCION', 'OBRAS ABSTRACTAS ENTRE 1945-1970.');--40
 --ARTE LATINOAMERICANO
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 61, 'ARTE LATINOAMERICANO Y ARGENTINO', 'OBRAS DE ARTISTAS LATINOS ENTRE 1910-1945.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 61, 'ARTE LATINOAMERICANO Y ARGENTINO', 'OBRAS DE ARTISTAS LATINOS ENTRE 1910-1945.');--41
 --VANGUARDIAS RIOPLATENSES
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 63, 'VANGUARDIAS RIOPLATENSES 1910-1925', 'OBRAS DE ARTISTAS PIONEROS DE RIO DE LA PLATA.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 63, 'VANGUARDIAS RIOPLATENSES 1920-1950', 'COLECCION ESPECIFICA DE LA ARTISTA MARIA LUISA BEMBERG.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 63, 'VANGUARDIAS EUROPEAS Y RIOPLATENSES 1920-1945', 'OBRAS DE ARTISTAS ARGENTINOS CON INSPIRACION EN LA VANGUARDIA EUROPEA.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 63, 'VANGUARDIAS RIOPLATENSES 1910-1925', 'OBRAS DE ARTISTAS PIONEROS DE RIO DE LA PLATA.');--42
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 63, 'VANGUARDIAS RIOPLATENSES 1920-1950', 'COLECCION ESPECIFICA DE LA ARTISTA MARIA LUISA BEMBERG.');--43
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 63, 'VANGUARDIAS EUROPEAS Y RIOPLATENSES 1920-1945', 'OBRAS DE ARTISTAS ARGENTINOS CON INSPIRACION EN LA VANGUARDIA EUROPEA.');--44
 
 --SALAS_EXP MUSEO DE ARTE MODERNO DE BUENOS AIRES
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 72, 'SALA DE NOVEDADES', 'PINTURAS Y ESCULTURAS ROTATIVAS DE ARTISTAS EMERGENTES.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 73, 'SALA DE FOTOGRAFIA', 'COLECCIÓN DE OBRAS CENTRADAS EN FOTOGRAFIA Y PAISAJES.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 71, 'SALA DE EXPOSICIONES A GRAN ESCALA', 'SALA DE EXPOSICIONES TEMPORALES DE GRAN MAGNITUD.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 74, 'ARTE ARGENTINO CONTEMPORANEO', 'PINTURAS Y ESCULTURAS DE EXPOSICION PERMANENTES DE ARTISTAS ARGENTINOS.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 75, 'ARTE INTERNACIONAL CONTEMPORANEO', 'OBRAS PERMANENTES DE ARTISTAS EXTRANJEROS.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 76, 'SALA DE EXPOSICIONES A BAJA ESCALA', 'SALA DE EXPOSICIONES TEMPORALES DE MENOR MAGNITUD.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 77, 'SALA DE ARTE SOCIAL', 'OBRAS DE CONCEPTOS SOCIALES NACIONALES E INTERNACIONALES.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 78, 'SALA DE ESCULTURA CONCEPTUAL', 'COLECCIÓN DE ESCULTURAS CON CONCEPTOS NOVEDOSOS DE ARTISTAS DE RENOMBRE.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 79, 'SALA DE ARTE INMERSIVO', 'SALA DE EXPOSICIONES DE OBRAS CENTRADAS EN VIDEOARTE Y ARTE DIGITAL.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 80, 'SALA DE PROYECTOS ESPECIALES', 'OBRAS EN DESARROLLO CONJUNTO O INDIVIDUALES DE ARTISTAS CONTRASTADOS.');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 81, 'SALA DE INVESTIGACIONES', 'INVESTIGACIONES Y DOCUMENTACIÓN EN CURSO SOBRE OBRAS DEL MUSEO Y SUS ARTISTAS');
-INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 82, 'SALA DE EXPOSICIONES INTIMAS', 'SALA DE EXPOSICIONES TEMPORALES DE PÚBLICO REDUCIDO Y ACCESO EXCLUSIVO.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 72, 'SALA DE NOVEDADES', 'PINTURAS Y ESCULTURAS ROTATIVAS DE ARTISTAS EMERGENTES.');--45
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 73, 'SALA DE FOTOGRAFIA', 'COLECCIÓN DE OBRAS CENTRADAS EN FOTOGRAFIA Y PAISAJES.');--46
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 71, 'SALA DE EXPOSICIONES A GRAN ESCALA', 'SALA DE EXPOSICIONES TEMPORALES DE GRAN MAGNITUD.');--47
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 74, 'ARTE ARGENTINO CONTEMPORANEO', 'PINTURAS Y ESCULTURAS DE EXPOSICION PERMANENTES DE ARTISTAS ARGENTINOS.');--48
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 75, 'ARTE INTERNACIONAL CONTEMPORANEO', 'OBRAS PERMANENTES DE ARTISTAS EXTRANJEROS.');--49
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 76, 'SALA DE EXPOSICIONES A BAJA ESCALA', 'SALA DE EXPOSICIONES TEMPORALES DE MENOR MAGNITUD.');--50
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 77, 'SALA DE ARTE SOCIAL', 'OBRAS DE CONCEPTOS SOCIALES NACIONALES E INTERNACIONALES.');--51
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 78, 'SALA DE ESCULTURA CONCEPTUAL', 'COLECCIÓN DE ESCULTURAS CON CONCEPTOS NOVEDOSOS DE ARTISTAS DE RENOMBRE.');--52
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 79, 'SALA DE ARTE INMERSIVO', 'SALA DE EXPOSICIONES DE OBRAS CENTRADAS EN VIDEOARTE Y ARTE DIGITAL.');--53
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 80, 'SALA DE PROYECTOS ESPECIALES', 'OBRAS EN DESARROLLO CONJUNTO O INDIVIDUALES DE ARTISTAS CONTRASTADOS.');--54
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 81, 'SALA DE INVESTIGACIONES', 'INVESTIGACIONES Y DOCUMENTACIÓN EN CURSO SOBRE OBRAS DEL MUSEO Y SUS ARTISTAS');--55
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 82, 'SALA DE EXPOSICIONES INTIMAS', 'SALA DE EXPOSICIONES TEMPORALES DE PÚBLICO REDUCIDO Y ACCESO EXCLUSIVO.');--56
+
+--kunstpalast
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,2,'SALA DE ARTE DECORATIVO','VIDRIO, CERÁMICA Y ARTES APLICADAS (1700-1900)');--57
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,5,'SALA DE PINTURA FLAMENCA','MAESTROS FLAMENCOS SIGLOS XVI-XVII');--58
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,5,'SALA DE PINTURA BARROCA','MAESTROS DEL BARROCO SIGLOS XVI-XVIII');--59
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,6,'SALA DE EXPRESIONISMO','ARTISTAS DEL JUNGE RHINE Y BLUE REITER Y EXPRESIONISMO');--60
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,6,'SALA BAUHAUS','VANGUARDIAS: KANDINSKY, KLEE');--61
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,6,'SALA DADAÍSMO','VANGUARDIAS: HANNAH HÖCH, MAX ERNST');--62
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,6,'SALA NUEVA OBJETIVIDAD','VANGUARDIAS: OTTO DIX, GROSZ');--63
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,4,'GABINETE DE GRABADOS','ESTAMPAS Y GRABADOS (S. XV-XX)');--64
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,4,'SALA DE FOTOGRAFÍA','FOTOGRAFÍA HISTÓRICA (DESDE 1840)');--65
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,7,'SALA DE ESCULTURAS Y EVENTOS TEMPORALES','ESCULTURAS Y EVENTOS EN EL ATRIO CENTRAL');--66
+--stadel
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,15,'SALA DE ARTE COMTEMPORANEO','ARTE CONTEMPORÁNEO (S. XX-XXI)');--67
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,9,'SALA DE ARTE CONCEPTUAL','VANGUARDIAS: BEUYS, JOSEPH KOSUTH');--68
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,12,'SALA DE ARTE ALEMAN RENACENTISTA','	PINTURA ALEMANA RENACENTISTA');--69
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,13,'SALA DE ARTE HOLANDES','PINTURA HOLANDESA S. XVII');--70
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,14,'SALA IMPRESIONISTA Y POSTIMPRESIONISTA','IMPRESIONISMO Y POSTIMPRESIONISMO');--71
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,11,'SALA DE SURREALISMO','VANGUARDIAS: DALÍ, MAX ERNST');--72
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,11,'SALA EXPRESIONISMO ABSTRACTO','VANGUARDIAS: POLLOCK, DE KOONING');--73
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,10,'SALA DE PINTURA ITALIANA','RENACIMIENTO ITALIANO');--74
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,10,'SALA DE BARROCO FLAMENCO','BARROCO FLAMENCO');--75
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,10,'GABINETE DE MANIERISMO','MANIERISMO EUROPEO');--76
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,16,'JARDIN CON ESCULTURAS','ESCULTURAS MODERNAS');--77
 
 --Eventos
 INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes) VALUES (5, '30-01-2025', '08-05-2025', 'ARTE JEMER', 'EXPOSICION', 'EXPOSICIÓN DE BRONCES REALES DE ANGKOR, CON 240 OBRAS.', 12.00, 300);
@@ -605,6 +630,17 @@ INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palab
 INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (6, 8, 'VESTIGIOS ARQUEOLÓGICOS', 'RESTOS ARQUEOLÓGICOS DE LA ANTIGUA LUTECIA', 'ARQUEOLOGÍA', 1); --Sala 17
 INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (6, 8, 'DOCUMENTOS DE LA REVOLUCIÓN', 'CARTELES, CARTAS Y OBJETOS DE LA REVOLUCIÓN FRANCESA', 'REVOLUCIÓN', 2); -- Sala 16
 INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (6, 8, 'MOBILIARIO HISTÓRICO', 'MUEBLES Y DECORACIONES DE DISTINTAS ÉPOCAS', 'MOBILIARIO', 4); --Sala 17
+--kunstpalast
+INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(3,42,'COLECCIÓN TEMPORAL ACTUAL','EXPOSICIÓN TEMPORAL ACTUAL SOBRE TENDENCIAS CONTEMPORÁNEAS','TEMPORAL',1);--7
+INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(3,32,'COLECCIÓN DE ARTE MODERNO','OBRAS DE ARTE MODERNO Y CONTEMPORÁNEO DEL SIGLO XX','MODERNO',2);--8
+INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(3,32,'COLECCIÓN EXPRESIONISMO','OBRAS DEL MOVIMIENTO EXPRESIONISTA ALEMÁN','EXPRESIONISMO','EXPRESIONISMO',3);--9
+INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(3,33,'COLECCIÓN PINTURA ANTIGUA','OBRAS DE PINTURA EUROPEA DE LOS SIGLOS XIV AL XVIII','ANTIGUO',4);--10
+INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(3,33,'COLECCIÓN ESCULTURA CLÁSICA','ESCULTURAS Y RELIEVES DESDE LA ANTIGÜEDAD HASTA EL RENACIMIENTO','CLASICO',5);--11
+--stadel
+INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,45,'COLECCIÓN PINTURA ALEMANA','OBRAS MAESTRAS DE LA PINTURA ALEMANA (1300-1800)','ALEMAN',1);--12
+INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,45,'COLECCIÓN PINTURA ITALIANA','PINTURA ITALIANA DEL RENACIMIENTO Y BARROCO','ITALIANO',2);--13
+INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,46,'COLECCIÓN IMPRESIONISMO','OBRAS IMPRESIONISTAS Y POSTIMPRESIONISTAS','IMPRESIONISMO',3);--14
+INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,47,'COLECCIÓN ARTE CONTEMPORÁNEO','OBRAS DE ARTE DESDE 1945 HASTA LA ACTUALIDAD','CONTEMPORANEO',4);--15
 
 --col_sal
 INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (5, 2, 1, 5, 40, 1);
@@ -613,3 +649,18 @@ INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_e
 INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (6, 8, 4, 6, 26, 17);
 INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (6, 8, 5, 6, 25, 16);
 INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (6, 8, 6, 6, 26, 17);
+--kunstpalast
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,42,7,3,7,66);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,32,8,3,6,60);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,32,8,3,6,61);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,32,8,3,6,62);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,32,8,3,6,63);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,32,9,3,6,60);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,33,10,3,5,58);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,33,10,3,5,59);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,33,11,3,7,66);
+--stadel
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(4,45,12,4,12,69);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(4,45,13,4,10,74);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(4,46,14,4,14,71);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(4,47,15,4,15,67);
