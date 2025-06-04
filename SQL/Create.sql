@@ -72,7 +72,7 @@ CREATE TABLE EVENTOS (
 	nombre VARCHAR(20) NOT NULL,
 	tipo VARCHAR(10) NOT NULL,
 	descripcion VARCHAR(100) NOT NULL,
-	costo_dolares NUMERIC (3,2),
+	costo_dolares NUMERIC (4,2),
 	cantidad_visitantes NUMERIC (4,0),
 	institucion_educacional VARCHAR (30),
 	CONSTRAINT FK_museo FOREIGN KEY (id_museo) REFERENCES MUSEOS (id),
@@ -174,7 +174,7 @@ CREATE TABLE sala_exp(
 	id_estructura_fisica INT NOT NULL,
 	id SERIAL NOT NULL,
 	nombre varchar(50),
-	descripcion varchar(75),
+	descripcion varchar(100),
 	CONSTRAINT FK_estructura FOREIGN KEY (id_museo,id_estructura_fisica) REFERENCES estructura_fisica(id_museo,id),
 	CONSTRAINT PK_sala PRIMARY KEY (id_museo,id_estructura_fisica,id)
 );
@@ -200,7 +200,7 @@ CREATE TABLE colecciones(
     nombre varchar(50) not null,
     descripcion varchar(500) not null,
     palabra_clave varchar(20) not null,
-    orden_recorrido numeric(4) not null,
+    orden_recorrido numeric(4,0) not null,
 	constraint FK_id_estructura_org Foreign Key(id_museo,id_estructura_org) references estructura_org(id_museo,id),
     constraint PK_colecciones Primary Key(id_museo,id_estructura_org,id) 
 );
@@ -260,8 +260,8 @@ CREATE TABLE historico_obras_mov(
     fecha_adquisicion date NOT NULL,
     tipo_llegada varchar(50) NOT NULL,
     destacadas varchar(20) NOT NULL,
-    orden_recorrido numeric(4),
-    valor_monetario numeric(10) NOT NULL,
+    orden_recorrido numeric(4,0),
+    valor_monetario numeric(12,2) NOT NULL,
     id_emp_pro INTEGER NOT NULL,
     id_museo INTEGER NOT NULL,
     id_estructura_org INTEGER NOT NULL,

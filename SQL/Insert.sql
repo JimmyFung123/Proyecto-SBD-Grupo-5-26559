@@ -227,7 +227,6 @@ INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'PROYECTOS ESPECIALES','AREA','PROYECTOS DOCUMENTALES EN CURSO DE MENOR ESCALA',2,70);
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'INVESTIGACIONES','AREA','INVESTIGACIONES DOCUMENTALES INDIVIDUALES Y GRUPALES EN CURSO',2,70);
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'EXPOSICIONES INTIMAS','AREA','EXPOSICIONES EXCLUSIVAS DE MENOR ESCALA',2,70);
-INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'VIDEOARTE','AREA','ENFOQUE EN FOTOGRAFIA DIGITAL Y ARTE INMERSIVO',2,70);
 --artistas
 INSERT INTO ARTISTAS(P_NOMBRE,S_NOMBRE,P_APELLIDO,APODO,NACIMIENTO,DECESO,ID_LUGAR)VALUES('PABLO','RUIZ','PICASSO','PAU DE GOSOL','25-10-1881','08-04-1973',16);
 INSERT INTO artistas(p_nombre,s_nombre,p_apellido,nacimiento,deceso,id_lugar)VALUES('JOHANN','BAPTIST','HAGENAUER','01-01-1732','01-01-1810',19);
@@ -467,7 +466,25 @@ INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUE
 INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 63, 'VANGUARDIAS RIOPLATENSES 1920-1950', 'COLECCION ESPECIFICA DE LA ARTISTA MARIA LUISA BEMBERG.');
 INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (1, 63, 'VANGUARDIAS EUROPEAS Y RIOPLATENSES 1920-1945', 'OBRAS DE ARTISTAS ARGENTINOS CON INSPIRACION EN LA VANGUARDIA EUROPEA.');
 
+--SALAS_EXP MUSEO DE ARTE MODERNO DE BUENOS AIRES
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 72, 'SALA DE NOVEDADES', 'PINTURAS Y ESCULTURAS ROTATIVAS DE ARTISTAS EMERGENTES.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 73, 'SALA DE FOTOGRAFIA', 'COLECCIÓN DE OBRAS CENTRADAS EN FOTOGRAFIA Y PAISAJES.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 71, 'SALA DE EXPOSICIONES A GRAN ESCALA', 'SALA DE EXPOSICIONES TEMPORALES DE GRAN MAGNITUD.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 74, 'ARTE ARGENTINO CONTEMPORANEO', 'PINTURAS Y ESCULTURAS DE EXPOSICION PERMANENTES DE ARTISTAS ARGENTINOS.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 75, 'ARTE INTERNACIONAL CONTEMPORANEO', 'OBRAS PERMANENTES DE ARTISTAS EXTRANJEROS.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 76, 'SALA DE EXPOSICIONES A BAJA ESCALA', 'SALA DE EXPOSICIONES TEMPORALES DE MENOR MAGNITUD.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 77, 'SALA DE ARTE SOCIAL', 'OBRAS DE CONCEPTOS SOCIALES NACIONALES E INTERNACIONALES.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 78, 'SALA DE ESCULTURA CONCEPTUAL', 'COLECCIÓN DE ESCULTURAS CON CONCEPTOS NOVEDOSOS DE ARTISTAS DE RENOMBRE.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 79, 'SALA DE ARTE INMERSIVO', 'SALA DE EXPOSICIONES DE OBRAS CENTRADAS EN VIDEOARTE Y ARTE DIGITAL.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 80, 'SALA DE PROYECTOS ESPECIALES', 'OBRAS EN DESARROLLO CONJUNTO O INDIVIDUALES DE ARTISTAS CONTRASTADOS.');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 81, 'SALA DE INVESTIGACIONES', 'INVESTIGACIONES Y DOCUMENTACIÓN EN CURSO SOBRE OBRAS DEL MUSEO Y SUS ARTISTAS');
+INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 82, 'SALA DE EXPOSICIONES INTIMAS', 'SALA DE EXPOSICIONES TEMPORALES DE PÚBLICO REDUCIDO Y ACCESO EXCLUSIVO.');
+
 --Eventos
-INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes) VALUES (5, '30-01-2025', '08-05-2025', 'ARTE JEMER', 'EXPOSICION', 'EXPOSICIÓN DE BRONCES REALES DE ANGKOR, CON 240 OBRAS.', 12.00, 300,);
+INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes) VALUES (5, '30-01-2025', '08-05-2025', 'ARTE JEMER', 'EXPOSICION', 'EXPOSICIÓN DE BRONCES REALES DE ANGKOR, CON 240 OBRAS.', 12.00, 300);
 INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES (6, '20-04-2025', '02-06-2025', 'MACARONS MASTERCLASS', 'EVENTO', 'CLASE DE REPOSTERÍA CON UN CHEF EXPERTO EN MACARONS.', 60.00, 150, 'INSTITUTO DE COCINA DE PARÍS');
 INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES (6, '23-05-2024', '01-08-2024', 'TOUR GASTRONÓMICO', 'EVENTO', 'RECORRIDO VIP POR LA GASTRONOMÍA PARISINA EN LE MARAIS.', 85.00, 100, 'ACADEMIA FRANCESA DE GOURMET');
+--del museo nacional de bellas artes
+INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES (1, '07-06-2025', '28-06-2025', 'MUSEO SECRETO', 'EXPOSICION', 'VISITA GUIADA SOBRE LAS OBRAS MENOS MOSTRADAS DEL MUSEO.', 10.00, 100, 'UNIVERSIDAD DE BUENOS AIRES');
+--del museo de arte moderno de buenos aires
+INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes) VALUES (2, '13-06-2025', '17-06-2025', 'ARTE Y COMUNIDAD', 'EVENTO', 'REALIZACIÓN DE TALLERES SOBRE PRÁCTICAS DE ARTE CONTEMPORÁNEO.', 60.00, NULL);
