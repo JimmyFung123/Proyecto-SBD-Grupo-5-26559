@@ -528,3 +528,21 @@ INSERT INTO HISTORICO_HISTORIA_MUSEO (id_museo,anio,hechos) VALUES(2,'01-01-2010
 INSERT INTO HISTORICO_HISTORIA_MUSEO (id_museo,anio,hechos) VALUES(2,'01-01-2013','EN AGOSTO, VICTORIA NOORTHOORN ASUMIÓ LA DIRECCIÓN DEL MUSEO MODERNO. DURANTE SU GESTIÓN, EL MUSEO RECIBIÓ UN FUERTE APOYO DE LA COMUNIDAD ARTÍSTICA, LO QUE SE TRADUJO EN IMPORTANTES DONACIONES QUE ENRIQUECIERON SIGNIFICATIVAMENTE SU COLECCIÓN.');
 INSERT INTO HISTORICO_HISTORIA_MUSEO (id_museo,anio,hechos) VALUES(2,'01-01-2014','EL MUSEO MODERNO RECIBIÓ UNA DONACIÓN FUNDAMENTAL DE LA FUNDACIÓN AUGUSTO Y LEÓN FERRARI ARTE Y COLECCIÓN, QUE INCLUYÓ 72 OBRAS SOBRE PAPEL DE LEÓN FERRARI, UN ARTISTA EMBLEMÁTICO.');
 INSERT INTO HISTORICO_HISTORIA_MUSEO (id_museo,anio,hechos) VALUES(2,'01-01-2017','EL MUSEO RECIBIÓ UNA GENEROSA DONACIÓN DE LA COLECCIÓN PATRICIA PHELPS DE CISNEROS (CPPC), QUE CONSISTIÓ EN OCHO OBRAS DE ARTISTAS CONTEMPORÁNEOS COMO ERNESTO BALLESTEROS, ALEJANDRO CORUJEIRA, MATÍAS DUVILLE, EDUARDO NAVARRO, ELISABET SÁNCHEZ Y JUDI WERTHEIN.');
+
+--Colecciones
+--Guimet
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (5, 2, 'CERÁMICA Y PINTURA CHINA', 'COLECCIÓN DE CERÁMICA Y PINTURAS DE LA DINASTÍA TANG Y MING', 'CERÁMICA', 1); --Sala  1
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (5, 2, 'ARTE BUDISTA', 'ARTE RELIGIOSO BUDISTA DE INDIA Y NEPAL', 'BUDISMO', 3); --Sala 10
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (5, 2, 'ARTE GRECO-BÚDICO', 'ESCULTURAS DE GANDHARA CON INFLUENCIA HELENÍSTICA', 'GRECO-BÚDICO', 4); --Sala 9
+--Carnavalet 
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (6, 8, 'VESTIGIOS ARQUEOLÓGICOS', 'RESTOS ARQUEOLÓGICOS DE LA ANTIGUA LUTECIA', 'ARQUEOLOGÍA', 1); --Sala 17
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (6, 8, 'DOCUMENTOS DE LA REVOLUCIÓN', 'CARTELES, CARTAS Y OBJETOS DE LA REVOLUCIÓN FRANCESA', 'REVOLUCIÓN', 2); -- Sala 16
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (6, 8, 'MOBILIARIO HISTÓRICO', 'MUEBLES Y DECORACIONES DE DISTINTAS ÉPOCAS', 'MOBILIARIO', 4); --Sala 17
+
+--col_sal
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (5, 2, 1, 5, 40, 1);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (5, 2, 2, 5, 44, 10);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (5, 2, 3, 5, 44, 9);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (6, 8, 4, 6, 26, 17);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (6, 8, 5, 6, 25, 16);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (6, 8, 6, 6, 26, 17);
