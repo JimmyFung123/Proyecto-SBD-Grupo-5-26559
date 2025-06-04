@@ -610,9 +610,9 @@ INSERT INTO historico_historia_museo (id_museo, anio, hechos) VALUES (5, '01-01-
 --kunspalast
 INSERT INTO historico_historia_museo(id_museo,anio,hechos)VALUES(3,'01-01-1904','EL KUNSTPALAST MUSEUM FUE FUNDADO EN DÜSSELDORF COMO PARTE DEL COMPLEJO KUNSTPALAST, COMBINANDO ARTE, MÚSICA Y TEATRO. SU COLECCIÓN INICIAL INCLUÍA OBRAS DE ARTISTAS LOCALES DEL RIN.');
 INSERT INTO historico_historia_museo(id_museo,anio,hechos)VALUES(3,'01-01-1926','EL MUSEO AMPLIÓ SU EDIFICIO PRINCIPAL PARA ALOJAR UNA COLECCIÓN CRECIENTE DE ARTE MODERNO, INCLUYENDO OBRAS EXPRESIONISTAS ALEMANAS.');
-INSERT INTO historico_historia_museo(id_museo,anio,hechos)VALUES(3,'01-01-1945','DURANTE LA SEGUNDA GUERRA MUNDIAL, EL EDIFICIO SUFRIÓ DAÑOS GRAVES PERO LAS OBRAS MÁS VALIOSAS HABÍAN SIDO EVACUADAS Y PROTEGIDAS.');
+INSERT INTO historico_historia_museo(id_museo,anio,hechos)VALUES(3,'02-01-1945','DURANTE LA SEGUNDA GUERRA MUNDIAL, EL EDIFICIO SUFRIÓ DAÑOS GRAVES PERO LAS OBRAS MÁS VALIOSAS HABÍAN SIDO EVACUADAS Y PROTEGIDAS.');
 INSERT INTO historico_historia_museo(id_museo,anio,hechos)VALUES(3,'01-01-2001','SE REINAUGURÓ TRAS UNA COMPLETA RENOVACIÓN, CON NUEVAS SALAS PARA ARTE CONTEMPORÁNEO Y UNA IMPORTANTE COLECCIÓN DE VIDRIO ARTÍSTICO.');
-INSERT INTO historico_historia_museo(id_museo,anio,hechos)VALUES(3,'01-01-2020','EL MUSEO CELEBRÓ SU 116 ANIVERSARIO CON UNA EXPOSICIÓN RETROSPECTIVA DE SUS OBRAS MÁS ICÓNICAS Y PROGRAMAS DIGITALES PARA PÚBLICO GLOBAL.')
+INSERT INTO historico_historia_museo(id_museo,anio,hechos)VALUES(3,'01-01-2020','EL MUSEO CELEBRÓ SU 116 ANIVERSARIO CON UNA EXPOSICIÓN RETROSPECTIVA DE SUS OBRAS MÁS ICÓNICAS Y PROGRAMAS DIGITALES PARA PÚBLICO GLOBAL.');
 --stadel
 INSERT INTO historico_historia_museo(id_museo,anio,hechos)VALUES(4,'01-01-1815','EL STÄDEL MUSEUM FUE FUNDADO POR EL COMERCIANTE JOHANN FRIEDRICH STÄDEL, DONANDO SU COLECCIÓN PRIVADA Y ESTABLECIENDO UNA ESCUELA DE ARTE ASOCIADA.');
 INSERT INTO historico_historia_museo(id_museo,anio,hechos)VALUES(4,'01-01-1878','SE INAUGURÓ EL EDIFICIO ACTUAL EN LA RIBERA DEL RÍO MAIN, CON UNA ARQUITECTURA NEORRENACENTISTA DISEÑADA PARA EXPOSICIONES MODERNAS.');
@@ -633,7 +633,7 @@ INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palab
 --kunstpalast
 INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(3,42,'COLECCIÓN TEMPORAL ACTUAL','EXPOSICIÓN TEMPORAL ACTUAL SOBRE TENDENCIAS CONTEMPORÁNEAS','TEMPORAL',1);--7
 INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(3,32,'COLECCIÓN DE ARTE MODERNO','OBRAS DE ARTE MODERNO Y CONTEMPORÁNEO DEL SIGLO XX','MODERNO',2);--8
-INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(3,32,'COLECCIÓN EXPRESIONISMO','OBRAS DEL MOVIMIENTO EXPRESIONISTA ALEMÁN','EXPRESIONISMO','EXPRESIONISMO',3);--9
+INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(3,32,'COLECCIÓN EXPRESIONISMO','OBRAS DEL MOVIMIENTO EXPRESIONISTA ALEMÁN','EXPRESIONISMO',3);--9
 INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(3,33,'COLECCIÓN PINTURA ANTIGUA','OBRAS DE PINTURA EUROPEA DE LOS SIGLOS XIV AL XVIII','ANTIGUO',4);--10
 INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(3,33,'COLECCIÓN ESCULTURA CLÁSICA','ESCULTURAS Y RELIEVES DESDE LA ANTIGÜEDAD HASTA EL RENACIMIENTO','CLASICO',5);--11
 --stadel
@@ -686,3 +686,5 @@ INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estruc
 INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(4,46,14,4,14,71);
 INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(4,47,15,4,15,67);
 
+--asignacion mensual
+--museo nacional de bellas artes

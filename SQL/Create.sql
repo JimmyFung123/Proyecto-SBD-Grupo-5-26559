@@ -16,7 +16,7 @@ CREATE TABLE FORMACION_PROFESIONAL(
 	id_empleado INT NOT NULL,
 	titulo VARCHAR(40) NOT NULL,
 	fecha DATE NOT NULL,
-	descripcion_esp VARCHAR(100) NOT NULL,
+	descripcion_esp VARCHAR(150) NOT NULL,
 	CONSTRAINT FK_empleado FOREIGN KEY (id_empleado) REFERENCES EMPLEADO_PROFESIONAL(id),
 	CONSTRAINT PK_formacion PRIMARY KEY (id_empleado,id)
 );
@@ -148,7 +148,7 @@ CREATE TABLE art_ob(
 
 CREATE TABLE historico_historia_museo(
 	id_museo INT NOT NULL,
-	anio DATE NOT NULL UNIQUE,
+	anio DATE NOT NULL,
 	hechos varchar(350) NOT NULL,
 	CONSTRAINT FK_museo FOREIGN KEY(id_museo) REFERENCES museos(id),
 	CONSTRAINT PK_historico_historia_museo PRIMARY KEY(id_museo, anio)
@@ -174,7 +174,7 @@ CREATE TABLE sala_exp(
 	id_estructura_fisica INT NOT NULL,
 	id SERIAL NOT NULL,
 	nombre varchar(50),
-	descripcion varchar(100),
+	descripcion varchar(150),
 	CONSTRAINT FK_estructura FOREIGN KEY (id_museo,id_estructura_fisica) REFERENCES estructura_fisica(id_museo,id),
 	CONSTRAINT PK_sala PRIMARY KEY (id_museo,id_estructura_fisica,id)
 );
@@ -250,7 +250,7 @@ CREATE TABLE COL_SAL(
 	id_sala INT NOT NULL,
 	orden NUMERIC (2,0) NOT NULL,
 	CONSTRAINT FK_sala FOREIGN KEY (id_museo2, id_estructura_fisica, id_sala) REFERENCES SALA_EXP (id_museo,id_estructura_fisica,id),
-	CONSTRAINT FK_coleccion FOREIGN KEY (id_museo, id_estructura_org, id_coleccion) REFERENCES COLECCIONES (id_museo,id_estructura_org,id),
+	CONSTRAINT FK_coleccion FOREIGN KEY (id_museo1, id_estructura_org, id_coleccion) REFERENCES COLECCIONES (id_museo,id_estructura_org,id),
 	CONSTRAINT PK_col_sal PRIMARY KEY(id_museo1,id_estructura_org,id_coleccion,id_museo2, id_estructura_fisica,id_sala)
 );
 
