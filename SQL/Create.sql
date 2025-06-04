@@ -149,7 +149,7 @@ CREATE TABLE art_ob(
 CREATE TABLE historico_historia_museo(
 	id_museo INT NOT NULL,
 	anio DATE NOT NULL UNIQUE,
-	hechos varchar(300) NOT NULL,
+	hechos varchar(350) NOT NULL,
 	CONSTRAINT FK_museo FOREIGN KEY(id_museo) REFERENCES museos(id),
 	CONSTRAINT PK_historico_historia_museo PRIMARY KEY(id_museo, anio)
 );
