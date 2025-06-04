@@ -51,6 +51,17 @@ INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,seg
 INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('30.846.932','RAÚL','FLORES','ROMERO','02-02-1983','+541178356390');--CURADOR DEL MUSEO DE ARTE MODERNO DE BUENOS AIRES
 INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('29.245.420','RAÚL','ALESÓN','ZANETTI','07-09-1984','+541194687386');--RESTAURADOR DEL MUSEO NACIONAL DE BELLAS ARTES
 INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('19.739.094','ANDRES','DUPRAT','MARTÍNEZ','10-03-1970','+541164274812');--DIRECTOR DEL MUSEO NACIONAL DE BELLAS ARTES
+--Carnavalet
+INSERT INTO EMPLEADO_PROFESIONAL (doc_identidad, primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, nacimiento, numerotlf) VALUES ('V12345678', 'ÉMILE', 'JEAN', 'DURAND', 'LEMOINE', '15-07-1985', '+33612345678'); --director
+INSERT INTO EMPLEADO_PROFESIONAL (doc_identidad, primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, nacimiento, numerotlf) VALUES ('V87654321', 'SOPHIE', 'MARIE', 'DUBOIS', 'MOREL', '25-02-1992', '+33698765432');--curador
+INSERT INTO EMPLEADO_PROFESIONAL (doc_identidad, primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, nacimiento, numerotlf) VALUES ('V45678912', 'ANTOINE', 'LOUIS', 'BERNARD', 'CHAUVET', '10-11-1978', '+33656789123');--restaurador
+--Guimet
+INSERT INTO EMPLEADO_PROFESIONAL (doc_identidad, primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, nacimiento, numerotlf) VALUES ('F12345678', 'PIERRE', 'ALEXANDRE', 'LEROUX', 'GAUTIER', '12-05-1980', '+33623456789'); --director
+INSERT INTO EMPLEADO_PROFESIONAL (doc_identidad, primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, nacimiento, numerotlf) VALUES ('F87654321', 'CAMILLE', 'SOPHIE', 'MOREAU', 'DUPONT', '30-09-1995', '+33687654321');--curador
+INSERT INTO EMPLEADO_PROFESIONAL (doc_identidad, primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, nacimiento, numerotlf) VALUES ('F45678912', 'LOUIS', 'HENRI', 'FABRE', 'MARCHAND', '22-03-1988', '+33611223344');--restaurador
+
+
+
 --formacion_profesional
 INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(1,'LICENCUATUA EN ARTES','23-06-2008','ESPECIALIZADO EN RECONSTRUCCION DE PINTURAS');
 INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(2,'LICECIATURA EN ARTES','24-09-2000','LICENCIADO EN ARTES POR LA UBA');
@@ -58,12 +69,25 @@ INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUE
 INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(3,'LICENCIATURA EN HISTORIA DEL ARTE','12-10-2005','LICENCIADO EN HISTORIA DEL ARTE EN LA UBA');
 INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(4,'LICENCIATURA EN CONSERVACION CULTURAL','23-06-2009','LICENCIADO EN CONSERCACION DE BIENES CULTURALES EN LA UNSAM');
 INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(5,'LICENCIATURA EN ARQUITECTURA','23-06-1995','LICENCIATURA COMO ARQUITECTO EN LA FACULTAD DE ARQUITECTURA DE LA PLATA');
+INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) VALUES (6, 'HISTORIA DEL ARTE', '15-06-2006', 'ESPECIALIZACIÓN EN ARTE EUROPEO Y RESTAURACIÓN. GRADUADO EN LA UNIVERSIDAD DE LA SORBONA.');
+INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) VALUES (6, 'MUSEOLOGÍA Y GESTIÓN CULTURAL', '22-09-2010', 'ESTUDIOS AVANZADOS EN ADMINISTRACIÓN DE MUSEOS. TÍTULO OBTENIDO EN LA ÉCOLE DU LOUVRE.');
+INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) VALUES (7, 'ARQUITECTURA PATRIMONIAL', '10-04-2015', 'INVESTIGACIÓN EN PRESERVACIÓN DE EDIFICIOS HISTÓRICOS. ESTUDIOS COMPLETADOS EN LA UNIVERSIDAD DE LYON.');
+INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) VALUES (8, 'CONSERVACIÓN Y RESTAURACIÓN DE ARTE', '30-11-2003', 'CURSO AVANZADO EN RESTAURACIÓN DE ARTE Y DOCUMENTOS HISTÓRICOS. GRADUADO EN EL INSTITUT NATIONAL DU PATRIMOINE.');
+INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) VALUES (8, 'GESTIÓN DEL PATRIMONIO CULTURAL', '2007-02-18', 'FORMACIÓN EN ADMINISTRACIÓN Y PROTECCIÓN DE COLECCIONES CULTURALES. CERTIFICACIÓN OTORGADA POR LA UNIVERSITÉ BORDEAUX MONTAIGNE.');
+--Guimet
+INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) VALUES (9, 'ESTUDIOS EN ARTE ASIÁTICO', '15-07-2003', 'ESPECIALIZACIÓN EN ARTE ASIÁTICO Y CONSERVACIÓN. GRADUADO EN LA ÉCOLE DU LOUVRE.');
+INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) VALUES (9, 'MUSEOLOGÍA Y GESTIÓN CULTURAL', '29-09-2008', 'ESTUDIOS AVANZADOS EN ADMINISTRACIÓN DE MUSEOS. TÍTULO OBTENIDO EN LA ÉCOLE DU LOUVRE.');
+INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) VALUES (10, 'HISTORIA DEL ARTE ORIENTAL', '10-05-2016', 'INVESTIGACIÓN EN ARTE CHINO Y JAPONÉS. CERTIFICACIÓN OBTENIDA EN LA UNIVERSITÉ BORDEAUX MONTAIGNE.');
+INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) VALUES (11, 'RESTAURACIÓN DE ARTE ASIÁTICO', '18-02-2010', 'CURSO AVANZADO EN CONSERVACIÓN DE PIEZAS ANTIGUAS. GRADUADO EN EL INSTITUT NATIONAL DU PATRIMOINE.');
+
+
 --idiomas CORREN
 INSERT INTO IDIOMAS(nombre)VALUES('ALEMAN');
 INSERT INTO IDIOMAS(nombre)VALUES('ESPAÑOL');
 INSERT INTO IDIOMAS(nombre)VALUES('FRANCES');
 INSERT INTO IDIOMAS(nombre)VALUES('INGLES');
-
+INSERT INTO IDIOMAS(nombre)VALUES('CHINO');
+INSERT INTO IDIOMAS(nombre)VALUES('JAPONES');
 --E-I
 INSERT INTO E_I(id_empleado,id_idioma)VALUES(1,1);
 INSERT INTO E_I(id_empleado,id_idioma)VALUES(2,2);
@@ -73,6 +97,20 @@ INSERT INTO E_I(id_empleado,id_idioma)VALUES(4,2);
 INSERT INTO E_I(id_empleado,id_idioma)VALUES(5,2);
 INSERT INTO E_I(id_empleado,id_idioma)VALUES(5,3);
 INSERT INTO E_I(id_empleado,id_idioma)VALUES(2,4);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(6,3);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(6,4);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(7,3);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(8,3);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(8,4);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(9,3);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(9,4);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(9,5);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(10,3);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(10,6);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(10,5);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(11,3);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(11,6);
+
 --horarios de los museos
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'01-06-2025','11:00:00','18:00:00');
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'03-06-2025','11:00:00','18:00:00');
