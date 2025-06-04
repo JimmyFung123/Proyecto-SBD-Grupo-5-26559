@@ -650,12 +650,12 @@ INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palab
 INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (2, 58, 'FOTOGRAFIA', 'OBRAS DE FOTOGRAFOS DE RENOMBRE', 'FOTO', 2); 
 
 --col_sal
-INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (5, 2, 1, 5, 40, 1);
-INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (5, 2, 2, 5, 44, 10);
-INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (5, 2, 3, 5, 44, 9);
-INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (6, 8, 4, 6, 26, 17);
-INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (6, 8, 5, 6, 25, 16);
-INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (6, 8, 6, 6, 26, 17);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (5, 2, 1, 5, 40, 1, 1);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (5, 2, 2, 5, 44, 10, 1);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (5, 2, 3, 5, 44, 9, 1);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (6, 8, 4, 6, 26, 17, 1);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (6, 8, 5, 6, 25, 16, 1);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (6, 8, 6, 6, 26, 17, 1);
 --museos argentinos
 INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (1, 16, 16, 1, 52, 22, 1);
 INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (1, 16, 16, 1, 53, 25, 2);
