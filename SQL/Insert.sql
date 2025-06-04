@@ -641,6 +641,13 @@ INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_cl
 INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,45,'COLECCIÓN PINTURA ITALIANA','PINTURA ITALIANA DEL RENACIMIENTO Y BARROCO','ITALIANO',2);--13
 INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,46,'COLECCIÓN IMPRESIONISMO','OBRAS IMPRESIONISTAS Y POSTIMPRESIONISTAS','IMPRESIONISMO',3);--14
 INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,47,'COLECCIÓN ARTE CONTEMPORÁNEO','OBRAS DE ARTE DESDE 1945 HASTA LA ACTUALIDAD','CONTEMPORANEO',4);--15
+--Museo nacional de bellas artes
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (1, 16, 'OBRAS MAESTRAS', 'OBRAS DESTACADAS DE ARTE EUROPEO', 'EUROPEO', 1);
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (1, 16, 'COLECCION DE ARTE ARGENTINO', 'OBRAS DE LOS MAYORES REPRESENTANTES DEL ARTE ARGENTINO','ARGENTINO', 2); 
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (1, 16, 'ULTIMAS OBRAS INGRESADAS', 'LAS ULTIMAS OBRAS INGRESADAS AL MUSEO', 'NOVEDAD', 3);
+--museo de arte moderno de buenos aires
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (2, 58, 'ARTE CONTEMPORANEO', 'ARTE CONTEMPORANEO ARGENTINO E INTERNACIONAL.','CONTEMPORANEO', 1); 
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (2, 58, 'FOTOGRAFIA', 'OBRAS DE FOTOGRAFOS DE RENOMBRE', 'FOTO', 2); 
 
 --col_sal
 INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (5, 2, 1, 5, 40, 1);
@@ -649,6 +656,20 @@ INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_e
 INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (6, 8, 4, 6, 26, 17);
 INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (6, 8, 5, 6, 25, 16);
 INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala) VALUES (6, 8, 6, 6, 26, 17);
+--museos argentinos
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (1, 16, 16, 1, 52, 22, 1);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (1, 16, 16, 1, 53, 25, 2);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (1, 16, 16, 1, 53, 26, 3);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (1, 16, 16, 1, 53, 29, 4);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (1, 16, 17, 1, 54, 31, 1);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (1, 16, 17, 1, 55, 32, 2);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (1, 16, 18, 1, 53, 27, 1);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (2, 58, 19, 2, 72, 45, 1);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (2, 58, 19, 2, 74, 48, 2);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (2, 58, 19, 2, 75, 49, 3);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (2, 58, 20, 2, 73, 46, 1);
+INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (2, 58, 20, 2, 77, 51, 2);
+
 --kunstpalast
 INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,42,7,3,7,66);
 INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,32,8,3,6,60);
@@ -664,3 +685,4 @@ INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estruc
 INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(4,45,13,4,10,74);
 INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(4,46,14,4,14,71);
 INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(4,47,15,4,15,67);
+
