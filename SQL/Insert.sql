@@ -691,3 +691,14 @@ INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estruc
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES (5,1,56,'01-06-2025','MATUTINO');
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES (6,1,57,'01-07-2025','VESPERTINO');
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES (7,2,71,'01-06-2025','NOCTURNO');
+
+
+--Historico_empleado
+--museocarnavalet
+INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (6, 7, 6, '01-01-2018', 'DIRECTOR', NULL);
+INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (6, 8, 7, '15-02-2020', 'CURADOR', NULL); 
+INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (6, 8, 8, '10-03.2019', 'RESTAURADOR', NULL);
+--museo guimet
+INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (5, 1, 9, '20-05-2017', 'DIRECTOR', NULL);
+INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (5, 2, 10, '25-06-2015', 'CURADOR', NULL);
+INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (5, 2, 11, '30-07-2021', 'RESTAURADOR', NULL);
