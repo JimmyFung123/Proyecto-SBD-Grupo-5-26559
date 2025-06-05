@@ -705,3 +705,9 @@ INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (5, 1, 9, '20-05-2017', 'DIRECTOR', NULL);
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (5, 2, 10, '25-06-2015', 'CURADOR', NULL);
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (5, 2, 11, '30-07-2021', 'RESTAURADOR', NULL);
+
+--tipo-ticket
+INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'01-04-2025',NULL,7.00,'ADULTO');
+INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'02-04-2025',NULL,3.00,'INFANTE');
+INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'03-04-2025',NULL,3.00,'ESTUDIANTE');
+INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'04-04-2025',NULL,3.00,'TERCERA EDAD');

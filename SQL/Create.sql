@@ -84,7 +84,7 @@ CREATE TABLE tipo_tickets(
     id_museo integer NOT NULL,
     fecha_inicio date NOT NULL,
     fecha_fin date,
-    precio_dolares numeric(8,2)NOT NULL,
+    precio_dolares numeric(6,2)NOT NULL,
     tipo varchar(20) NOT NULL,
     constraint check_tipo CHECK(tipo in ('ADULTO','INFANTE','ESTUDIANTE','TERCERA EDAD')),
     constraint FK_museo Foreign Key(id_museo) references museos(id),
