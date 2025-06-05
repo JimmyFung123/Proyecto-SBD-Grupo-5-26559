@@ -59,6 +59,14 @@ INSERT INTO EMPLEADO_PROFESIONAL (doc_identidad, primer_nombre, segundo_nombre, 
 INSERT INTO EMPLEADO_PROFESIONAL (doc_identidad, primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, nacimiento, numerotlf) VALUES ('F12345678', 'PIERRE', 'ALEXANDRE', 'LEROUX', 'GAUTIER', '12-05-1980', '+33623456789'); --director
 INSERT INTO EMPLEADO_PROFESIONAL (doc_identidad, primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, nacimiento, numerotlf) VALUES ('F87654321', 'CAMILLE', 'SOPHIE', 'MOREAU', 'DUPONT', '30-09-1995', '+33687654321');--curador
 INSERT INTO EMPLEADO_PROFESIONAL (doc_identidad, primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, nacimiento, numerotlf) VALUES ('F45678912', 'LOUIS', 'HENRI', 'FABRE', 'MARCHAND', '22-03-1988', '+33611223344');--restaurador
+--KUNST
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('S784329567','ALEX','SCHMIDT','FAKOWSKI','12-05-1985','+4917654829301');--DIRECTOR
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('M455712893','HANNAH','KIRGOW','MULLER','23-09-1992','+4915233974512');--RESTAURADOR
+--STADEL
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('W621983204','JONAS','RATTAY','WEBER','05-11-1978','+4917188526340');--DIRECTOR
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('H556402178','LENA','RATTENTOW','HOFFMAN','18-07-1995','+4916072458093');--RESTAURADOR
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('B309671425','HANS','PIRKSTEIN','CAPON','30-01-1989',' +4917561203478');--CURADOR
+
 
 
 
@@ -671,20 +679,20 @@ INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_e
 INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (2, 58, 20, 2, 77, 51, 2);
 
 --kunstpalast
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,42,7,3,7,66);
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,32,8,3,6,60);
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,32,8,3,6,61);
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,32,8,3,6,62);
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,32,8,3,6,63);
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,32,9,3,6,60);
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,33,10,3,5,58);
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,33,10,3,5,59);
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(3,33,11,3,7,66);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(3,42,7,3,7,66,1);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(3,32,8,3,6,60,2);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(3,32,8,3,6,61,2);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(3,32,8,3,6,62,2);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(3,32,8,3,6,63,2);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(3,32,9,3,6,60,3);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(3,33,10,3,5,58,4);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(3,33,10,3,5,59,4);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(3,33,11,3,7,66,5);
 --stadel
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(4,45,12,4,12,69);
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(4,45,13,4,10,74);
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(4,46,14,4,14,71);
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala) VALUES(4,47,15,4,15,67);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,45,12,4,12,69,1);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,45,13,4,10,74,2);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,46,14,4,14,71,3);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,47,15,4,15,67,4);
 
 --asignacion mensual
 --museo nacional de bellas artes
