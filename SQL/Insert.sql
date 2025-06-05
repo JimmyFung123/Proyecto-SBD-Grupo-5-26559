@@ -713,14 +713,23 @@ INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (5, 1, 9, '20-05-2017', 'DIRECTOR', NULL);
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (5, 2, 10, '25-06-2015', 'CURADOR', NULL);
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (5, 2, 11, '30-07-2021', 'RESTAURADOR', NULL);
+--museo de arte moderno de buenos aires
+INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (2, 57, 2, '01-08-2013', 'DIRECTOR', NULL);
+INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (2, 62, 3, '17-03-2021', 'CURADOR', NULL); 
+--museo nacional de bellas artes
+INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (1, 15, 5, '01-12-2015', 'DIRECTOR', NULL);
+INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (1, 17, 4, '13-09-2014', 'RESTAURADOR', NULL);
+
 
 --tipo-ticket
+--MUSEO DE ARTE MODERNO DE BUENOS AIRES (el de bellas artes es gratuito)
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'01-04-2025',NULL,7.00,'ADULTO');
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'02-04-2025',NULL,3.00,'INFANTE');
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'03-04-2025',NULL,3.00,'ESTUDIANTE');
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'04-04-2025',NULL,3.00,'TERCERA EDAD');
 
 --tickets
+--MUSEO DE ARTE MODERNO DE BUENOS AIRES 
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'04-06-2025 12:00:00', 7.00,'ADULTO');
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'07-06-2025 11:56:01', 3.00,'INFANTE');
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'05-06-2025 15:03:20', 3.00,'ESTUDIANTE');
