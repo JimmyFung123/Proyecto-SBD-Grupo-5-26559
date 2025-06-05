@@ -66,11 +66,14 @@ INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,seg
 INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('W621983204','JONAS','RATTAY','WEBER','05-11-1978','+4917188526340');--DIRECTOR
 INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('H556402178','LENA','RATTENTOW','HOFFMAN','18-07-1995','+4916072458093');--RESTAURADOR
 INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('B309671425','HANS','PIRKSTEIN','CAPON','30-01-1989',' +4917561203478');--CURADOR
+--EMPLEADOS ADICIONALES MUSEOS ARGENTINOS
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('28.863.324','SERGIO','FLORES','CLOSS','04-07-1985','+541180164392');--CURADOR DEL MUSEO MUSEO NACIONAL DE BELLAS ARTES
 
 
 
 
 --formacion_profesional
+--MUSEOS ARGENTINOS
 INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(1,'LICENCIATURA EN ARTES','23-06-2008','ESPECIALIZADO EN RECONSTRUCCION DE PINTURAS');
 INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(2,'LICECIATURA EN ARTES','24-09-2000','LICENCIADO EN ARTES POR LA UBA');
 INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(2,'MAESTRIA EN ESTUDIOS CURATORIALES','23-06-2007','MAESTRÍA EN ESTUDIOS CURATORIALES EN NUEVA YORK');
@@ -87,7 +90,8 @@ INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) 
 INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) VALUES (9, 'MUSEOLOGÍA Y GESTIÓN CULTURAL', '29-09-2008', 'ESTUDIOS AVANZADOS EN ADMINISTRACIÓN DE MUSEOS. TÍTULO OBTENIDO EN LA ÉCOLE DU LOUVRE.');
 INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) VALUES (10, 'HISTORIA DEL ARTE ORIENTAL', '10-05-2016', 'INVESTIGACIÓN EN ARTE CHINO Y JAPONÉS. CERTIFICACIÓN OBTENIDA EN LA UNIVERSITÉ BORDEAUX MONTAIGNE.');
 INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) VALUES (11, 'RESTAURACIÓN DE ARTE ASIÁTICO', '18-02-2010', 'CURSO AVANZADO EN CONSERVACIÓN DE PIEZAS ANTIGUAS. GRADUADO EN EL INSTITUT NATIONAL DU PATRIMOINE.');
-
+--EMPLEADOS ADICIONALES MUSEOS ARGENTINOS
+INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(17,'LICENCIATURA EN CONSERVACION ARTISTICA','23-06-20010','LICENCIADO EN CONSERCACION DE BIENES ARTISTICA EN LA UNSAM');
 
 --idiomas CORREN
 INSERT INTO IDIOMAS(nombre)VALUES('ALEMAN');
@@ -118,6 +122,7 @@ INSERT INTO E_I(id_empleado,id_idioma)VALUES(10,6);
 INSERT INTO E_I(id_empleado,id_idioma)VALUES(10,5);
 INSERT INTO E_I(id_empleado,id_idioma)VALUES(11,3);
 INSERT INTO E_I(id_empleado,id_idioma)VALUES(11,6);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(17,2);
 
 --horarios de los museos
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'01-06-2025','11:00:00','18:00:00');
@@ -715,11 +720,13 @@ INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (5, 2, 11, '30-07-2021', 'RESTAURADOR', NULL);
 --museo de arte moderno de buenos aires
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (2, 57, 2, '01-08-2013', 'DIRECTOR', NULL);
-INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (2, 62, 3, '17-03-2021', 'CURADOR', NULL); 
+INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (2, 59, 3, '17-03-2021', 'CURADOR', NULL); 
 --museo nacional de bellas artes
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (1, 15, 5, '01-12-2015', 'DIRECTOR', NULL);
-INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (1, 17, 4, '13-09-2014', 'RESTAURADOR', NULL);
+INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (1, 20, 4, '13-09-2014', 'RESTAURADOR', NULL);
 
+--HISTORICOS ADICIONALES MUSEOS ARGENTINOS
+INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (1, 17, 17, '10-10-2015', 'CURADOR', NULL);
 
 --tipo-ticket
 --MUSEO DE ARTE MODERNO DE BUENOS AIRES (el de bellas artes es gratuito)
@@ -734,3 +741,38 @@ INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'07-06-2025 11:56:01', 3.00,'INFANTE');
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'05-06-2025 15:03:20', 3.00,'ESTUDIANTE');
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'02-06-2025 14:00:00', 3.00,'TERCERA EDAD');
+
+--HISTORICO_CIERRE
+--MUSEO DE BELLAS ARTES
+INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio,fecha_fin) VALUES (1,52,22,'05-06-2025',NULL);
+INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio,fecha_fin) VALUES (1,52,22,'03-06-2025','10-07-2025');
+--MUSEO DE ARTE MODERNO
+INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio,fecha_fin) VALUES (2,73,46,'01-05-2025','04-05-2025');
+INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio,fecha_fin) VALUES (2,71,47,'04-06-2025',NULL);
+
+--HISTORICO_OBRA_MOV
+--OBRAS DEL MUSEO DE BELLAS ARTES
+INSERT INTO HISTORICO_OBRAS_MOV (id_obra,fecha_adquisicion, tipo_llegada,destacadas, id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin ,valor_monetario,orden_recorrido)
+VALUES (1,'01-01-1906','COMPRADA','SI',17,1,16,16,1,53,26,null,10000,1);
+INSERT INTO HISTORICO_OBRAS_MOV (id_obra,fecha_adquisicion, tipo_llegada,destacadas, id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin ,valor_monetario,orden_recorrido)
+VALUES (2,'01-01-1910','DONADA','NO',4,1,16,16,1,53,26,'05-06-2025',null,NULL);
+INSERT INTO HISTORICO_OBRAS_MOV (id_obra,fecha_adquisicion, tipo_llegada,destacadas, id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin ,valor_monetario,orden_recorrido)
+VALUES (3,'01-01-1957','DONADA','SI',17,1,16,16,1,53,26,NULL,7000,2);
+--OBRAS DEL MUSEO DE ARTE MODERNO
+INSERT INTO HISTORICO_OBRAS_MOV (id_obra,fecha_adquisicion, tipo_llegada,destacadas, id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin ,valor_monetario,orden_recorrido)
+VALUES (4,'01-01-1972','COMPRADA','SI',3,2,58,19,2,74,48,null,10000,1);
+INSERT INTO HISTORICO_OBRAS_MOV (id_obra,fecha_adquisicion, tipo_llegada,destacadas, id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin ,valor_monetario,orden_recorrido)
+VALUES (5,'01-01-1955','DONADA','NO',3,2,58,19,2,77,51,'05-06-2025',null,NULL);
+INSERT INTO HISTORICO_OBRAS_MOV (id_obra,fecha_adquisicion, tipo_llegada,destacadas, id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin ,valor_monetario,orden_recorrido)
+VALUES (6,'01-01-2021','COMPRADA','SI',3,2,58,19,2,74,48,NULL,9000,2);
+
+--PROGRAMA_MANTENIMIENTO
+INSERT INTO PROGRAMA_MANTENIMIENTO (id_obra, idcatmuseo,actividad,frecuencia,tipo_responsable) values (1,1,'LIMPIEZA REGULAR','MENSUAL','CURADOR');
+INSERT INTO PROGRAMA_MANTENIMIENTO (id_obra, idcatmuseo,actividad,frecuencia,tipo_responsable) values (3,3,'LIMPIEZA PROFUNDA','TRIMESTRAL','RESTAURADOR');
+INSERT INTO PROGRAMA_MANTENIMIENTO (id_obra, idcatmuseo,actividad,frecuencia,tipo_responsable) values (6,6,'REVISION DE TEMPERATURA Y HUMEDAD','MENSUAL','CURADOR');
+--ACTIVIDAD_MANTENIMIENTO
+INSERT INTO ACT_MANTENIMIENTO(id_obra,idcatmuseo,id_programa,id_empleado,fecha_inicio ,descripcion,fecha_fin) VALUES (1,1,1,17,'10-06-2025','SE ELIMINA EL POLVO SUPERFICIAL A TRAVES DE PLUMEROS SUAVES Y BROCHAS FINAS',NULL);
+INSERT INTO ACT_MANTENIMIENTO(id_obra,idcatmuseo,id_programa,id_empleado,fecha_inicio ,descripcion,fecha_fin) VALUES (1,1,1,17,'10-06-2025','SE REVISA EL ENMARCADO USADO PARA EVITAR ROCES Y CAMBIOS DE HUMEDAD',NULL);
+INSERT INTO ACT_MANTENIMIENTO(id_obra,idcatmuseo,id_programa,id_empleado,fecha_inicio ,descripcion,fecha_fin) VALUES (3,3,2,4,'05-06-2024','SE CORRIGEN DAÑOS EN LA OBRA, CORRIGIENDO LA POLICROMIA Y LIMPIEZA DE BARNICES OXIDADOS','05-07-2025');
+INSERT INTO ACT_MANTENIMIENTO(id_obra,idcatmuseo,id_programa,id_empleado,fecha_inicio ,descripcion,fecha_fin) VALUES (6,6,3,3,'05-06-2025','SE REVISAN LAS CONDICIONES DE ALMACENAMIENTO Y EXPOSICION PARA VERIFICAR LA HUMEDAD','06-06-2025');
+INSERT INTO ACT_MANTENIMIENTO(id_obra,idcatmuseo,id_programa,id_empleado,fecha_inicio ,descripcion,fecha_fin) VALUES (6,6,3,3,'05-06-2025','SE REVISAN LAS CONDICIONES DE ALMACENAMIENTO Y EXPOSICION PARA VERIFICAR LA TEMPERATURA','06-06-2025');

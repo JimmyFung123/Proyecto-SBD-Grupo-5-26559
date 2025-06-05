@@ -260,23 +260,23 @@ CREATE TABLE historico_obras_mov(
     fecha_adquisicion date NOT NULL,
     tipo_llegada varchar(50) NOT NULL,
     destacadas varchar(20) NOT NULL,
-    orden_recorrido numeric(4,0),
-    valor_monetario numeric(12,2) NOT NULL,
     id_emp_pro INTEGER NOT NULL,
-    id_museo INTEGER NOT NULL,
+    id_museo1 INTEGER NOT NULL,
     id_estructura_org INTEGER NOT NULL,
     id_coleccion INTEGER NOT NULL,
-    id_mueso INTEGER NOT NULL,
+    id_mueso2 INTEGER NOT NULL,
     id_estructura_fis INTEGER NOT NULL,
     id_sala_expo INTEGER NOT NULL,
 	fecha_fin date,
+	orden_recorrido numeric(4,0),
+	valor_monetario numeric(12,2),
     constraint check_tipo_llegada CHECK(tipo_llegada in('COMPRADA','DONADA','COMPRADA A OTRO MUSEO','DONADO POR OTRO MUSEO')),
     constraint check_destacadas CHECK(destacadas in('SI','NO')),
     constraint PK_obra PRIMARY KEY(id_obra,idcatmuseo),
     constraint FK_Obra FOREIGN KEY(id_obra) REFERENCES obras(id),
     constraint FK_emp  FOREIGN KEY(id_emp_pro) REFERENCES EMPLEADO_PROFESIONAL(id),
-    constraint FK_coleccion FOREIGN KEY(id_museo,id_estructura_org,id_coleccion) REFERENCES colecciones(id_museo,id_estructura_org,id),
-    constraint FK_sala_exp FOREIGN KEY(id_mueso,id_estructura_fis,id_sala_expo) REFERENCES sala_exp(id_museo,id_estructura_fisica,id)
+    constraint FK_coleccion FOREIGN KEY(id_museo1,id_estructura_org,id_coleccion) REFERENCES colecciones(id_museo,id_estructura_org,id),
+    constraint FK_sala_exp FOREIGN KEY(id_mueso2,id_estructura_fis,id_sala_expo) REFERENCES sala_exp(id_museo,id_estructura_fisica,id)
 );
 
 CREATE TABLE programa_mantenimiento(
@@ -284,9 +284,10 @@ CREATE TABLE programa_mantenimiento(
 	idcatmuseo integer not null,
     id serial not null,
     actividad varchar(100) not null,
-    frecuencia varchar(100) not null,
-    tipo_responsable varchar(30) not null,
+    frecuencia varchar(10) not null,
+    tipo_responsable varchar(11) not null,
     constraint check_tip_respons check(tipo_responsable in('CURADOR','RESTAURADOR')),
+	constraint check_frecuencia check(frecuencia in('DIARIA','SEMANAL','MENSUAL','TRIMESTRAL','ANUAL','SEMESTRAL')),
     constraint FK_id_obra Foreign Key(id_obra,idcatmuseo) references historico_obras_mov(id_obra,idcatmuseo), 
     constraint PK_programa Primary Key(idcatmuseo,id_obra,id)
 );
