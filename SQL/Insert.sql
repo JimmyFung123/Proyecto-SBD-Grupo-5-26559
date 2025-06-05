@@ -708,7 +708,7 @@ INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_ani
 --museo carnavalet
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (6, 7, 6, '01-01-2018', 'DIRECTOR', NULL);
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (6, 8, 7, '15-02-2020', 'CURADOR', NULL); 
-INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (6, 8, 8, '10-03.2019', 'RESTAURADOR', NULL);
+INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (6, 8, 8, '10-03-2019', 'RESTAURADOR', NULL);
 --museo guimet
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (5, 1, 9, '20-05-2017', 'DIRECTOR', NULL);
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (5, 2, 10, '25-06-2015', 'CURADOR', NULL);
@@ -719,3 +719,9 @@ INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'02-04-2025',NULL,3.00,'INFANTE');
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'03-04-2025',NULL,3.00,'ESTUDIANTE');
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'04-04-2025',NULL,3.00,'TERCERA EDAD');
+
+--tickets
+INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'04-06-2025 12:00:00', 7.00,'ADULTO');
+INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'07-06-2025 11:56:01', 3.00,'INFANTE');
+INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'05-06-2025 15:03:20', 3.00,'ESTUDIANTE');
+INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'02-06-2025 14:00:00', 3.00,'TERCERA EDAD');

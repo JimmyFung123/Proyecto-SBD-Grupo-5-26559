@@ -94,7 +94,7 @@ CREATE TABLE tipo_tickets(
 CREATE TABLE tickets(
     id_museo integer not null, 
     id serial not null,
-    fecha_hora_emision date not null, 
+    fecha_hora_emision TIMESTAMP not null, 
     monto_dolares numeric(8,2) not null,
     tipo varchar(20) not null, 
     constraint check_tipo check(tipo in ('ADULTO','INFANTE','ESTUDIANTE','TERCERA EDAD')),
