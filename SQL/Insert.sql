@@ -688,3 +688,6 @@ INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estruc
 
 --asignacion mensual
 --museo nacional de bellas artes
+INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES (5,1,56,'01-06-2025','MATUTINO');
+INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES (6,1,57,'01-07-2025','VESPERTINO');
+INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES (7,2,71,'01-06-2025','NOCTURNO');
