@@ -845,7 +845,7 @@ INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inic
 INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES(3,6,63,'27-10-2025','10-11-2025');
 --STADEL MUSEUM 
 INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES(4,15,67,'30-09-2025','15-10-2025');
-INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inicio,) VALUES(4,12,69,'27-10-2025');
+INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inicio) VALUES(4,12,69,'27-10-2025');
 
 --HISTORICO_OBRA_MOV
 --OBRAS DEL MUSEO DE BELLAS ARTES
