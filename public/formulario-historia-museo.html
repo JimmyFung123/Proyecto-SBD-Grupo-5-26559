@@ -7,14 +7,36 @@
 </head>
 <body>
     <h1>Inserte los datos de la reseña que desea agregar</h1>
-    <input type="date" name="fecha-historico" id="fecha">
-    <br>
-    <label for="comentario">Hechos a reseñar</label>
-    <br>
-    <textarea id="comentario" name="comentario" rows="7" cols="50"></textarea>
-    <br>
-    <button>Ingresar reseña a la Base de Datos</button>
-    <br>
-    <a class="boton" href="elegirformulario.html"> Regresar al menu de formularios</a>
+        <section class="formulario" id="historico-museo">
+            <input type="date" name="fecha-historico" id="fecha">
+            <br>
+            <label for="comentario">Hechos a reseñar</label>
+            <br>
+            <textarea id="comentario" name="comentario" rows="7" cols="50"></textarea>
+            <br>
+            <button>Ingresar reseña a la Base de Datos</button>
+            <br>
+        </section>
+        <a id="boton" href="elegirformulario.html"> Regresar al menu de formularios</a>
 </body>
+<script>
+    document.getElementById("boton").addEventListener("click", function(event) {
+    event.preventDefault(); // Detiene la navegación automática del enlace
+
+    let seleccionfecha = document.getElementById('fecha').value;
+    let seleccioncomentario = document.getElementById('comentario').value;
+    
+    if (!seleccionfecha) 
+        alert("Por favor, inserte una fecha.");
+    else if (!seleccionfecha)
+        alert("Por favor, inserte una comentario.");
+    else {
+        ingresarResena(seleccionfecha,seleccioncomentario).then(() => {
+            window.location.href = this.href;
+        });
+    }
+    });
+
+    
+</script>
 </html>

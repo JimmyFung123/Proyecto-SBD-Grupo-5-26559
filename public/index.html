@@ -39,7 +39,39 @@
                 <input type="radio" name="Museos" value="MUSEO NACIONAL DART DE CATALUNYA"> Museo Nacional Dart de Catalunya
             <br>
         </form>
-        <a class="boton" href="elegirformulario.html" > Ingresar</a>
+        <br>
+        <a id="boton" href="elegirformulario.html"> Ingresar</a>
     </section>
 </body>
+    <script>
+    document.getElementById("boton").addEventListener("click", function(event) {
+    event.preventDefault(); // Detiene la navegación automática del enlace
+
+    let seleccion = document.querySelector('input[name="Museos"]:checked');
+    
+    if (!seleccion) {
+        alert("Por favor, elige una opción.");
+    } else {
+        let museoElegido = seleccion.value;
+        ingresarMuseo(museoElegido).then(() => {
+            window.location.href = this.href;
+        });
+    }
+});
+
+async function ingresarMuseo(museoElegido) {
+    try {
+        const peticion = await fetch(`http://localhost:4000/buscarMuseo?museo=${encodeURIComponent(museoElegido)}`, {
+            method: 'GET',
+            headers: { 'Content-Type': 'application/json' }
+        });
+        const data = await peticion.json();
+        localStorage.setItem("idMuseo", data);
+    } catch (error) {
+        console.error("Error en la solicitud:", error);
+    }
+}
+
+
+    </script>
 </html>
