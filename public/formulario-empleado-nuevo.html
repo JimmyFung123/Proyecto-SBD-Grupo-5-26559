@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Ingrese los datos del empleado nuevo</h1>
+    <section class="formulario" id="empleado">
+        <label for="primer-nombre">Primer nombre:</label>
+        <input type="text" id="primer-nombre" name="primer-nombre">
+
+        <label for="segundo-nombre">Segundo nombre(opcional):</label>
+        <input type="text" id="segundo-nombre" name="segundo-nombre">
+        
+        <label for="primer-apellido">Primer apellido:</label>
+        <input type="text" id="primer-apellido" name="primer-apellido">
+
+        <label for="segundo-apellido">Segundo apellido:</label>
+        <input type="text" id="segundo-apellido" name="segundo-apellido">
+        
+        <label for="fecha-nacimiento">Fecha de nacimiento:</label>
+        <input type="date" name="fecha-nacimiento" id="fecha-nacimiento"">
+
+        <label for="numero-telefonico">Número telefonico</label>
+        <input type="text" id="numero-telefonico" name="numero-telefonico">
+
+        <label for="doc-identidad">Documento de identidad:</label>
+        <input type="text" id="doc-identidad" name="doc-identidad">
+
+        <h2>Seleccione los idiomas hablados por el empleado</h2>
+        <label><input type="checkbox" name="idiomas" value="ESPAÑOL"> Español</label><br>
+        <label><input type="checkbox" name="idiomas" value="FRANCES"> Francés</label><br>
+        <label><input type="checkbox" name="idiomas" value="ALEMAN"> Alemán</label><br>
+        <label><input type="checkbox" name="idiomas" value="CHINO"> Chino</label><br>
+        <label><input type="checkbox" name="idiomas" value="INGLES"> Inglés</label><br>
+        <label><input type="checkbox" name="idiomas" value="JAPONES"> Japonés</label><br>
+        <label><input type="checkbox" name="idiomas" value="PORTUGUES"> Portugés</label><br>
+        <label><input type="checkbox" name="idiomas" value="ITALIANO"> Italiano</label><br>
+        <label><input type="checkbox" name="idiomas" value="RUSO"> Ruso</label><br>
+
+        <h2>Seleccione el cargo que el empleado va a desempeñar</h2>
+        <form>
+            <label>
+                <input type="radio" name="cargo" value="DIRECTOR"> Director
+            </label>
+            <br>
+            <label>
+                <input type="radio" name="cargo" value="CURADOR"> Curador
+            </label>
+            <br>
+            <label>
+                <input type="radio" name="cargo" value="RESTAURADOR"> Restaurador
+            </label>
+            <br>
+            <label>
+                <input type="radio" name="cargo" value="ADMINISTRADOR"> Administrador
+            </label>
+            <br>
+        </form>
+        <!--hay que colocar que ingreses el departamento o seccion a la que perteneces-->
+        <a class="boton" href="elegirformulario.html"> Regresar al menu de formularios</a>
+    </section>
+</body>
+</html>
