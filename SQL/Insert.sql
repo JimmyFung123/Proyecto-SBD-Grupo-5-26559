@@ -737,6 +737,8 @@ INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'02-04-2025',NULL,3.00,'INFANTE');
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'03-04-2025',NULL,3.00,'ESTUDIANTE');
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'04-04-2025',NULL,3.00,'TERCERA EDAD');
+--entradas guimet (solo cobra a los adultos, y el carnavalet es gratis)
+INSERT INTO tipo_tickets (id_museo, fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (5, '01-01-2025', NULL, 13, 'ADULTO');
 
 --tickets
 --MUSEO DE ARTE MODERNO DE BUENOS AIRES 
@@ -744,6 +746,10 @@ INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'07-06-2025 11:56:01', 3.00,'INFANTE');
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'05-06-2025 15:03:20', 3.00,'ESTUDIANTE');
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'02-06-2025 14:00:00', 3.00,'TERCERA EDAD');
+--museo guimet
+INSERT INTO tickets (id_museo, fecha_hora_emision, monto_dolares, tipo) VALUES (5, '05-06-2025 10:30:00', 12.50, 'ADULTO');
+INSERT INTO tickets (id_museo, fecha_hora_emision, monto_dolares, tipo) VALUES (5, '05-06-2025 14:15:00', 8.00, 'ADULTO');
+INSERT INTO tickets (id_museo, fecha_hora_emision, monto_dolares, tipo) VALUES (5, '06-06-2025 09:45:00', 15.00, 'ADULTO');
 
 --HISTORICO_CIERRE
 --MUSEO DE BELLAS ARTES
@@ -752,6 +758,12 @@ INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio
 --MUSEO DE ARTE MODERNO
 INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio,fecha_fin) VALUES (2,73,46,'01-05-2025','04-05-2025');
 INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio,fecha_fin) VALUES (2,71,47,'04-06-2025',NULL);
+--museo guimet
+INSERT INTO historico_cierre (id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES (5, 46, 14, '10-02-2025'NULL);
+INSERT INTO historico_cierre (id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES (5, 47, 15, '15-06-2025', '30-06-2025');
+--museo carnavalet
+INSERT INTO historico_cierre (id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES (6, 28, 19, '01-09-2025', NULL);
+INSERT INTO historico_cierre (id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES (6, 29, 21, '20-11-2025', '30-11-2025');
 
 --HISTORICO_OBRA_MOV
 --OBRAS DEL MUSEO DE BELLAS ARTES
@@ -768,14 +780,38 @@ INSERT INTO HISTORICO_OBRAS_MOV (id_obra,fecha_adquisicion, tipo_llegada,destaca
 VALUES (5,'01-01-1955','DONADA','NO',3,2,58,19,2,77,51,'05-06-2025',null,NULL);
 INSERT INTO HISTORICO_OBRAS_MOV (id_obra,fecha_adquisicion, tipo_llegada,destacadas, id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin ,valor_monetario,orden_recorrido)
 VALUES (6,'01-01-2021','COMPRADA','SI',3,2,58,19,2,74,48,NULL,9000,2);
+--obras museo guimet
+INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (7, 01-01-1950, ‘COMPRADA’, ‘NO’, NULL, NULL, 10, 5, 2, 3, 5, 44, 9, NULL);
+INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (8, 01-01-1970, ‘COMPRADA’, ‘NO’, NULL, NULL, 10, 5, 2, 2, 5, 44, 10, NULL);
+INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (9, 01-01-1905, ‘DONADA’, ‘SI’, 10000, NULL, 10, 5, 2, 1, 5, 40, 1, NULL);
+-- obras museocarnavalet
+INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (10, 01-01-1970, ‘COMPRADA’, ‘NO’, NULL, NULL, 7, 6, 8, 6, 6, 26, 17, NULL);
+INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (11, 14-01-1907, ‘DONADA’, ‘5000’, NULL, NULL, 7, 6, 8, 5, 6, 25, 16, NULL);
+INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (12, 01-01-1920, ‘DONADA’, ‘NO’, NULL, NULL, 7, 6, 8, 4, 6, 26, 17, NULL);
+
 
 --PROGRAMA_MANTENIMIENTO
 INSERT INTO PROGRAMA_MANTENIMIENTO (id_obra, idcatmuseo,actividad,frecuencia,tipo_responsable) values (1,1,'LIMPIEZA REGULAR','MENSUAL','CURADOR');
 INSERT INTO PROGRAMA_MANTENIMIENTO (id_obra, idcatmuseo,actividad,frecuencia,tipo_responsable) values (3,3,'LIMPIEZA PROFUNDA','TRIMESTRAL','RESTAURADOR');
 INSERT INTO PROGRAMA_MANTENIMIENTO (id_obra, idcatmuseo,actividad,frecuencia,tipo_responsable) values (6,6,'REVISION DE TEMPERATURA Y HUMEDAD','MENSUAL','CURADOR');
+--mantenimiento obras francesas
+INSERT INTO programa_mantenimiento (id_obra, idcatmuseo, actividad, frecuencia, tipo_responsable) VALUES (7, 7, 'LIMPIEZA SUPERFICIAL CON BROCHA SUAVE', 'SEMANAL', 'CURADOR');
+INSERT INTO programa_mantenimiento (id_obra, idcatmuseo, actividad, frecuencia, tipo_responsable) VALUES (8, 8, 'REVISIÓN DE HUMEDAD Y TEMPERATURA', 'MENSUAL', 'RESTAURADOR');
+INSERT INTO programa_mantenimiento (id_obra, idcatmuseo, actividad, frecuencia, tipo_responsable) VALUES (9, 9, 'TRATAMIENTO PREVENTIVO CONTRA PLAGAS', 'TRIMESTRAL', 'CURADOR');
+INSERT INTO programa_mantenimiento (id_obra, idcatmuseo, actividad, frecuencia, tipo_responsable) VALUES (10, 10, 'CONSOLIDACIÓN ESTRUCTURAL DE LA BASE', 'ANUAL', 'RESTAURADOR');
+INSERT INTO programa_mantenimiento (id_obra, idcatmuseo, actividad, frecuencia, tipo_responsable) VALUES (11, 11, 'INSPECCIÓN DE DESGASTE DE PINTURA', 'SEMESTRAL', 'CURADOR');
+INSERT INTO programa_mantenimiento (id_obra, idcatmuseo, actividad, frecuencia, tipo_responsable) VALUES (12, 12, 'RESTAURACIÓN DE GRIETAS EN EL LIENZO', 'ANUAL', 'RESTAURADOR');
+
 --ACTIVIDAD_MANTENIMIENTO
 INSERT INTO ACT_MANTENIMIENTO(id_obra,idcatmuseo,id_programa,id_empleado,fecha_inicio ,descripcion,fecha_fin) VALUES (1,1,1,17,'10-06-2025','SE ELIMINA EL POLVO SUPERFICIAL A TRAVES DE PLUMEROS SUAVES Y BROCHAS FINAS',NULL);
 INSERT INTO ACT_MANTENIMIENTO(id_obra,idcatmuseo,id_programa,id_empleado,fecha_inicio ,descripcion,fecha_fin) VALUES (1,1,1,17,'10-06-2025','SE REVISA EL ENMARCADO USADO PARA EVITAR ROCES Y CAMBIOS DE HUMEDAD',NULL);
 INSERT INTO ACT_MANTENIMIENTO(id_obra,idcatmuseo,id_programa,id_empleado,fecha_inicio ,descripcion,fecha_fin) VALUES (3,3,2,4,'05-06-2024','SE CORRIGEN DAÑOS EN LA OBRA, CORRIGIENDO LA POLICROMIA Y LIMPIEZA DE BARNICES OXIDADOS','05-07-2025');
 INSERT INTO ACT_MANTENIMIENTO(id_obra,idcatmuseo,id_programa,id_empleado,fecha_inicio ,descripcion,fecha_fin) VALUES (6,6,3,3,'05-06-2025','SE REVISAN LAS CONDICIONES DE ALMACENAMIENTO Y EXPOSICION PARA VERIFICAR LA HUMEDAD','06-06-2025');
 INSERT INTO ACT_MANTENIMIENTO(id_obra,idcatmuseo,id_programa,id_empleado,fecha_inicio ,descripcion,fecha_fin) VALUES (6,6,3,3,'05-06-2025','SE REVISAN LAS CONDICIONES DE ALMACENAMIENTO Y EXPOSICION PARA VERIFICAR LA TEMPERATURA','06-06-2025');
+--obras francesas
+INSERT INTO ACT_MANTENIMIENTO (id_programa, id_obra, id_empleado, idcatmuseo, fecha_inicio, descripcion, fecha_fin) VALUES (4, 7, 10, 7, '01-03-2025', 'LIMPIEZA DE ESCULTURA CON BROCHA Y AIRE COMPRIMIDO', '01-03-2025');
+INSERT INTO ACT_MANTENIMIENTO (id_programa, id_obra, id_empleado, idcatmuseo, fecha_inicio, descripcion, fecha_fin) VALUES (5, 8, 11, 8, '01-06-2025', 'CALIBRACIÓN DE SISTEMAS DE TEMPERATURA Y HUMEDAD', NULL);
+INSERT INTO ACT_MANTENIMIENTO (id_programa, id_obra, id_empleado, idcatmuseo, fecha_inicio, descripcion, fecha_fin) VALUES (6, 9, 10, 9, '15-01-2025', 'APLICACIÓN DE PRODUCTOS CONTRA XILÓFAGOS', '20-01-2025');
+INSERT INTO ACT_MANTENIMIENTO (id_programa, id_obra, id_empleado, idcatmuseo, fecha_inicio, descripcion, fecha_fin) VALUES (7, 10, 8, 10, '10-09-2025', 'EVALUACIÓN Y REFUERZO DE LA BASE DE LA ESCULTURA', NULL);
+INSERT INTO ACT_MANTENIMIENTO (id_programa, id_obra, id_empleado, idcatmuseo, fecha_inicio, descripcion, fecha_fin) VALUES (8, 11, 7, 11, '05-02-2025', 'CORRECCIÓN DE DESGASTE EN LA PINTURA', '10-02-2025');
+INSERT INTO ACT_MANTENIMIENTO (id_programa, id_obra, id_empleado, idcatmuseo, fecha_inicio, descripcion, fecha_fin) VALUES (9, 12, 8, 12, '20-08-2025', 'RELLENO Y REESTRUCTURACIÓN DE GRIETAS EN EL LIENZO', '01-09-2025');
