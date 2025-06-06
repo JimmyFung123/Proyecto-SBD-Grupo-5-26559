@@ -755,7 +755,7 @@ INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_ani
 --MUSEOS ALEMANES 
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(11,3,5,'01-06-2025','VESPERTINO');
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(12,4,12,'01-06-2025','MATUTINO');
-INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(13,4,6,'01-06-2025','NOCTURNO');
+INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(13,4,9,'01-06-2025','NOCTURNO');
 --Historico_empleado
 --museo carnavalet
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (6, 7, 6, '01-01-2018', 'DIRECTOR', NULL);
