@@ -803,9 +803,9 @@ INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(3,'01
 INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(3,'01-06-2023',10.00,'TERCERA EDAD');
 --stadel LOS VIEJOS NO SE LES COBRA Y VAN GRATIS
 INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(4,'15-03-2023',20.00,'ADULTO');
-INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES(4,'15-03-2023','31-12-2023',5.0,'INFANTE');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES(4,'16-03-2023','31-12-2023',5.0,'INFANTE');
 INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(4,'01-01-2024',7.00,'INFANTE');
-INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(4,'15-03-2023',12.00,'ESTUDIANTE');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(4,'17-03-2023',12.00,'ESTUDIANTE');
 --tickets
 --MUSEO DE ARTE MODERNO DE BUENOS AIRES 
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'04-06-2025 12:00:00', 7.00,'ADULTO');
