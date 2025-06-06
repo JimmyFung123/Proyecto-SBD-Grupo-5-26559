@@ -14,29 +14,52 @@
             <br>
             <textarea id="comentario" name="comentario" rows="7" cols="50"></textarea>
             <br>
-            <button>Ingresar reseña a la Base de Datos</button>
+            <button id="boton-confirmar">Ingresar reseña a la Base de Datos</button>
             <br>
         </section>
         <a id="boton" href="elegirformulario.html"> Regresar al menu de formularios</a>
 </body>
 <script>
-    document.getElementById("boton").addEventListener("click", function(event) {
-    event.preventDefault(); // Detiene la navegación automática del enlace
-
+    document.getElementById("boton-confirmar").addEventListener("click", function(event) {
     let seleccionfecha = document.getElementById('fecha').value;
     let seleccioncomentario = document.getElementById('comentario').value;
-    
+    seleccioncomentario=seleccioncomentario.toUpperCase();
     if (!seleccionfecha) 
         alert("Por favor, inserte una fecha.");
     else if (!seleccionfecha)
         alert("Por favor, inserte una comentario.");
     else {
         ingresarResena(seleccionfecha,seleccioncomentario).then(() => {
-            window.location.href = this.href;
+        document.getElementById('fecha').value="";
+        document.getElementById('comentario').value="";
         });
     }
     });
 
-    
+    async function ingresarResena(fecha,descripcion) {
+    try {
+        console.log(fecha);
+        console.log(descripcion)
+        let campos={};
+        campos.id=localStorage.getItem("idMuseo");
+        campos.fecha=fecha;
+        campos.descripcion=descripcion;
+        console.log(campos);
+        const peticion = await fetch(`http://localhost:4000/actualizarHistoriaMuseo`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(campos)
+        });
+        let data= await peticion.json();
+        if (peticion.ok) {
+            alert('se ha guardado la reseña exitosamente');
+        }
+        else 
+            throw new Error(data.error);
+    } catch (error) {
+        console.error("Error en la solicitud:", error.message);
+    }
+}
+
 </script>
 </html>
