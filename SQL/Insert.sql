@@ -46,7 +46,7 @@ INSERT INTO museos (nombre, tipo_institucion, fecha_fundacion, mision, id_lugar)
 INSERT INTO museos(nombre, tipo_institucion, fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DART DE CATALUNYA', 'PUBLICA','11-11-1934', 'SER ESPACIO DE CONOCIMIENTO, DEBATE, VINCULO SOCIAL Y PARTICIPACION PARA EL SERVICIO PUBLICO',14);
 
 --empleados profesionales 
-INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('C01X23456','FRANZ','MULLER','BERGOW','05-03-1990','+4915112345678');
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('C01X23456','FRANZ','MULLER','BERGOW','05-03-1990','+4915112345678');--curador
 INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('21.123.456','VICTORIA','NOORTHOORN','BELGRANO','07-09-1975','+541143211234');--DIRECTORA DEL MUSEO DE ARTE MODERNO DE BUENOS AIRES
 INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('30.846.932','RAÚL','FLORES','ROMERO','02-02-1983','+541178356390');--CURADOR DEL MUSEO DE ARTE MODERNO DE BUENOS AIRES
 INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('29.245.420','RAÚL','ALESÓN','ZANETTI','07-09-1984','+541194687386');--RESTAURADOR DEL MUSEO NACIONAL DE BELLAS ARTES
@@ -60,15 +60,20 @@ INSERT INTO EMPLEADO_PROFESIONAL (doc_identidad, primer_nombre, segundo_nombre, 
 INSERT INTO EMPLEADO_PROFESIONAL (doc_identidad, primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, nacimiento, numerotlf) VALUES ('F87654321', 'CAMILLE', 'SOPHIE', 'MOREAU', 'DUPONT', '30-09-1995', '+33687654321');--curador
 INSERT INTO EMPLEADO_PROFESIONAL (doc_identidad, primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, nacimiento, numerotlf) VALUES ('F45678912', 'LOUIS', 'HENRI', 'FABRE', 'MARCHAND', '22-03-1988', '+33611223344');--restaurador
 --KUNST
-INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('S784329567','ALEX','SCHMIDT','FAKOWSKI','12-05-1985','+4917654829301');--DIRECTOR
-INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('M455712893','HANNAH','KIRGOW','MULLER','23-09-1992','+4915233974512');--RESTAURADOR
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('S784329567','ALEX','SCHMIDT','FAKOWSKI','12-05-1985','+4917654829301');--DIRECTOR 12
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('M455712893','HANNAH','KIRGOW','MULLER','23-09-1992','+4915233974512');--RESTAURADOR 13
 --STADEL
-INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('W621983204','JONAS','RATTAY','WEBER','05-11-1978','+4917188526340');--DIRECTOR
-INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('H556402178','LENA','RATTENTOW','HOFFMAN','18-07-1995','+4916072458093');--RESTAURADOR
-INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('B309671425','HANS','PIRKSTEIN','CAPON','30-01-1989',' +4917561203478');--CURADOR
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('W621983204','JONAS','RATTAY','WEBER','05-11-1978','+4917188526340');--DIRECTOR 14
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('H556402178','LENA','RATTENTOW','HOFFMAN','18-07-1995','+4916072458093');--RESTAURADOR 15
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('B309671425','HANS','PIRKSTEIN','CAPON','30-01-1989',' +4917561203478');--CURADOR 16
 --EMPLEADOS ADICIONALES MUSEOS ARGENTINOS
-INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('28.863.324','SERGIO','FLORES','CLOSS','04-07-1985','+541180164392');--CURADOR DEL MUSEO MUSEO NACIONAL DE BELLAS ARTES
-
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('28.863.324','SERGIO','FLORES','CLOSS','04-07-1985','+541180164392');--CURADOR DEL MUSEO MUSEO NACIONAL DE BELLAS ARTES 17
+--KUNST ADICIONAL
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('K782135960','SOPHIE','SCHMIDT','KELLER','14-04-1998','+4915149367250');-- 18 curador
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('W425869731','NIKLAS','WAGNER','FAKOWSKI','27-12-1982','+4917230589164');-- 19 RESTUARADOR
+--STADEL ADICIONAL
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('T334567890','MAXIMILIAN','FISHER','POTTEN','15-06-1987',' +4915789632145');--CURADOR 20
+INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf)VALUES('L789123456','THOMAS','RITTER','ZENSLOW','19-02-1984',' +4917456321890');--CURADOR 21
 
 
 
@@ -92,6 +97,17 @@ INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) 
 INSERT INTO FORMACION_PROFESIONAL (id_empleado, titulo, fecha, descripcion_esp) VALUES (11, 'RESTAURACIÓN DE ARTE ASIÁTICO', '18-02-2010', 'CURSO AVANZADO EN CONSERVACIÓN DE PIEZAS ANTIGUAS. GRADUADO EN EL INSTITUT NATIONAL DU PATRIMOINE.');
 --EMPLEADOS ADICIONALES MUSEOS ARGENTINOS
 INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(17,'LICENCIATURA EN CONSERVACION ARTISTICA','23-06-20010','LICENCIADO EN CONSERCACION DE BIENES ARTISTICA EN LA UNSAM');
+--Empleados KUNST
+INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(12,'DOCTORADO EN HISTORIA DEL ARTE','22-03-2011','ESPECIALIZACIÓN EN ARTE BARROCO Y COLECCIONES REALES');
+INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(13,'LICENCIATURA EN RESTAURACIÓN DE BIENES CULTURALES','30-09-2016','ENFOQUE EN TÉCNICAS DE CONSERVACIÓN DE PINTURA AL ÓLEO');
+INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(18,'MAESTRÍA EN CURADURÍA DE ARTE CLÁSICO','12-07-2020','ESPECIALIZACIÓN EN ANTIGÜEDADES GRIEGAS Y ROMANAS');
+INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(19,'DOCTORADO EN TECNOLOGÍAS DE CONSERVACIÓN','08-05-2014','INVESTIGACIÓN EN MÉTODOS INNOVADORES PARA RESTAURACIÓN DE ESCULTURAS');
+--Empleados STADEL 
+INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(14,'MAESTRÍA EN GESTIÓN DE MUSEOS','15-07-2005','ESPECIALIZACIÓN EN ADMINISTRACIÓN Y DIRECCIÓN DE INSTITUCIONES CULTURALES');
+INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(15,'LICENCIATURA EN CONSERVACIÓN DE ARTE','20-06-2018','ENFOQUE EN RESTAURACIÓN DE PINTURAS Y ESCULTURAS DEL SIGLO XIX');
+INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(16,'DOCTORADO EN HISTORIA DEL ARTE','10-12-2015','ESPECIALIZACIÓN EN ARTE EUROPEO DEL RENACIMIENTO');
+INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(20,'MAESTRÍA EN CURADURÍA DE ARTE CONTEMPORÁNEO','05-05-2012','ENFOQUE EN INSTALACIONES Y MEDIOS DIGITALES');
+INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp)VALUES(21,'DOCTORADO EN ARTE MODERNO','18-11-2010','ESPECIALIZACIÓN EN MOVIMIENTOS DE VANGUARDIA DEL SIGLO XX');
 
 --idiomas CORREN
 INSERT INTO IDIOMAS(nombre)VALUES('ALEMAN');
@@ -126,6 +142,24 @@ INSERT INTO E_I(id_empleado,id_idioma)VALUES(10,5);
 INSERT INTO E_I(id_empleado,id_idioma)VALUES(11,3);
 INSERT INTO E_I(id_empleado,id_idioma)VALUES(11,6);
 INSERT INTO E_I(id_empleado,id_idioma)VALUES(17,2);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(12,1);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(12,4);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(13,1);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(13,4);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(14,1);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(14,4);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(15,1);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(15,4);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(16,1);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(16,4);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(18,1);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(18,4);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(19,1);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(19,4);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(20,1);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(20,4);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(21,1);
+INSERT INTO E_I(id_empleado,id_idioma)VALUES(21,4);
 
 --horarios de los museos
 INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'01-06-2025','11:00:00','18:00:00');
@@ -335,13 +369,13 @@ INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_m
 INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES  ('LA BASTILLA EN LLAMAS', '1789-07-14', 'PINTURA', 'HISTÓRICO', 'REVOLUCIÓN FRANCESA', 'MOVIMIENTO EXPRESIVO, COLORES INTENSOS', 'ÓLEO SOBRE TELA', 'LARGO X ANCHO: 130 X 95');
 INSERT INTO obras (nombre, fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material, tamano) VALUES ('VISTA DE NOTRE-DAME', '1600-01-01', 'PINTURA', 'ARQUITECTURA', 'RENACIMIENTO FRANCÉS', 'PERSPECTIVA DETALLADA, JUEGO DE LUCES', 'ÓLEO SOBRE MADERA', 'LARGO X ANCHO: 135 X 95');
 --KUNSTPALAST escultura
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('DIANA CAZADORA','01-01-1760','ESCULTURA','MITOLOGIA','LARGO X ANCHO X PROFUNDIDAD: 150 X 60 X60','ROCOCÓ','ESCULTURA ROCOCÓ CON MOVIMIENTO ELEGANTE','MÁRMOL DE CARRARA');
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('EL PENSADOR','01-01-1910','ESCULTURA','FIGURA','LARGO X ANCHO X PROFUNDIDAD: 70 X 50 X 50','EXPRESION','VERSIÓN EXPRESIONISTA DEL FAMOSO TEMA','BRONCE PATINADO');
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('BUSTO DE GOETHE','01-01-1825','ESCULTURA','RETRATO','LARGO X ANCHO X PROFUNDIDAD: 60 X 40 X 40','NEOCLASICO','RETRATO IDEALIZADO DEL POETA','MÁRMOL');
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('DIANA CAZADORA','01-01-1760','ESCULTURA','MITOLOGIA','LARGO X ANCHO X PROFUNDIDAD: 150 X 60 X60','ROCOCÓ','ESCULTURA ROCOCÓ CON MOVIMIENTO ELEGANTE','MÁRMOL DE CARRARA');--13
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('EL PENSADOR','01-01-1910','ESCULTURA','FIGURA','LARGO X ANCHO X PROFUNDIDAD: 70 X 50 X 50','EXPRESION','VERSIÓN EXPRESIONISTA DEL FAMOSO TEMA','BRONCE PATINADO');--14
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('BUSTO DE GOETHE','01-01-1825','ESCULTURA','RETRATO','LARGO X ANCHO X PROFUNDIDAD: 60 X 40 X 40','NEOCLASICO','RETRATO IDEALIZADO DEL POETA','MÁRMOL');--15
 --stadel escultura
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('EVA','01-01-1881','ESCULTURA','RELIGION','LARGO X ANCHO X PROFUNDIDAD: 180 X 60 X 60','REALISMO','FIGURA BÍBLICA CON TRATAMIENTO MODERNO','MÁRMOL');
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('BUSTO DE SCHILLER','01-01-1805','ESCULTURA','RETRATO','LARGO X ANCHO X PROFUNDIDAD: 60 X 50 X 50','NEOCLASICO','RETRATO IDEALIZADO DEL POETA','YESO ORIGINAL');
-INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('TORSO FEMENINO','01-01-1925','ESCULTURA','FIGURA','LARGO X ANCHO X PROFUNDIDAD: 50 X 40 X 30','MODERNO','FRAGMENTO CORPORAL MODERNISTA','BRONCE');
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('EVA','01-01-1881','ESCULTURA','RELIGION','LARGO X ANCHO X PROFUNDIDAD: 180 X 60 X 60','REALISMO','FIGURA BÍBLICA CON TRATAMIENTO MODERNO','MÁRMOL');--16
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('BUSTO DE SCHILLER','01-01-1805','ESCULTURA','RETRATO','LARGO X ANCHO X PROFUNDIDAD: 60 X 50 X 50','NEOCLASICO','RETRATO IDEALIZADO DEL POETA','YESO ORIGINAL');--17
+INSERT INTO obras(nombre,fecha_elaboracion,tipo,tematica,tamano,periodo,descrip_mov_art_est,descrip_material) VALUES('TORSO FEMENINO','01-01-1925','ESCULTURA','FIGURA','LARGO X ANCHO X PROFUNDIDAD: 50 X 40 X 30','MODERNO','FRAGMENTO CORPORAL MODERNISTA','BRONCE');--18
 --PINTURAS MUSEO PICASSO
 INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES ('LAS TRES GRACIAS','01-01-1923','PINTURA','MITOLOGIA','CLASICISMO','CUBISMO CON INFLUENCIA CLASICA','OLEO Y CARBONCILLO EN LIENZO','LARGO X ANCHO: 200 X 150');
 INSERT INTO OBRAS(NOMBRE,FECHA_ELABORACION,TIPO,TEMATICA,PERIODO,DESCRIP_MOV_ART_EST,DESCRIP_MATERIAL,TAMANO)VALUES ('CHICA DE LA CALLE','01-01-1899','PINTURA','REALISMO','MODERNISMO','REALISMO SOCIAL CON INFLUENCIA MODERNISTA','OLEO EN LIENZO','LARGO X ANCHO: 46 X 55');
@@ -446,7 +480,7 @@ INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_pa
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'ARTE MODERNO','SECCION','COLECCIÓN DE ARTE MODERNO (1800-1945)',4,44);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'ARTE CONTEMPORÁNEO','SECCION','COLECCIÓN DE ARTE CONTEMPORÁNEO (DESDE 1945)',4,44);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'GRÁFICA','SECCION','GABINETE DE ESTAMPAS Y DIBUJOS',4,44);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'CONSERVACIÓN','DEPARTAMENTO','LABORATORIOS DE CONSERVACIÓN Y RESTAURACIÓN',4,43);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'CONSERVACIÓN','DEPARTAMENTO','LABORATORIOS DE CONSERVACIÓN Y RESTAURACIÓN',4,43);--restauracion
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'EDUCACIÓN','DEPARTAMENTO','DEPARTAMENTO DE EDUCACIÓN Y PROGRAMAS PÚBLICOS',4,43);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'BIBLIOTECA','DEPARTAMENTO','BIBLIOTECA ESPECIALIZADA EN HISTORIA DEL ARTE',4,43);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura)VALUES(4,'DESARROLLO','DEPARTAMENTO','RECAUDACIÓN DE FONDOS Y DESARROLLO INSTITUCIONAL',4,43);
@@ -708,10 +742,13 @@ INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_ani
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES (6,1,57,'01-07-2025','VESPERTINO');
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES (4,2,71,'01-06-2025','NOCTURNO');
 --museos franceses
-INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES (6, 5, 39,'01-06-2025','NOCTURNO');
+INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES (10, 5, 39,'01-06-2025','NOCTURNO');
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES (7,6, 27,'01-06-2025','VESPERTINO');
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES (8, 6, 22,'01-06-2025','NOCTURNO');
-
+--MUSEOS ALEMANES 
+INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(11,3,5,'01-06-2025','VESPERTINO');
+INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(12,4,12,'01-06-2025','MATUTINO');
+INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(13,4,6,'01-06-2025','NOCTURNO');
 --Historico_empleado
 --museo carnavalet
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (6, 7, 6, '01-01-2018', 'DIRECTOR', NULL);
@@ -731,6 +768,19 @@ INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_
 --HISTORICOS ADICIONALES MUSEOS ARGENTINOS
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (1, 17, 17, '10-10-2015', 'CURADOR', NULL);
 
+--KUNST
+INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(3,30,12,'15-03-2020','DIRECTOR');
+INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(3,32,1,'17-04-2022','CURADOR');
+INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(3,33,18,'19-06-2023','CURADOR');
+INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(3,37,13,'17-07-2022','RESTAURADOR');
+INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(3,38,19,'17-08-2021','RESTAURADOR');
+--STADEL 
+INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(4,43,14,'24-09-2019','DIRECTOR');
+INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(4,45,16,'17-04-2021','CURADOR');
+INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(4,46,20,'30-10-2018','CURADOR');
+INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(4,47,21,'17-07-2021','CURADOR');
+INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(4,49,15,'21-08-2023','RESTAURADOR');
+
 --tipo-ticket
 --MUSEO DE ARTE MODERNO DE BUENOS AIRES (el de bellas artes es gratuito)
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'01-04-2025',NULL,7.00,'ADULTO');
@@ -739,7 +789,16 @@ INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'04-04-2025',NULL,3.00,'TERCERA EDAD');
 --entradas guimet (solo cobra a los adultos, y el carnavalet es gratis)
 INSERT INTO tipo_tickets (id_museo, fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (5, '01-01-2025', NULL, 13, 'ADULTO');
-
+--kunst LOS NIÑOS ENTRAN GRATIS
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES(3,'01-01-2023','31-12-2023',15.0,'ADULTO');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(3,'01-01-2024',17.50,'ADULTO');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(3,'01-01-2023',8.00,'ESTUDIANTE');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(3,'01-06-2023',10.00,'TERCERA EDAD');
+--stadel LOS VIEJOS NO SE LES COBRA Y VAN GRATIS
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(4,'15-03-2023',20.00,'ADULTO');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES(4,'15-03-2023','31-12-2023',5.0,'INFANTE');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(4,'01-01-2024',7.00,'INFANTE');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(4,'15-03-2023',12.00,'ESTUDIANTE');
 --tickets
 --MUSEO DE ARTE MODERNO DE BUENOS AIRES 
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'04-06-2025 12:00:00', 7.00,'ADULTO');
@@ -750,6 +809,14 @@ INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'
 INSERT INTO tickets (id_museo, fecha_hora_emision, monto_dolares, tipo) VALUES (5, '05-06-2025 10:30:00', 12.50, 'ADULTO');
 INSERT INTO tickets (id_museo, fecha_hora_emision, monto_dolares, tipo) VALUES (5, '05-06-2025 14:15:00', 8.00, 'ADULTO');
 INSERT INTO tickets (id_museo, fecha_hora_emision, monto_dolares, tipo) VALUES (5, '06-06-2025 09:45:00', 15.00, 'ADULTO');
+--KUNST
+INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(3,'01-06-2025 11:45:00',17.50,'ADULTO');
+INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(3,'02-06-2025 12:30:00',8.00,'ESTUDIANTE');
+INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(3,'03-06-2025 15:30:00',10.00,'TERCERA EDAD');
+--STADEL 
+INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(4,'04-06-2025 13:30:00',20.00,'ADULTO');
+INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(4,'04-06-2025 13:30:00',7.00,'INFANTE');
+INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(4,'05-06-2025 14:30:00',10.00,'ESTUDIANTE');
 
 --HISTORICO_CIERRE
 --MUSEO DE BELLAS ARTES
@@ -759,11 +826,19 @@ INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio
 INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio,fecha_fin) VALUES (2,73,46,'01-05-2025','04-05-2025');
 INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio,fecha_fin) VALUES (2,71,47,'04-06-2025',NULL);
 --museo guimet
-INSERT INTO historico_cierre (id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES (5, 46, 14, '10-02-2025'NULL);
+INSERT INTO historico_cierre (id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES (5, 46, 14, '10-02-2025',NULL);
 INSERT INTO historico_cierre (id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES (5, 47, 15, '15-06-2025', '30-06-2025');
 --museo carnavalet
 INSERT INTO historico_cierre (id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES (6, 28, 19, '01-09-2025', NULL);
 INSERT INTO historico_cierre (id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES (6, 29, 21, '20-11-2025', '30-11-2025');
+--MUSEO KUNSTPALAST
+INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES(3,6,60,'27-10-2025','10-11-2025');
+INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES(3,6,61,'27-10-2025','10-11-2025');
+INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES(3,6,62,'27-10-2025','10-11-2025');
+INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES(3,6,63,'27-10-2025','10-11-2025');
+--STADEL MUSEUM 
+INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES(4,15,67,'30-09-2025','15-10-2025');
+INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inicio,) VALUES(4,12,69,'27-10-2025');
 
 --HISTORICO_OBRA_MOV
 --OBRAS DEL MUSEO DE BELLAS ARTES
