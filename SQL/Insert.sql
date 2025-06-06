@@ -615,6 +615,8 @@ INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,10,'SALA DE BARROCO FLAMENCO','BARROCO FLAMENCO');--75
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,10,'GABINETE DE MANIERISMO','MANIERISMO EUROPEO');--76
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,16,'JARDIN CON ESCULTURAS','ESCULTURAS MODERNAS');--77
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,11,'SALA DE ARTE ALEMÁN SIGLO XIX','PINTURA Y ESCULTURA REALISTA Y ROMÁNTICA');--78
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,11,'SALA DE NEOCLASICISMO ALEMÁN','OBRAS DE MENGES, SCHILLER Y GOETHE');--79
 
 --Eventos
 INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes) VALUES (5, '30-01-2025', '08-05-2025', 'ARTE JEMER', 'EXPOSICION', 'EXPOSICIÓN DE BRONCES REALES DE ANGKOR, CON 240 OBRAS.', 12.00, 300);
@@ -692,12 +694,15 @@ INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_cl
 INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,46,'COLECCIÓN IMPRESIONISMO','OBRAS IMPRESIONISTAS Y POSTIMPRESIONISTAS','IMPRESIONISMO',3);--14
 INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,47,'COLECCIÓN ARTE CONTEMPORÁNEO','OBRAS DE ARTE DESDE 1945 HASTA LA ACTUALIDAD','CONTEMPORANEO',4);--15
 --Museo nacional de bellas artes
-INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (1, 16, 'OBRAS MAESTRAS', 'OBRAS DESTACADAS DE ARTE EUROPEO', 'EUROPEO', 1);
-INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (1, 16, 'COLECCION DE ARTE ARGENTINO', 'OBRAS DE LOS MAYORES REPRESENTANTES DEL ARTE ARGENTINO','ARGENTINO', 2); 
-INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (1, 16, 'ULTIMAS OBRAS INGRESADAS', 'LAS ULTIMAS OBRAS INGRESADAS AL MUSEO', 'NOVEDAD', 3);
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (1, 16, 'OBRAS MAESTRAS', 'OBRAS DESTACADAS DE ARTE EUROPEO', 'EUROPEO', 1);--16
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (1, 16, 'COLECCION DE ARTE ARGENTINO', 'OBRAS DE LOS MAYORES REPRESENTANTES DEL ARTE ARGENTINO','ARGENTINO', 2); --17
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (1, 16, 'ULTIMAS OBRAS INGRESADAS', 'LAS ULTIMAS OBRAS INGRESADAS AL MUSEO', 'NOVEDAD', 3);--18
 --museo de arte moderno de buenos aires
-INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (2, 58, 'ARTE CONTEMPORANEO', 'ARTE CONTEMPORANEO ARGENTINO E INTERNACIONAL.','CONTEMPORANEO', 1); 
-INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (2, 58, 'FOTOGRAFIA', 'OBRAS DE FOTOGRAFOS DE RENOMBRE', 'FOTO', 2); 
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (2, 58, 'ARTE CONTEMPORANEO', 'ARTE CONTEMPORANEO ARGENTINO E INTERNACIONAL.','CONTEMPORANEO', 1); --19
+INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palabra_clave, orden_recorrido) VALUES (2, 58, 'FOTOGRAFIA', 'OBRAS DE FOTOGRAFOS DE RENOMBRE', 'FOTO', 2);--20
+--STADEL
+INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,46,'ARTE DEL SIGLO XIX','PINTURA Y ESCULTURA ALEMANA (1800-1900)','SIGLOXIX',5);--21
+INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,46,'ARTE NEOCLASICA Y ROMANTICA','OBRAS NEOCLÁSICAS Y ROMÁNTICAS DEL SIGLO 1800-1900','NEOCLASICO',6);--22
 
 --col_sal
 INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (5, 2, 1, 5, 40, 1, 1);
@@ -735,6 +740,8 @@ INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estruc
 INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,45,13,4,10,74,2);
 INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,46,14,4,14,71,3);
 INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,47,15,4,15,67,4);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,46,21,4,11,78,5);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,46,22,4,11,79,6);
 
 --asignacion mensual
 --museo nacional de bellas artes
@@ -856,13 +863,21 @@ VALUES (5,'01-01-1955','DONADA','NO',3,2,58,19,2,77,51,'05-06-2025',null,NULL);
 INSERT INTO HISTORICO_OBRAS_MOV (id_obra,fecha_adquisicion, tipo_llegada,destacadas, id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin ,valor_monetario,orden_recorrido)
 VALUES (6,'01-01-2021','COMPRADA','SI',3,2,58,19,2,74,48,NULL,9000,2);
 --obras museo guimet
-INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (7, 01-01-1950, ‘COMPRADA’, ‘NO’, NULL, NULL, 10, 5, 2, 3, 5, 44, 9, NULL);
-INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (8, 01-01-1970, ‘COMPRADA’, ‘NO’, NULL, NULL, 10, 5, 2, 2, 5, 44, 10, NULL);
-INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (9, 01-01-1905, ‘DONADA’, ‘SI’, 10000, NULL, 10, 5, 2, 1, 5, 40, 1, NULL);
+INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso2, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (7, 01-01-1950, ‘COMPRADA’, ‘NO’, NULL, NULL, 10, 5, 2, 3, 5, 44, 9, NULL);
+INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso2, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (8, 01-01-1970, ‘COMPRADA’, ‘NO’, NULL, NULL, 10, 5, 2, 2, 5, 44, 10, NULL);
+INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso2, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (9, 01-01-1905, ‘DONADA’, ‘SI’, 10000, NULL, 10, 5, 2, 1, 5, 40, 1, NULL);
 -- obras museocarnavalet
-INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (10, 01-01-1970, ‘COMPRADA’, ‘NO’, NULL, NULL, 7, 6, 8, 6, 6, 26, 17, NULL);
-INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (11, 14-01-1907, ‘DONADA’, ‘5000’, NULL, NULL, 7, 6, 8, 5, 6, 25, 16, NULL);
-INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (12, 01-01-1920, ‘DONADA’, ‘NO’, NULL, NULL, 7, 6, 8, 4, 6, 26, 17, NULL);
+INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso2, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (10, 01-01-1970, ‘COMPRADA’, ‘NO’, NULL, NULL, 7, 6, 8, 6, 6, 26, 17, NULL);
+INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso2, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (11, 14-01-1907, ‘DONADA’, ‘5000’, NULL, NULL, 7, 6, 8, 5, 6, 25, 16, NULL);
+INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo, id_estructura_org, id_coleccion, id_mueso2, id_estructura_fis, id_sala_expo, fecha_fin) VALUES (12, 01-01-1920, ‘DONADA’, ‘NO’, NULL, NULL, 7, 6, 8, 4, 6, 26, 17, NULL);
+--KUNSTPALAST
+INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion,tipo_llegada,destacadas,id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin,orden_recorrido,valor_monetario) VALUES(13,'15-03-1922','COMPRADA','SI',18,3,33,11,3,7,66,NULL,3,2500000);--13
+INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion,tipo_llegada,destacadas,id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin,orden_recorrido,valor_monetario) VALUES(14,'10-05-1955','DONADA','SI',1,3,32,8,3,6,60,NULL,5,1800000);--14
+INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion,tipo_llegada,destacadas,id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin,orden_recorrido,valor_monetario) VALUES(15,'22-09-1901','DONADO POR OTRO MUSEO','NO',18,3,33,11,3,7,66,NULL,7,750000);--15
+--STADEL
+INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion,tipo_llegada,destacadas,id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin,orden_recorrido,valor_monetario) VALUES(16,'05-11-1895','COMPRADA','SI',20,4,46,21,4,11,78,NULL,2,3200000);--16
+INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion,tipo_llegada,destacadas,id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin,orden_recorrido,valor_monetario) VALUES(17,'18-02-1810','DONADA','NO',20,4,46,22,4,11,79,NULL,4,1200000);--17
+INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion,tipo_llegada,destacadas,id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin,orden_recorrido,valor_monetario) VALUES(18,'30-07-1932','COMPRADA','NO',20,4,47,15,4,15,67,NULL,6,950000);--18
 
 
 --PROGRAMA_MANTENIMIENTO
@@ -876,6 +891,10 @@ INSERT INTO programa_mantenimiento (id_obra, idcatmuseo, actividad, frecuencia, 
 INSERT INTO programa_mantenimiento (id_obra, idcatmuseo, actividad, frecuencia, tipo_responsable) VALUES (10, 10, 'CONSOLIDACIÓN ESTRUCTURAL DE LA BASE', 'ANUAL', 'RESTAURADOR');
 INSERT INTO programa_mantenimiento (id_obra, idcatmuseo, actividad, frecuencia, tipo_responsable) VALUES (11, 11, 'INSPECCIÓN DE DESGASTE DE PINTURA', 'SEMESTRAL', 'CURADOR');
 INSERT INTO programa_mantenimiento (id_obra, idcatmuseo, actividad, frecuencia, tipo_responsable) VALUES (12, 12, 'RESTAURACIÓN DE GRIETAS EN EL LIENZO', 'ANUAL', 'RESTAURADOR');
+--manteniemiento de museos alemanes
+INSERT INTO programa_mantenimiento(id_obra,idcatmuseo,actividad,frecuencia,tipo_responsable) VALUES(13,13,'LIMPIEZA CORRECTIVA CON BROCHA SUAVE','MENSUAL','CURADOR');--10
+INSERT INTO programa_mantenimiento(id_obra,idcatmuseo,actividad,frecuencia,tipo_responsable) VALUES(14,14,'INSPECCION DEL ESTADO DEL MATERIAL','TRIMESTRAL','CURADOR');--11
+INSERT INTO programa_mantenimiento(id_obra,idcatmuseo,actividad,frecuencia,tipo_responsable) VALUES(17,17,'REVISION DE LA TEMPERATURA','MENSUAL','RESTAURADOR');--12
 
 --ACTIVIDAD_MANTENIMIENTO
 INSERT INTO ACT_MANTENIMIENTO(id_obra,idcatmuseo,id_programa,id_empleado,fecha_inicio ,descripcion,fecha_fin) VALUES (1,1,1,17,'10-06-2025','SE ELIMINA EL POLVO SUPERFICIAL A TRAVES DE PLUMEROS SUAVES Y BROCHAS FINAS',NULL);
@@ -890,3 +909,8 @@ INSERT INTO ACT_MANTENIMIENTO (id_programa, id_obra, id_empleado, idcatmuseo, fe
 INSERT INTO ACT_MANTENIMIENTO (id_programa, id_obra, id_empleado, idcatmuseo, fecha_inicio, descripcion, fecha_fin) VALUES (7, 10, 8, 10, '10-09-2025', 'EVALUACIÓN Y REFUERZO DE LA BASE DE LA ESCULTURA', NULL);
 INSERT INTO ACT_MANTENIMIENTO (id_programa, id_obra, id_empleado, idcatmuseo, fecha_inicio, descripcion, fecha_fin) VALUES (8, 11, 7, 11, '05-02-2025', 'CORRECCIÓN DE DESGASTE EN LA PINTURA', '10-02-2025');
 INSERT INTO ACT_MANTENIMIENTO (id_programa, id_obra, id_empleado, idcatmuseo, fecha_inicio, descripcion, fecha_fin) VALUES (9, 12, 8, 12, '20-08-2025', 'RELLENO Y REESTRUCTURACIÓN DE GRIETAS EN EL LIENZO', '01-09-2025');
+--OBRAS DE MUSEOS ALEMANES 
+INSERT INTO ACT_MANTENIMIENTO(id_programa,id_obra,id_empleado,idcatmuseo,fecha_inicio,descripcion,fecha_fin) VALUES(10,13,18,13,'06-06-2025','LIMPIEZA DE LA ESCULTURA CON BROCHA SUAVE',NULL);
+INSERT INTO ACT_MANTENIMIENTO(id_programa,id_obra,id_empleado,idcatmuseo,fecha_inicio,descripcion,fecha_fin) VALUES(11,14,1,14,'15-06-2025','INSPECCION DEL MATERIAL DE LA ESCULTURA POR POSIBLE DEFECTO','17-06-2025');
+INSERT INTO ACT_MANTENIMIENTO(id_programa,id_obra,id_empleado,idcatmuseo,fecha_inicio,descripcion,fecha_fin) VALUES(11,14,1,14,'18-06-2025','INSPECCION DE LOS MATERIALES DE LA ESCULTURA PARA FUTUROS MANTENIMIENTOS',NULL);
+INSERT INTO ACT_MANTENIMIENTO(id_programa,id_obra,id_empleado,idcatmuseo,fecha_inicio,descripcion,fecha_fin) VALUES(12,17,15,17,'19-06-2025','INSPECCION DE LOS MATERIALES DE LA ESCULTURA PARA FUTUROS MANTENIMIENTOS',NULL);
