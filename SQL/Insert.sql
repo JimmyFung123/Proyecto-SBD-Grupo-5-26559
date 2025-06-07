@@ -35,7 +35,8 @@ INSERT INTO lugar_geografico (nombre,tipo,id_padre) VALUES ('LYON', 'CIU', 32);
 INSERT INTO lugar_geografico (nombre,tipo,id_padre) VALUES ('BORGOÑA-FRANCO CONDADO', 'EST', 3);
 INSERT INTO lugar_geografico (nombre,tipo,id_padre) VALUES ('DIJON', 'CIU', 34);
 insert into lugar_geografico(nombre,tipo,id_padre) values('CAMPANIA','EST',27);
-insert into lugar_geografico(nombre,tipo,id_padre) values ('NAPOLES','CIU',36);
+insert into lugar_geografico(nombre,tipo,id_padre) values ('NAPOLES','CIU',257);
+
 --museos CORREN
 INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DE BELLAS ARTES','PUBLICA','16-07-1895','LA MISIÓN PRINCIPAL DEL MNBA SE CENTRA EN LA CONSERVACIÓN, EXHIBICIÓN, INVESTIGACIÓN Y DIFUSIÓN DEL ARTE Y CONOCIMIENTO CULTURAL.',8);
 INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO DE ARTE MODERNO DE BUENOS AIRES','PUBLICA','11-04-1956','EL MAMBA BUSCA SER UN CENTRO DE REFERENCIA PARA EL ARTE DE NUESTRO TIEMPO, IMPULSANDO LA EXPERIMENTACIÓN, EL DIÁLOGO Y EL ACCESO A LAS PRÁCTICAS ARTÍSTICAS MÁS RELEVANTES.',8);
@@ -352,9 +353,8 @@ INSERT INTO ARTISTAS(p_nombre,p_apellido,s_apellido,nacimiento,id_lugar) VALUES 
 INSERT INTO artistas (p_nombre,p_apellido,nacimiento, deceso, id_lugar) VALUES ('ANTOINE','COYSEVOX','29-09-1640', '10-10-1720', 33); 
 INSERT INTO artistas (p_nombre,p_apellido,nacimiento, deceso, id_lugar) VALUES ('JEAN-BAPTISTE','LALLEMAND','17-08-1716', '01-01-1803', 35); 
 
-update artistas set p_nombre='ANDREA', p_apellido='VACCARO', nacimiento='1604-01-01', deceso='1670-01-01',id_lugar=37,s_nombre=NULL, 
+update artistas set p_nombre='ANDREA', p_apellido='VACCARO', nacimiento='1604-01-01', deceso='1670-01-01',id_lugar=259,s_nombre=NULL, 
 apodo= NULL where id=1;
-
 
 --obras CORREN
 --MUSEO NACIONAL DE BELLAS ARTES
