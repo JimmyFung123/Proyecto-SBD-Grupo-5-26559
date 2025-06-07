@@ -3,65 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Formulario Empleados</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <h1>Ingrese los datos del empleado nuevo</h1>
     <section class="formulario" id="empleado">
-        <label for="primer-nombre">Primer nombre:</label>
-        <input type="text" id="primer-nombre" name="primer-nombre">
+        <div class="campo">
+            <form>
+            <label for="primer-nombre"><p>Primer nombre:</p></label>
+            <input type="text" id="primer-nombre" name="primer-nombre">
 
-        <label for="segundo-nombre">Segundo nombre(opcional):</label>
-        <input type="text" id="segundo-nombre" name="segundo-nombre">
-        
-        <label for="primer-apellido">Primer apellido:</label>
-        <input type="text" id="primer-apellido" name="primer-apellido">
+            <label for="segundo-nombre"><p>Segundo nombre(opcional):</p></label>
+            <input type="text" id="segundo-nombre" name="segundo-nombre">
+            
+            <label for="primer-apellido"><p>Primer apellido:</p></label>
+            <input type="text" id="primer-apellido" name="primer-apellido">
 
-        <label for="segundo-apellido">Segundo apellido:</label>
-        <input type="text" id="segundo-apellido" name="segundo-apellido">
-        
-        <label for="fecha-nacimiento">Fecha de nacimiento:</label>
-        <input type="date" name="fecha-nacimiento" id="fecha-nacimiento"">
+            <label for="segundo-apellido"><p>Segundo apellido:</p></label>
+            <input type="text" id="segundo-apellido" name="segundo-apellido">
+            
+            <label for="fecha-nacimiento"><p>Fecha de nacimiento:</p></label>
+            <input type="date" name="fecha-nacimiento" id="fecha-nacimiento"">
 
-        <label for="numero-telefonico">Número telefonico</label>
-        <input type="text" id="numero-telefonico" name="numero-telefonico">
+            <label for="numero-telefonico"><p>Número telefonico</p></label>
+            <input type="text" id="numero-telefonico" name="numero-telefonico">
 
-        <label for="doc-identidad">Documento de identidad:</label>
-        <input type="text" id="doc-identidad" name="doc-identidad">
+            <label for="doc-identidad"><p>Documento de identidad:</p></label>
+            <input type="text" id="doc-identidad" name="doc-identidad">
 
-        <h2>Seleccione los idiomas hablados por el empleado</h2>
-        <label><input type="checkbox" name="idiomas" value="ESPAÑOL"> Español</label><br>
-        <label><input type="checkbox" name="idiomas" value="FRANCES"> Francés</label><br>
-        <label><input type="checkbox" name="idiomas" value="ALEMAN"> Alemán</label><br>
-        <label><input type="checkbox" name="idiomas" value="CHINO"> Chino</label><br>
-        <label><input type="checkbox" name="idiomas" value="INGLES"> Inglés</label><br>
-        <label><input type="checkbox" name="idiomas" value="JAPONES"> Japonés</label><br>
-        <label><input type="checkbox" name="idiomas" value="PORTUGUES"> Portugés</label><br>
-        <label><input type="checkbox" name="idiomas" value="ITALIANO"> Italiano</label><br>
-        <label><input type="checkbox" name="idiomas" value="RUSO"> Ruso</label><br>
+            <p>Seleccione los idiomas hablados por el empleado</p>
+            <label><input type="checkbox" name="idiomas" value="ESPAÑOL"> Español</label>
+            <label><input type="checkbox" name="idiomas" value="FRANCES"> Francés</label>
+            <label><input type="checkbox" name="idiomas" value="ALEMAN"> Alemán</label>
+            <label><input type="checkbox" name="idiomas" value="CHINO"> Chino</label>
+            <label><input type="checkbox" name="idiomas" value="INGLES"> Inglés</label>
+            <label><input type="checkbox" name="idiomas" value="JAPONES"> Japonés</label>
+            <label><input type="checkbox" name="idiomas" value="PORTUGUES"> Portugés</label>
+            <label><input type="checkbox" name="idiomas" value="ITALIANO"> Italiano</label>
+            <label><input type="checkbox" name="idiomas" value="RUSO"> Ruso</label>
 
-        <h2>Seleccione el cargo que el empleado va a desempeñar</h2>
-        <form>
-            <label>
-                <input type="radio" name="cargo" value="DIRECTOR"> Director
-            </label>
-            <br>
-            <label>
-                <input type="radio" name="cargo" value="CURADOR"> Curador
-            </label>
-            <br>
-            <label>
-                <input type="radio" name="cargo" value="RESTAURADOR"> Restaurador
-            </label>
-            <br>
-            <label>
-                <input type="radio" name="cargo" value="ADMINISTRADOR"> Administrador
-            </label>
-            <br>
+            <p>Seleccione el cargo que el empleado va a desempeñar</p>
+                <label>
+                    <input type="radio" name="cargo" value="DIRECTOR"> Director
+                </label>
+                <label>
+                    <input type="radio" name="cargo" value="CURADOR"> Curador
+                </label>
+                <label>
+                    <input type="radio" name="cargo" value="RESTAURADOR"> Restaurador
+                </label>
+                <label>
+                    <input type="radio" name="cargo" value="ADMINISTRADOR"> Administrador
+                </label>
         </form>
         <!--hay que colocar que ingreses el departamento o seccion a la que perteneces-->
+        </div>
+        <a class="boton">Registrar empleado a la Base de Datos</button>
+        <a class="boton" href="elegirformulario.html"> Regresar al menu de formularios</a>
     </section>
-    <button>Registrar empleado a la Base de Datos</button>
-    <a class="boton" href="elegirformulario.html"> Regresar al menu de formularios</a>
 </body>
 </html>
