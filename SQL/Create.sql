@@ -130,7 +130,7 @@ CREATE table obras(
 	nombre VARCHAR(50) NOT NULL,
 	fecha_elaboracion DATE NOT NULL,
 	tipo VARCHAR(9) NOT NULL,
-	tematica VARCHAR(30) NOT NULL,
+	tematica VARCHAR(40) NOT NULL,
 	tamano varchar(55) NOT NULL,
 	periodo varchar(40),
 	descrip_mov_art_est varchar(100),
