@@ -65,7 +65,9 @@ async function detectarSeleccion() {
         etiquetasTrabajo = document.getElementById("numero-telefonico");
         etiquetasTrabajo.style.visibility = "visible";
         etiquetasTrabajo = document.getElementById("fecha-nacimiento-label");
-        etiquetasTrabajo.innerText = "Fecha de nacimiento:";
+        etiquetasTrabajo.style.visibility = "visible"
+        etiquetasTrabajo = document.getElementById("fecha-nacimiento");
+        etiquetasTrabajo.style.visibility = "visible";
         etiquetasTrabajo = document.getElementById("titulo");
         etiquetasTrabajo.style.visibility = "visible";
         etiquetasTrabajo = document.getElementById("titulo-u");
@@ -76,10 +78,12 @@ async function detectarSeleccion() {
         etiquetasTrabajo.style.visibility = "visible";
         etiquetasTrabajo = document.getElementById("fecha-graduacion");
         etiquetasTrabajo.style.visibility = "visible";
-        etiquetasTrabajo = document.getElementById("jornada");
+         etiquetasTrabajo = document.getElementById("fecha-de-graduacion");
         etiquetasTrabajo.style.visibility = "visible";
+        etiquetasTrabajo = document.getElementById("jornada");
+        etiquetasTrabajo.style.visibility = "hidden";
         jobPlace.style.visibility = "visible"
-        jobPlace.innerHTML = "Seleccione el departamento para el empleado";
+        jobPlace.innerHTML = "<p>Seleccione el departamento para el empleado</p>";
         try{
             const peticion = await fetch(`http://localhost:4000/conseguirDepartamentos?rol=${encodeURIComponent(rolSeleccionado)}&museo=${encodeURIComponent(idMuseo)}`,{
                 method:"GET",
@@ -91,6 +95,7 @@ async function detectarSeleccion() {
             });
             const data = await peticion.json();
             arrayDeDepartamentos = data;
+            console.log(arrayDeDepartamentos);
             let borrarSelect = document.getElementById("dept");
             borrarSelect.innerHTML = "";
         }catch(error){
@@ -125,10 +130,12 @@ async function detectarSeleccion() {
         etiquetasTrabajo.style.visibility = "hidden";
         etiquetasTrabajo = document.getElementById("fecha-graduacion");
         etiquetasTrabajo.style.visibility = "hidden";
+        etiquetasTrabajo = document.getElementById("fecha-de-graduacion");
+        etiquetasTrabajo.style.visibility = "hidden";
         etiquetasTrabajo = document.getElementById("jornada");
         etiquetasTrabajo.style.visibility = "visible";
         jobPlace.style.visibility = "visible"
-        jobPlace.innerH = "Seleccione el lugar de trabajo para el empleado";
+        jobPlace.innerHTML = "<p>Seleccione el lugar de trabajo para el empleado<p>";
         console.log(rolSeleccionado);
         try{
             const peticion = await fetch(`http://localhost:4000/conseguirDepartamentos?rol=${encodeURIComponent(rolSeleccionado)}&museo=${encodeURIComponent(idMuseo)}`,{
@@ -141,6 +148,7 @@ async function detectarSeleccion() {
             });
             const data = await peticion.json();
             arrayDeDepartamentos = data;
+            console.log(arrayDeDepartamentos);
             let borrarSelect = document.getElementById("dept");
             borrarSelect.innerHTML = "";
         }catch(error){

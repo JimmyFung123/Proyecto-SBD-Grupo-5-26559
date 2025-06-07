@@ -12,47 +12,6 @@
         <h2>Seleccione el cargo que el empleado va a desempeñar</h2>
         <div class="campo">
             <form>
-                <label id="primer-nombre-label">Primer nombre:</label>
-                <input type="text" id="primer-nombre" name="primer-nombre">
-                <br>
-                <label id="segundo-nombre-label">Segundo nombre(opcional):</label>
-                <input type="text" id="segundo-nombre" name="segundo-nombre">
-                <br>
-                <label id="primer-apellido-label">Primer apellido:</label>
-                <input type="text" id="primer-apellido" name="primer-apellido">
-                <br>
-                <label id="segundo-apellido-label">Segundo apellido:</label>
-                <input type="text" id="segundo-apellido" name="segundo-apellido">
-                <br>
-                <label id="fecha-nacimiento-label">Fecha de nacimiento:</label>
-                <input type="date" name="fecha-nacimiento" id="fecha-nacimiento">
-                <br>
-                <label id="numero-telefonico-label">Número telefonico</label>
-                <input type="text" id="numero-telefonico" name="numero-telefonico">
-    
-                <div id="jornada" style="visibility: hidden;">
-                    <label id="jornada-laboral-label">Seleccione la jornada del empleado</label><br>
-                    <input type="radio" name="jornada" value="MATUTINO">Matutino <br>
-                    <input type="radio" name="jornada" value="NOCTURNO">Nocturno <br>
-                    <input type="radio" name="jornada" value="VESPERTINO">Vespertino <br>
-                </div>
-                
-                <div id="idiomas">
-                    <h2>Seleccione los idiomas hablados por el empleado</h2>
-                    
-                    <label>Español</label><input type="checkbox" name="idiomas" value="ESPAÑOL"><br>
-                    <label>Francés</label><input type="checkbox" name="idiomas" value="FRANCES"><br>
-                    <label>Alemán</label><input type="checkbox" name="idiomas" value="ALEMAN"><br>
-                    <label>Chino</label><input type="checkbox" name="idiomas" value="CHINO"><br>
-                    <label>Inglés</label><input type="checkbox" name="idiomas" value="INGLES"><br>
-                    <label>Japonés</label><input type="checkbox" name="idiomas" value="JAPONES"><br>
-                    <label>Portugues</label><input type="checkbox" name="idiomas" value="PORTUGUES"><br>
-                    <label>Italiano</label><input type="checkbox" name="idiomas" value="ITALIANO"><br>
-                    <label>Ruso</label><input type="checkbox" name="idiomas" value="RUSO"><br>
-                </div>
-    
-                <label for="doc-identidad">Documento de identidad:</label>
-                <input type="text" id="doc-identidad" name="doc-identidad"><br><br>
                 <h2>Seleccione a un rol de trabajo</h2>
                 <label>
                     <input id="director" type="radio" name="rol" value="DIRECTOR"> Director
@@ -68,29 +27,79 @@
                 </label>
                 <label>
                     <input id="Vigilante" type="radio" name="rol" value="VIGILANCIA"> Vigilante
+                </label>
                 <label>
-                    <input id="Personal de mantenimiento" type="radio" name="rol" value="MANTENIMIENTO"> Personal de mantenimiento
-                </label><br>
-                <!--hay que colocar que ingreses el departamento o seccion a la que perteneces-->
-                <label id="jobPlace" style="visibility: hidden"></label><br>
+                    <input id="Personal de mantenimiento" type="radio" name="rol" value="MANTENIMIENTO"> Mantenimiento
+                </label> 
+                <label id="primer-nombre-label"><p>Primer nombre:</p></label>
+                <input type="text" id="primer-nombre" name="primer-nombre">
+                <label id="segundo-nombre-label"><p>Segundo nombre(opcional):</p></label>
+                <input type="text" id="segundo-nombre" name="segundo-nombre">
+                <label id="primer-apellido-label"><p>Primer apellido:</p></label>
+                <input type="text" id="primer-apellido" name="primer-apellido">
+                <label id="segundo-apellido-label"><p>Segundo apellido:</p></label>
+                <input type="text" id="segundo-apellido" name="segundo-apellido">
+                <label id="fecha-nacimiento-label"><p>Fecha de nacimiento:</p></label>
+                <input type="date" name="fecha-nacimiento" id="fecha-nacimiento">
+                <label id="numero-telefonico-label"><p>Número telefonico</p></label>
+                <input type="text" id="numero-telefonico" name="numero-telefonico">
+    
+                <div id="jornada" style="visibility: hidden;">
+                    <label id="jornada-laboral-label"><p>Seleccione la jornada del empleado</p></label>
+                    <input type="radio" name="jornada" value="MATUTINO">Matutino 
+                    <input type="radio" name="jornada" value="NOCTURNO">Nocturno 
+                    <input type="radio" name="jornada" value="VESPERTINO">Vespertino 
+                </div>
+                <div id="idiomas">
+                    <h2>Seleccione los idiomas hablados por el empleado</h2>
+                        <label>
+                            <input type="checkbox" name="idiomas" value="ESPAÑOL">Español
+                        </label>
+                        <label>
+                            <input type="checkbox" name="idiomas" value="FRANCES">Francés
+                        </label>
+                        <label>
+                            <input type="checkbox" name="idiomas" value="ALEMAN">Alemán
+                        </label>
+                        <label>
+                            <input type="checkbox" name="idiomas" value="CHINO">Chino
+                        </label>
+                        <label>
+                            <input type="checkbox" name="idiomas" value="INGLES">Inglés
+                        </label>
+                        <label>
+                            <input type="checkbox" name="idiomas" value="JAPONES">Japonés
+                        </label>
+                        <label>
+                            <input type="checkbox" name="idiomas" value="PORTUGUES">Portugues
+                        </label>
+                        <label>
+                            <input type="checkbox" name="idiomas" value="ITALIANO">Italiano
+                        </label>
+                        <label>
+                            <input type="checkbox" name="idiomas" value="RUSO">Ruso
+                        </label>
+                </div>
+                <label for="doc-identidad"><p>Documento de identidad:</p></label>
+                <input type="text" id="doc-identidad" name="doc-identidad">
+                <label id="jobPlace" style="visibility: hidden"></label>
                 <select style="visibility: hidden;" id="dept" name="Departamentos y secciones">
                     <option value="Seleccione un departamento o sección">Seleccionar</option>
                 </select>
-                <br>
-                <label id="fecha-trabajo">Fecha de inicio de trabajo:</label>
-                <input type="date" name="fecha-del-trabajo" id="date-job"><br>
-                <label id="titulo">Titulo Universitario:</label>
-                <input type="text" id="titulo-u" name="titulo_universitario"><br>
-                <label id="descripcion-label">Descripcion del titulo:</label>
+                <label id="fecha-trabajo"><p>Fecha de inicio de trabajo:</p></label>
+                <input type="date" name="fecha-del-trabajo" id="date-job">
+                <label id="titulo"><p>Titulo Universitario:</p></label>
+                <input type="text" id="titulo-u" name="titulo_universitario">
+                <label id="descripcion-label"><p>Descripcion del titulo:</p></label>
                 <textarea id="descripcion" name="descripcion_titulo_universitario" rows="7" cols="50"></textarea>
-                <label id="fecha-graduacion">Fecha de graduacion:</label>
+                <label id="fecha-graduacion"><p>Fecha de graduacion:</p></label>
                 <input type="date" name="fecha-del-graduado" id="fecha-de-graduacion">
-                <button class="boton" type="submit" id="btn-registrar">Registrar empleado a la Base de Datos</button>
             </form>
         </div>
+                <a class="boton" type="submit" id="btn-registrar">Registrar empleado a la Base de Datos</a>
+                <a class="boton" href="elegirformulario.html">Regresar al menu de formularios</a>
     </section>
     <section>
-        <a class="boton" href="elegirformulario.html"><button> Regresar al menu de formularios</button></a>
     </section>
     <script src="formulario-empleado-nuevo.js"></script>
 </body>

@@ -45,7 +45,7 @@ body {
 }
 
 .boton:hover {
-    background-color: #cfacac; /* Nuevo color al pasar el mouse */
+    background-color: #f4e3d1; /* Nuevo color al pasar el mouse */
 }
 
 .campo{
@@ -100,7 +100,7 @@ input[type="date"] {
 }
 
 input[type="date"]:hover {
-  background-color: #cfacac; /* Nuevo color al pasar el mouse */
+  background-color: #f4e3d1; /* Nuevo color al pasar el mouse */
 }
 
 textarea {
@@ -115,7 +115,7 @@ textarea {
 }
 
 textarea:hover{
-    background-color: #cfacac; /* Nuevo color al pasar el mouse */
+    background-color: #f4e3d1; /* Nuevo color al pasar el mouse */
 }
 
 input[type="text"] {
@@ -141,6 +141,38 @@ input[type="checkbox"] {
 
 input[type="checkbox"]:checked {
     background-color: rgb(192, 153, 153); /* Cambia el fondo */
+
+}
+#idiomas {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+select {
+    background-color: #f1d9cc; /* Color de fondo */
+    border: 2px solid #e2bba6; /* Borde con color */
+    border-radius: 10px; /* Bordes redondeados */
+    padding: 10px; /* Espaciado interno */
+    font-size: 16px; /* Tamaño de fuente */
+    cursor: pointer; /* Cambia el cursor */
+    width: 100%; /* Ajusta el ancho al contenedor */
+    appearance: none; /* Quita el diseño predeterminado del navegador */
+}
+
+/* 🔥 Agregar un efecto al pasar el mouse */
+select:hover {
+    background-color: #f4e3d1;
+}
+
+/* ✅ Estilo de opciones */
+option {
+    padding: 5px;
+    font-size: 16px;
+}
+input[type="text"]:hover {
+    background-color: #f4e3d1; /* Cambia el fondo */
 
 }
 

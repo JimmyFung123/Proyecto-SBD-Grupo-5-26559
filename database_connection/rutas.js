@@ -38,21 +38,27 @@ router.get('/conseguirDepartamentos',async (req,res)=>{
         console.log(rol);
         if(rol == "DIRECTOR"){
             const departamentos = await pool.query("SELECT e.id,e.nombre,e.tipo FROM estructura_org e WHERE e.id_museo=$1 and e.tipo = $2;",[idmuseo,'DIRECCION']);
+            console.log(departamentos.rows);
             return res.json(departamentos.rows);
         }else if(rol == "CURADOR"){
             const departamentos = await pool.query("SELECT e.id,e.nombre,e.tipo FROM estructura_org e LEFT JOIN estructura_org hijo ON hijo.id_padre_museo = e.id_museo AND hijo.id_padre_estructura = e.id  WHERE hijo.id IS NULL AND e.id_museo = $1 ",[idmuseo]);
+            console.log(departamentos.rows);
             return res.json(departamentos.rows);
         }else if(rol == "RESTAURADOR"){
             const departamentos = await pool.query("SELECT e.id,e.nombre,e.tipo FROM estructura_org e LEFT JOIN estructura_org hijo ON hijo.id_padre_museo = e.id_museo AND hijo.id_padre_estructura = e.id  WHERE hijo.id IS NULL AND e.id_museo = $1 ",[idmuseo]);
+            console.log(departamentos.rows);
             return res.json(departamentos.rows);
         }else if(rol == "ADMINISTRADOR"){
             const departamentos = await pool.query("SELECT e.id,e.nombre,e.tipo FROM estructura_org e LEFT JOIN estructura_org hijo ON hijo.id_padre_museo = e.id_museo AND hijo.id_padre_estructura = e.id  WHERE hijo.id IS NULL AND e.id_museo = $1 ",[idmuseo]);
+            console.log(departamentos.rows);
             return res.json(departamentos.rows);
         }else if(rol == "VIGILANCIA"){
             const departamentos = await pool.query("SELECT m.id,e.id,e.nombre,e.tipo FROM museos m,estructura_fisica e  WHERE  m.id = e.id_padre_museo and m.id = $1",[idmuseo]);
+            console.log(departamentos.rows);
             return res.json(departamentos.rows);
         }else if(rol == "MANTENIMIENTO"){
             const departamentos = await pool.query("SELECT m.id,e.id,e.nombre,e.tipo FROM museos m,estructura_fisica e  WHERE  m.id = e.id_padre_museo and m.id = $1",[idmuseo]);
+            console.log(departamentos.rows);
             return res.json(departamentos.rows);
         }
         
