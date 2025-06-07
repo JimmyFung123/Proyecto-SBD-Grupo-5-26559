@@ -182,7 +182,7 @@ async function registrarEmpleado(){
     
         let segundoNombre = document.getElementById("segundo-nombre").value.trim();
     
-        if(segundoNombre=="" || segundoNombre){
+        if(segundoNombre==""){
             campos.segundoNombre = null;
         }else{
             campos.segundoNombre = segundoNombre.toUpperCase();
@@ -199,21 +199,35 @@ async function registrarEmpleado(){
         
         let segundoApellido = document.getElementById("segundo-apellido").value.trim();
     
-        if(segundoApellido=="" || segundoApellido){
-            campos.segundoApellido = null;
+        if(segundoApellido==""){
+            alert("Ingrese un segundo apellido");
+            return;
         }
+
+        campos.segundoApellido = segundoApellido.toUpperCase();
     
         let fechaNacimiento = document.getElementById("fecha-nacimiento").value.trim();
     
-        if(!fechaNacimiento || fechaNacimiento){
-            campos.fechaNacimiento = null;
+        if(!fechaNacimiento){
+            alert("Ingrese una fecha de nacimiento");
+            return;
+        }else{
+            let [año, mes, dia] = fechaNacimiento.split('-');
+            let fechaFormateada = `${dia}-${mes}-${año}`;
+            fechaNacimiento = fechaFormateada;
         }
+    
+        campos.fechaNacimiento = fechaNacimiento;
     
         let numeroTelefonico = document.getElementById("numero-telefonico").value.trim();
     
-        if(numeroTelefonico=="" || numeroTelefonico){
-            campos.numberTef = null;
+        if(numeroTelefonico==""){
+            alert("Ingrese un numero telefonico");
+            return;
+            
         }
+
+        campos.numberTef = numeroTelefonico;
     
         console.log(jornadaSeleccionada);
     
