@@ -28,7 +28,7 @@
     seleccioncomentario=seleccioncomentario.toUpperCase();
     if (!seleccionfecha) 
         alert("Por favor, inserte una fecha.");
-    else if (!seleccionfecha)
+    else if (!seleccioncomentario || seleccioncomentario.trim() === "")
         alert("Por favor, inserte una comentario.");
     else {
         ingresarResena(seleccionfecha,seleccioncomentario).then(() => {
