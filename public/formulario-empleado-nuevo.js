@@ -65,7 +65,9 @@ async function detectarSeleccion() {
         etiquetasTrabajo = document.getElementById("numero-telefonico");
         etiquetasTrabajo.style.visibility = "visible";
         etiquetasTrabajo = document.getElementById("fecha-nacimiento-label");
-        etiquetasTrabajo.innerText = "Fecha de nacimiento:";
+        etiquetasTrabajo.style.visibility = "visible"
+        etiquetasTrabajo = document.getElementById("fecha-nacimiento");
+        etiquetasTrabajo.style.visibility = "visible";
         etiquetasTrabajo = document.getElementById("titulo");
         etiquetasTrabajo.style.visibility = "visible";
         etiquetasTrabajo = document.getElementById("titulo-u");
@@ -76,8 +78,10 @@ async function detectarSeleccion() {
         etiquetasTrabajo.style.visibility = "visible";
         etiquetasTrabajo = document.getElementById("fecha-graduacion");
         etiquetasTrabajo.style.visibility = "visible";
-        etiquetasTrabajo = document.getElementById("jornada");
+         etiquetasTrabajo = document.getElementById("fecha-de-graduacion");
         etiquetasTrabajo.style.visibility = "visible";
+        etiquetasTrabajo = document.getElementById("jornada");
+        etiquetasTrabajo.style.visibility = "hidden";
         jobPlace.style.visibility = "visible"
         jobPlace.innerHTML = "<p>Seleccione el departamento para el empleado</p>";
         try{
@@ -125,6 +129,8 @@ async function detectarSeleccion() {
         etiquetasTrabajo = document.getElementById("descripcion");
         etiquetasTrabajo.style.visibility = "hidden";
         etiquetasTrabajo = document.getElementById("fecha-graduacion");
+        etiquetasTrabajo.style.visibility = "hidden";
+        etiquetasTrabajo = document.getElementById("fecha-de-graduacion");
         etiquetasTrabajo.style.visibility = "hidden";
         etiquetasTrabajo = document.getElementById("jornada");
         etiquetasTrabajo.style.visibility = "visible";
