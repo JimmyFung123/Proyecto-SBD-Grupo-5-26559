@@ -35,7 +35,7 @@ INSERT INTO lugar_geografico (nombre,tipo,id_padre) VALUES ('LYON', 'CIU', 32);
 INSERT INTO lugar_geografico (nombre,tipo,id_padre) VALUES ('BORGOÑA-FRANCO CONDADO', 'EST', 3);
 INSERT INTO lugar_geografico (nombre,tipo,id_padre) VALUES ('DIJON', 'CIU', 34);
 insert into lugar_geografico(nombre,tipo,id_padre) values('CAMPANIA','EST',27);
-insert into lugar_geografico(nombre,tipo,id_padre) values ('NAPOLES','CIU',257);
+insert into lugar_geografico(nombre,tipo,id_padre) values ('NAPOLES','CIU',36);
 
 --museos CORREN
 INSERT INTO MUSEOS (nombre, tipo_institucion,fecha_fundacion, mision, id_lugar) VALUES ('MUSEO NACIONAL DE BELLAS ARTES','PUBLICA','16-07-1895','LA MISIÓN PRINCIPAL DEL MNBA SE CENTRA EN LA CONSERVACIÓN, EXHIBICIÓN, INVESTIGACIÓN Y DIFUSIÓN DEL ARTE Y CONOCIMIENTO CULTURAL.',8);
@@ -336,7 +336,7 @@ INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'INVESTIGACIONES','AREA','INVESTIGACIONES DOCUMENTALES INDIVIDUALES Y GRUPALES EN CURSO',2,70);
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES(2,'EXPOSICIONES INTIMAS','AREA','EXPOSICIONES EXCLUSIVAS DE MENOR ESCALA',2,70);
 --artistas
-INSERT INTO ARTISTAS(P_NOMBRE,S_NOMBRE,P_APELLIDO,APODO,NACIMIENTO,DECESO,ID_LUGAR)VALUES('PABLO','RUIZ','PICASSO','PAU DE GOSOL','25-10-1881','08-04-1973',16);
+INSERT INTO ARTISTAS(P_NOMBRE,P_APELLIDO,NACIMIENTO,DECESO,ID_LUGAR)VALUES('ANDREA','VACCARO','1604-01-01','1670-01-01',16);
 INSERT INTO artistas(p_nombre,s_nombre,p_apellido,nacimiento,deceso,id_lugar)VALUES('JOHANN','BAPTIST','HAGENAUER','01-01-1732','01-01-1810',19);
 INSERT INTO artistas(p_nombre,p_apellido,nacimiento,deceso,id_lugar)VALUES('WILHELM','LEHMBRUCK','04-01-1881','25-03-1919',21);
 INSERT INTO artistas(p_nombre,s_nombre,p_apellido,nacimiento,deceso,id_lugar)VALUES('CHRISTIAN','DANIEL','RAUCH','02-01-1777','03-12-1857',22);
@@ -353,8 +353,6 @@ INSERT INTO ARTISTAS(p_nombre,p_apellido,s_apellido,nacimiento,id_lugar) VALUES 
 INSERT INTO artistas (p_nombre,p_apellido,nacimiento, deceso, id_lugar) VALUES ('ANTOINE','COYSEVOX','29-09-1640', '10-10-1720', 33); 
 INSERT INTO artistas (p_nombre,p_apellido,nacimiento, deceso, id_lugar) VALUES ('JEAN-BAPTISTE','LALLEMAND','17-08-1716', '01-01-1803', 35); 
 
-update artistas set p_nombre='ANDREA', p_apellido='VACCARO', nacimiento='1604-01-01', deceso='1670-01-01',id_lugar=259,s_nombre=NULL, 
-apodo= NULL where id=1;
 
 --obras CORREN
 --MUSEO NACIONAL DE BELLAS ARTES
