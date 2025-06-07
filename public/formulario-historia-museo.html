@@ -3,34 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Formulario Historico Museo</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Inserte los datos de la reseña que desea agregar</h1>
         <section class="formulario" id="historico-museo">
-            <input type="date" name="fecha-historico" id="fecha">
-            <br>
-            <label for="comentario">Hechos a reseñar</label>
-            <br>
-            <textarea id="comentario" name="comentario" rows="7" cols="50"></textarea>
-            <br>
-            <button id="boton-confirmar">Ingresar reseña a la Base de Datos</button>
-            <br>
+            <h1>Inserte los datos de la reseña que desea agregar</h1>
+            <div class="campo">
+                <form>
+                    <label for="fecha-historico"><p>Fecha de los hechos:</p></label>
+                    <input type="date" name="fecha-historico" id="fecha-historico">
+                    <label for="comentario"><p>Hechos a reseñar</p></label>
+                    <textarea id="comentario" name="comentario" rows="7" cols="50"></textarea>
+                </form>
+            </div>
+            <a class='boton 'id="boton-confirmar">Ingresar reseña a la Base de Datos</a>
+            <a class="boton" href="elegirformulario.html"> Regresar al menu de formularios</a>
         </section>
-        <a id="boton" href="elegirformulario.html"> Regresar al menu de formularios</a>
 </body>
 <script>
     document.getElementById("boton-confirmar").addEventListener("click", function(event) {
-    let seleccionfecha = document.getElementById('fecha').value;
+    let seleccionfecha = document.getElementById('fecha-historico').value;
     let seleccioncomentario = document.getElementById('comentario').value;
     seleccioncomentario=seleccioncomentario.toUpperCase();
     if (!seleccionfecha) 
         alert("Por favor, inserte una fecha.");
-    else if (!seleccionfecha)
+    else if (!seleccioncomentario || seleccioncomentario.trim() === "")
         alert("Por favor, inserte una comentario.");
     else {
         ingresarResena(seleccionfecha,seleccioncomentario).then(() => {
-        document.getElementById('fecha').value="";
+        document.getElementById('fecha-historico').value="";
         document.getElementById('comentario').value="";
         });
     }
@@ -57,7 +59,7 @@
         else 
             throw new Error(data.error);
     } catch (error) {
-        console.error("Error en la solicitud:", error.message);
+        alert("Error en la solicitud:"+ error.message);
     }
 }
 

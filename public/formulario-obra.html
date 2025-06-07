@@ -3,93 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Formulario Obra</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Inserte los datos de la obra que desea agregar</h1>
     <section class="formulario" id="obras"> 
-        <h2>Tipo de obra:</h2>
-        <form>
-                <label>
-                    <input type="radio" name="tipo-obra" value="ESCULTURA"> Escultura
-                </label>
-                <br>
-                <label>
-                    <input type="radio" name="tipo-obra" value="PINTURA"> Pintura
-                </label>
-                <br>
-        </form>
-        <label for="nombre-obra">Nombre de la obra:</label>
-        <input type="text" id="nombre-obra" name="nombre-obra">
-        <br>
-        <label for="tematica">Temática:</label>
-        <input type="text" id="tematica" name="tematica">
-        <br>
-        <label for="periodo">Periodo en el que se creó:</label>
-        <input type="text" id="periodo" name="periodo">
-        <br>
-        <label for="segundo-apellido">Segundo apellido:</label>
-        <input type="text" id="segundo-apellido" name="segundo-apellido">
-        <br>
-        <label for="dimensiones">Dimensiones(Largo x Ancho x Profundidad):</label>
-        <input type="text" id="dimensiones" name="dimensiones">
-        <br>
-        <label for="fecha-elaboracion">Fecha de elaboración:</label>
-        <input type="date" name="fecha-elaboracion" id="fecha-elaboracion">
-        <br>
-        <label for="descripcion-estilo">Estilos y movimientos artísticos empleados en la obra:</label>
-        <textarea id="descripcion-estilo" name="descripcion-estilo" rows="4" cols="25"></textarea>
-        <br>
-        <label for="descripcion-materiales">Materiales con los que se hizo la obra:</label>
-        <textarea id="descripcion-materiales" name="descripcion-materiales" rows="4" cols="25"></textarea>
-        <br>
-        <label for="valor-obra">Valor monetario de la obra (opcional):</label>
-        <textarea id="valor-obra" name="valor-obra" rows="1" cols="13"></textarea>
-        <br>
-        <h2>Seleccione la forma de adquisición de la obra</h2>
-        <form>
-                <label>
-                    <input type="radio" name="tipo-llegada" value="COMPRADA"> Comprada
-                </label>
-                <br>
-                <label>
-                    <input type="radio" name="tipo-llegada" value="DONADA"> Donada
-                </label>
-                <br>
-                <label>
-                    <input type="radio" name="tipo-llegada" value="COMPRADA A OTRO MUSEO"> Comprada a otro Museo
-                </label>
-                <br>
-                <label>
-                    <input type="radio" name="tipo-llegada" value="COMPRADA POR OTRO MUSEO"> Donada por otro Museo
-                </label>
-                <br>
-        </form>
-        <h2>Seleccione si la obra es destacada o no</h2>
-        <form>
-                <label>
-                    <input type="radio" name="obra-destacada" value="SI"> Si
-                </label>
-                <br>
-                <label>
-                    <input type="radio" name="obra-destacada" value="NO"> No
-                </label>
-                <br>
-        </form>
-        <h3>Seleccione la coleccion a la que desea asignar dicha obra</h2>
-        <form>
-                <label>
-                    <input type="radio" name="obra-destacada" value="SI"> Si
-                </label>
-        </form>
-        <h2>Seleccione la sala de exposición donde se guardará la obra</h2>
-        <form>
-                <label>
-                    <input type="radio" name="obra-destacada" value="si">
-                </label>
-        </form>
+        <h1>Inserte los datos de la obra que desea agregar</h1>
+        <div class="campo">
+            <form>
+                <label for="tipo-obra"> <p>Tipo de obra:</p></label>
+                    <label>
+                        <input type="radio" name="tipo-obra" value="ESCULTURA"> Escultura
+                    </label>
+                    <label>
+                        <input type="radio" name="tipo-obra" value="PINTURA"> Pintura
+                    </label>
+            <label for="nombre-obra"><p>Nombre de la obra:</p></label>
+            <input type="text" id="nombre-obra" name="nombre-obra">
+            <label for="tematica"><p>Temática:</p></label>
+            <input type="text" id="tematica" name="tematica">
+            <label for="periodo"><p>Periodo en el que se creó:</p></label>
+            <input type="text" id="periodo" name="periodo">
+            <label for="dimensiones"><p>Dimensiones(Largo x Ancho x Profundidad):</p></label>
+            <input type="text" id="dimensiones" name="dimensiones">
+            <label for="fecha-elaboracion"><p>Fecha de elaboración:</p></label>
+            <input type="date" name="fecha-elaboracion" id="fecha-elaboracion">
+            <label for="descripcion-estilo"><p>Estilos y movimientos artísticos empleados en la obra:</p></label>
+            <textarea id="descripcion-estilo" name="descripcion-estilo" rows="4" cols="25"></textarea>
+            <label for="descripcion-materiales"><p>Materiales con los que se hizo la obra:</p></label>
+            <textarea id="descripcion-materiales" name="descripcion-materiales" rows="4" cols="25"></textarea>
+            <label for="valor-obra"><p>Valor monetario de la obra (opcional):</p></label>
+            <textarea id="valor-obra" name="valor-obra" rows="1" cols="13"></textarea>
+            <p>Seleccione la forma de adquisición de la obra</p>
+                    <label>
+                        <input type="radio" name="tipo-llegada" value="COMPRADA"> Comprada
+                    </label>
+                    <label>
+                        <input type="radio" name="tipo-llegada" value="DONADA"> Donada
+                    </label>
+                    <label>
+                        <input type="radio" name="tipo-llegada" value="COMPRADA A OTRO MUSEO"> Comprada a otro Museo
+                    </label>
+                    <label>
+                        <input type="radio" name="tipo-llegada" value="COMPRADA POR OTRO MUSEO"> Donada por otro Museo
+                    </label>
+            <p>Seleccione si la obra es destacada o no</p>
+                    <label>
+                        <input type="radio" name="obra-destacada" value="SI"> Si
+                    </label>
+                    <label>
+                        <input type="radio" name="obra-destacada" value="NO"> No
+                    </label>
+            <p>Seleccione la coleccion a la que desea asignar dicha obra</p>
+                    <label>
+                        <input type="radio" name="obra-destacada" value="SI"> Si
+                    </label>
+            <p>Seleccione la sala de exposición donde se guardará la obra</p>
+                    <label>
+                        <input type="radio" name="obra-destacada" value="si">
+                    </label>
+            </form>
+        </div>
+        <a class="boton" href="elegirformulario.html"> Regresar al menu de formularios</a>
+        <a class="boton">Ingresar obra a la Base de Datos</a>
     </section>
-    <button>Ingresar obra a la Base de Datos</button>
-    <a class="boton" href="elegirformulario.html"> Regresar al menu de formularios</a>
 </body>
 </html>
