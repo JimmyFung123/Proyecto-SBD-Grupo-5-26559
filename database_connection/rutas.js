@@ -68,6 +68,7 @@ router.get('/conseguirDepartamentos',async (req,res)=>{
 });
 
 router.post('/enviarEmpleado',async (req,res)=>{
+    console.log('me imprimo');
     console.log(req.body);
     const {primerNombre,segundoNombre,primerApellido,segundoApellido,fechaNacimiento,numberTef,jornada,idiomas,docIdentidad,cargo,idDepartamento,fechaTrabajo,titulo,descripcion,fechaGraduacion,idMuseo} = req.body;
     if(cargo == "CURADOR" || cargo == "DIRECTOR" || cargo == "RESTAURADOR" || cargo == "ADMINISTRADOR"){
@@ -100,6 +101,7 @@ router.post('/enviarEmpleado',async (req,res)=>{
         }
 
         enviarSQL = await pool.query("INSERT INTO historico_empleado(id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo) VALUES($1,$2,$3,$4,$5)",[idMuseo,idDepartamento,idEmpleado,fechaTrabajo,cargo]); 
+        return res.status(200).json({message:"Empleado agregado con exito"});
     }else{
         let enviarSQL = await pool.query("INSERT INTO empleado_mant_vig(doc_identidad, nombre, apellido, tipo) VALUES($1,$2,$3,$4)",[docIdentidad,primerNombre,primerApellido,cargo]);
 
@@ -114,7 +116,7 @@ router.post('/enviarEmpleado',async (req,res)=>{
         }
 
         enviarSQL = await pool.query("INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES($1,$2,$3,$4,$5)",[idEmpleado,idMuseo,idDepartamento,fechaTrabajo,jornada]);
-
+        return res.status(200).json({message:"Empleado agregado con exito"});
     }
 });
 

@@ -357,9 +357,9 @@ async function registrarEmpleado(){
     
     
             if(peticion.ok){
-                console.log("se logro enviar el formulario");
+                alert("Se registro el empleado con exito");
             }else{
-                console.log("no hizo fetch o fallo los datos");
+                alert("no hizo fetch o fallo los datos");
             }
     
         }catch(error){
@@ -514,13 +514,13 @@ async function registrarEmpleado(){
     
     
             if(peticion.ok){
-                console.log("se logro enviar el formulario");
+                alert("se registro el empleado con exito");
             }else{
-                console.log("no hizo fetch o fallo los datos");
+                alert("no hizo fetch o fallo los datos");
             }
     
         }catch(error){
-            console.log("algo salio mal en el envio del empleado")
+            alert("algo salio mal en el envio del empleado")
         }
     
         console.log(campos);
