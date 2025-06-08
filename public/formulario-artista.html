@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulario de Artistas</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <h1>Registro de Artistas</h1>
@@ -36,10 +37,6 @@
         <input type="date" id="deceso" name="deceso">
         <br>
 
-        <label for="id_lugar">Lugar de Nacimiento (ID):</label>
-        <input type="number" id="id_lugar" name="id_lugar" required>
-        <br>
-
         <h2>Lugar de Nacimiento</h2>
         <!-- Lo ideal sería que tuviesen una lista desplegable a medida que el usuario está escribiendo
          está escribiendo en cualquiera de las opciones (pero no le se lo suficiente al front xd)--> 
@@ -61,8 +58,9 @@
         <label for="ciudad">Ciudad:</label>
         <input type="text" id="ciudad" name="ciudad" required>
         <br>
-        <button type="submit">Registrar Artista</button>
+        
     </section>
+    <a class="boton" type="submit" id="btn-registrar">Registrar artista a la Base de Datos</a>
     <a class="boton" href="elegirformulario.html"> Regresar al menu de formularios</a>
 </body>
 </html>
