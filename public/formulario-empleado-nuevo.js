@@ -354,16 +354,32 @@ async function registrarEmpleado(){
                 },
                 body: JSON.stringify(campos)
             });
-    
-    
-            if(peticion.ok){
-                alert("Se registro el empleado con exito");
-            }else{
-                alert("no hizo fetch o fallo los datos");
+
+           if(!peticion.ok){
+                const errorText = await peticion.text();
+                throw new Error(`Error ${peticion.status}: ${errorText}`);
             }
-    
+        
+            const respuesta = await peticion.json();
+
+            console.log(respuesta);
+
+            if(respuesta.message == "Empleado agregado con exito"){
+                alert('Registro exitoso!');
+                document.getElementById('form_empleado').reset();
+                let jobPlace = document.getElementById("jobPlace");
+                jobPlace.style.visibility = "hidden";
+                jobPlace = document.getElementById("dept");
+                jobPlace.style.visibility = "hidden";
+            } else {
+                alert(respuesta?.error.message || "Error en el registro");
+            }
+
         }catch(error){
-            console.log("algo salio mal en el envio del empleado")
+            console.error("Error completo:", error);
+            const errorMensaje = JSON.parse(error.message.replace('Error 400: ', ''));
+            console.error(errorMensaje);
+            alert(errorMensaje.error || "Error al enviar el formulario");
         }
     
         console.log(campos);
@@ -511,16 +527,30 @@ async function registrarEmpleado(){
                 },
                 body: JSON.stringify(campos)
             });
-    
-    
-            if(peticion.ok){
-                alert("se registro el empleado con exito");
-            }else{
-                alert("no hizo fetch o fallo los datos");
+
+            if (!peticion.ok) {
+                const errorText = await peticion.text();
+                throw new Error(`Error ${peticion.status}: ${errorText}`);
+            }
+        
+            const respuesta = await peticion.json();
+            
+            if(respuesta.message == "Empleado agregado con exito"){
+                alert('Registro exitoso!');
+                document.getElementById('form_empleado').reset();
+                let jobPlace = document.getElementById("jobPlace");
+                jobPlace.style.visibility = "hidden";
+                jobPlace = document.getElementById("dept");
+                jobPlace.style.visibility = "hidden";
+            } else {
+                alert(respuesta?.error.message || "Error en el registro");
             }
     
         }catch(error){
-            alert("algo salio mal en el envio del empleado")
+            console.error("Error completo:", error);
+            const errorMensaje = JSON.parse(error.message.replace('Error 400: ', ''));
+            console.error(errorMensaje);
+            alert(errorMensaje.error || "Error al enviar el formulario");
         }
     
         console.log(campos);

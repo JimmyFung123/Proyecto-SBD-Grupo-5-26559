@@ -71,52 +71,140 @@ router.post('/enviarEmpleado',async (req,res)=>{
     console.log('me imprimo');
     console.log(req.body);
     const {primerNombre,segundoNombre,primerApellido,segundoApellido,fechaNacimiento,numberTef,jornada,idiomas,docIdentidad,cargo,idDepartamento,fechaTrabajo,titulo,descripcion,fechaGraduacion,idMuseo} = req.body;
-    if(cargo == "CURADOR" || cargo == "DIRECTOR" || cargo == "RESTAURADOR" || cargo == "ADMINISTRADOR"){
-        let enviarSQL = await pool.query("INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf,segundo_nombre) VALUES ($1,$2,$3,$4,$5,$6,$7)",[docIdentidad,primerNombre,primerApellido,segundoApellido,fechaNacimiento,numberTef,segundoNombre]);
+    try{
+        if(cargo == "CURADOR" || cargo == "DIRECTOR" || cargo == "RESTAURADOR" || cargo == "ADMINISTRADOR"){
+            let enviarSQL = await pool.query("INSERT INTO EMPLEADO_PROFESIONAL(doc_identidad,primer_nombre,primer_apellido,segundo_apellido,nacimiento,numerotlf,segundo_nombre) VALUES ($1,$2,$3,$4,$5,$6,$7)",[docIdentidad,primerNombre,primerApellido,segundoApellido,fechaNacimiento,numberTef,segundoNombre]);
 
-        enviarSQL = await pool.query("SELECT e.id FROM EMPLEADO_PROFESIONAL e WHERE e.primer_nombre = $1",[primerNombre]);
+            enviarSQL = await pool.query("SELECT e.id FROM EMPLEADO_PROFESIONAL e WHERE (e.primer_nombre = $1 and e.primer_apellido = $2 and e.segundo_apellido = $3) ORDER BY e.id desc",[primerNombre,primerApellido,segundoApellido]);
 
-        let idEmpleado = null;
+            let idEmpleado = null;
 
-        if(enviarSQL.rowCount === 0){
-            return res.status(404).json({message:"empleado no encontrado"});
-        }else{
-            idEmpleado = enviarSQL.rows[0].id 
-        }
-
-        enviarSQL = await pool.query("INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp) VALUES ($1,$2,$3,$4)",[idEmpleado,titulo,fechaGraduacion,descripcion]);
-
-        let idIdioma = null;
-
-        for(let i=0;i<idiomas.length;i++){
-            enviarSQL = await pool.query("SELECT i.id FROM IDIOMAS i WHERE i.nombre = $1",[idiomas[i]]);
-            console.log(idIdioma);
             if(enviarSQL.rowCount === 0){
-                return res.status(404).json({message:"idioma no encontrado"});
+                return res.status(404).json({message:"empleado no encontrado"});
             }else{
-                idIdioma = enviarSQL.rows[0].id 
+                idEmpleado = enviarSQL.rows[0].id 
             }
 
-            enviarSQL = await pool.query("INSERT INTO E_I(id_empleado,id_idioma) VALUES($1,$2)",[idEmpleado,idIdioma]);
-        }
+            enviarSQL = await pool.query("INSERT INTO FORMACION_PROFESIONAL(id_empleado,titulo,fecha,descripcion_esp) VALUES ($1,$2,$3,$4)",[idEmpleado,titulo,fechaGraduacion,descripcion]);
 
-        enviarSQL = await pool.query("INSERT INTO historico_empleado(id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo) VALUES($1,$2,$3,$4,$5)",[idMuseo,idDepartamento,idEmpleado,fechaTrabajo,cargo]); 
-        return res.status(200).json({message:"Empleado agregado con exito"});
-    }else{
-        let enviarSQL = await pool.query("INSERT INTO empleado_mant_vig(doc_identidad, nombre, apellido, tipo) VALUES($1,$2,$3,$4)",[docIdentidad,primerNombre,primerApellido,cargo]);
+            let idIdioma = null;
 
-        enviarSQL = await pool.query("SELECT e.id FROM empleado_mant_vig e WHERE e.nombre = $1",[primerNombre]);
+            for(let i=0;i<idiomas.length;i++){
+                enviarSQL = await pool.query("SELECT i.id FROM IDIOMAS i WHERE i.nombre = $1",[idiomas[i]]);
+                console.log(idIdioma);
+                if(enviarSQL.rowCount === 0){
+                    return res.status(404).json({message:"idioma no encontrado"});
+                }else{
+                    idIdioma = enviarSQL.rows[0].id 
+                }
 
-        let idEmpleado = null;
+                enviarSQL = await pool.query("INSERT INTO E_I(id_empleado,id_idioma) VALUES($1,$2)",[idEmpleado,idIdioma]);
+            }
 
-        if(enviarSQL.rowCount === 0){
-            return res.status(404).json({message:"empleado no encontrado"});
+            enviarSQL = await pool.query("INSERT INTO historico_empleado(id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo) VALUES($1,$2,$3,$4,$5)",[idMuseo,idDepartamento,idEmpleado,fechaTrabajo,cargo]); 
+            return res.status(200).json({message:"Empleado agregado con exito"});
         }else{
-            idEmpleado = enviarSQL.rows[0].id;
+            let enviarSQL = await pool.query("INSERT INTO empleado_mant_vig(doc_identidad, nombre, apellido, tipo) VALUES($1,$2,$3,$4)",[docIdentidad,primerNombre,primerApellido,cargo]);
+
+            enviarSQL = await pool.query("SELECT e.id FROM empleado_mant_vig e WHERE e.nombre = $1 and e.apellido = $2 ORDER BY e.id desc",[primerNombre,primerApellido]);
+
+            let idEmpleado = null;
+
+            if(enviarSQL.rowCount === 0){
+                return res.status(404).json({message:"empleado no encontrado"});
+            }else{
+                idEmpleado = enviarSQL.rows[0].id;
+            }
+
+            enviarSQL = await pool.query("INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES($1,$2,$3,$4,$5)",[idEmpleado,idMuseo,idDepartamento,fechaTrabajo,jornada]);
+            return res.status(200).json({message:"Empleado agregado con exito"});
         }
 
-        enviarSQL = await pool.query("INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES($1,$2,$3,$4,$5)",[idEmpleado,idMuseo,idDepartamento,fechaTrabajo,jornada]);
-        return res.status(200).json({message:"Empleado agregado con exito"});
+    }catch(error){
+        console.error("Error: ",error)
+        if (error.code === '23505') { 
+            const verificarExistencia = async (campo, valor) => {
+                try {
+                    const resultado = await pool.query(
+                        `SELECT 1 FROM empleado_profesional WHERE ${campo} = $1`,
+                        [valor]
+                    );
+                    return resultado.rowCount > 0;
+                } catch (err) {
+                    console.error("Error al verificar existencia:", err);
+                    return false;
+                }
+            };
+        
+            const match = error.detail?.match(/Key \((.*?)\)=\((.*?)\) already exists/) || 
+                         error.detail?.match(/Llave \((.*?)\)=\((.*?)\) ya existe/);
+            
+            let campo = 'doc_identidad'; // Campo por defecto
+            let valor = docIdentidad;
+        
+            if (match) {
+                campo = match[1];
+                valor = match[2] || valor;
+                
+                // Verificación en base de datos
+                const existe = await verificarExistencia(campo, valor);
+                if (!existe) {
+                    console.error("Conflicto de unicidad fantasma:", {
+                        campo,
+                        valor,
+                        errorDetail: error.detail
+                    });
+                    return res.status(500).json({
+                        success: false,
+                        error: "Error inesperado de validación. Por favor reintente."
+                    });
+                }
+            }
+        
+            const nombresCampos = {
+                doc_identidad: "documento de identidad",
+                email: "correo electrónico"
+            };
+        
+            return res.status(400).json({
+                success: false,
+                error: `El ${nombresCampos[campo] || campo} ${valor} ya está registrado`,
+                campoConflictivo: campo,
+                valorConflictivo: valor,
+                codigoError: "DOCUMENTO_DUPLICADO"
+            });
+        } else if (error.code === '23503') { // Código para "foreign_key_violation"
+            const match = error.detail?.match(/Key \((.*?)\)=\((.*?)\) is not present in table "(.*?)"/);
+            const [campo, valor, tabla] = match?.slice(1) ?? []; 
+            
+            const mensaje = tabla && campo 
+                ? `El valor '${valor}' en el campo ${campo} no existe en la tabla ${tabla}`
+                : 'Referencia inválida (registro relacionado no encontrado)';
+        
+            return res.status(400).json({
+                success: false,
+                error: mensaje,
+                detalle: {
+                    campoViolado: campo,
+                    valorRechazado: valor,
+                    tablaReferenciada: tabla
+                }
+            });
+
+        } else if (error.code === '23502') {
+            const campo = error.column || 'campo desconocido';
+            return res.status(400).json({
+                success: false,
+                error: `El campo '${campo}' es obligatorio`
+            });
+        }
+        else {
+            // Otros errores
+            res.status(500).json({ 
+                success: false, 
+                error: "Error en el servidor" 
+            });
+        }
     }
 });
 
