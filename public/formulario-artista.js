@@ -1,12 +1,12 @@
 let idMuseo = null;
-/*document.addEventListener("DOMContentLoaded",()=>{
+document.addEventListener("DOMContentLoaded",()=>{
     idMuseo = localStorage.getItem("idMuseo");
     if(idMuseo){
         console.log(idMuseo);
     }else{
         console.log("no encontrado");
     }
-});*/
+});
 document.getElementById("continente").value = "";
 let paisLabel = document.querySelector('label[for="pais"]');
 let paisInput = document.getElementById("pais");
