@@ -54,6 +54,12 @@ document.getElementById("continente").addEventListener("change", function() {
     }
 });
 
+const botonConfirmar = document.getElementById("btn-registrar");
+botonConfirmar.addEventListener("click", async function(event) {
+    event.preventDefault;
+    registrarArtista();
+});
+
 
 async function registrarArtista() {
     let campos = {};
