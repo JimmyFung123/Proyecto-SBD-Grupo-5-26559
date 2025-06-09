@@ -9,36 +9,37 @@
 <body>
     <h1>Registro de Artistas</h1>
     <section class="formulario" id="artistas">
+        <div class="campo"> 
         <form id="form_artista">
-            <label for="p_nombre">Primer Nombre:</label>
+            <label for="p_nombre"><p>Primer Nombre:</p></label>
             <input type="text" id="p_nombre" name="p_nombre" required>
             <br>
 
-            <label for="s_nombre">Segundo Nombre:</label>
+            <label for="s_nombre"><p>Segundo Nombre:</p></label>
             <input type="text" id="s_nombre" name="s_nombre">
             <br>
 
-            <label for="p_apellido">Primer Apellido:</label>
+            <label for="p_apellido"><p>Primer Apellido:</p></label>
             <input type="text" id="p_apellido" name="p_apellido" required>
             <br>
 
-            <label for="s_apellido">Segundo Apellido:</label>
+            <label for="s_apellido"><p>Segundo Apellido:</p></label>
             <input type="text" id="s_apellido" name="s_apellido">
             <br>
 
-            <label for="apodo">Apodo:</label>
+            <label for="apodo"><p>Apodo:</p></label>
             <input type="text" id="apodo" name="apodo">
             <br>
 
-            <label for="nacimiento">Fecha de Nacimiento:</label>
+            <label for="nacimiento"><p>Fecha de Nacimiento:</p></label>
             <input type="date" id="nacimiento" name="nacimiento" required>
             <br>
 
-            <label for="deceso">Fecha de Fallecimiento:</label>
+            <label for="deceso"><p>Fecha de Fallecimiento:</p></label>
             <input type="date" id="deceso" name="deceso">
             <br>
 
-            <h2>Lugar de Nacimiento</h2>
+            <p>Lugar de Nacimiento</p>
             <!-- Lo ideal sería que tuviesen una lista desplegable a medida que el usuario está escribiendo
              está escribiendo en cualquiera de las opciones (pero no le se lo suficiente al front xd)--> 
             <label for="continente">Continente:</label>
@@ -61,6 +62,7 @@
             <input type="text" id="ciudad" name="ciudad" required>
             <br>
         </form>
+        </div>
 
     </section>
     <a class="boton" type="submit" id="btn-registrar">Registrar artista a la Base de Datos</a>

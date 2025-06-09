@@ -1,7 +1,13 @@
 
+CREATE SEQUENCE id_empleado_profesional_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 9999
+CACHE 10;
 
 CREATE TABLE EMPLEADO_PROFESIONAL(
-	id SERIAL PRIMARY KEY,
+	id NUMERIC(4,0) DEFAULT nextval(' id_empleado_profesional_secuencia') PRIMARY KEY,
 	doc_identidad VARCHAR(15) NOT NULL UNIQUE,
 	primer_nombre VARCHAR(15) NOT NULL,
 	primer_apellido VARCHAR(15) NOT NULL,
@@ -11,9 +17,16 @@ CREATE TABLE EMPLEADO_PROFESIONAL(
 	segundo_nombre VARCHAR(15)
 );
 
+CREATE SEQUENCE id_formacion_profesional_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 9999
+CACHE 10;
+
 CREATE TABLE FORMACION_PROFESIONAL(
-	id SERIAL NOT NULL,
-	id_empleado INT NOT NULL,
+	id NUMERIC(4,0) DEFAULT nextval('id_formacion_profesional_secuencia') NOT NULL,
+	id_empleado NUMERIC (4,0) NOT NULL,
 	titulo VARCHAR(50) NOT NULL,
 	fecha DATE NOT NULL,
 	descripcion_esp VARCHAR(150) NOT NULL,
@@ -21,52 +34,87 @@ CREATE TABLE FORMACION_PROFESIONAL(
 	CONSTRAINT PK_formacion PRIMARY KEY (id_empleado,id)
 );
 
+CREATE SEQUENCE id_idiomas_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 999
+CACHE 10;
+
 CREATE TABLE IDIOMAS(
-	id SERIAL PRIMARY KEY,
+	id NUMERIC(3,0) DEFAULT nextval('id_idiomas_secuencia') PRIMARY KEY,
 	nombre VARCHAR(15) NOT NULL UNIQUE
 );
 
 CREATE TABLE E_I(
-	id_empleado INT NOT NULL,
-	id_idioma INT NOT NULL,
+	id_empleado numeric(4,0) NOT NULL,
+	id_idioma numeric(3,0) NOT NULL,
 	CONSTRAINT FK_emp FOREIGN KEY (id_empleado) REFERENCES EMPLEADO_PROFESIONAL (id),
 	CONSTRAINT FK_idioma FOREIGN KEY (id_idioma) REFERENCES IDIOMAS (id),
 	CONSTRAINT PK_E_I PRIMARY KEY (id_empleado,id_idioma)
 );
 
+CREATE SEQUENCE id_empleado_mant_vig_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 9999
+CACHE 10;
+
 CREATE TABLE EMPLEADO_MANT_VIG(
-	id SERIAL PRIMARY KEY,
+	id NUMERIC(4,0) DEFAULT nextval('id_empleado_mant_vig_secuencia') PRIMARY KEY,
 	doc_identidad VARCHAR(15) NOT NULL UNIQUE,
 	nombre VARCHAR(30) NOT NULL,
 	apellido VARCHAR(30) NOT NULL,
 	tipo VARCHAR (13) NOT NULL,
 	CONSTRAINT tipo_empleado CHECK(tipo IN ('VIGILANCIA','MANTENIMIENTO'))
 );
+
+CREATE SEQUENCE id_lugar_geografico_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 9999
+CACHE 10;
+
 CREATE TABLE lugar_geografico (
-    id SERIAL PRIMARY KEY,
+    id NUMERIC(4,0) DEFAULT nextval('id_lugar_geografico_secuencia')PRIMARY KEY,
     nombre VARCHAR(25) NOT NULL,
     tipo VARCHAR(3) NOT NULL,
     continente VARCHAR(2),
-    id_padre INT,
+    id_padre NUMERIC(4,0),
 	CONSTRAINT fk_padre FOREIGN KEY (id_padre) REFERENCES lugar_geografico(id),
     CONSTRAINT tipo_lugar CHECK (tipo IN ('P','CIU','EST')),
     CONSTRAINT continente_lugar CHECK (continente IN ('AM','AF','AS','EU','OC'))
 );
 
+CREATE SEQUENCE id_museos_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 8
+CACHE 8;
+
 CREATE TABLE museos(
-	id SERIAL PRIMARY KEY,
+	id numeric (1,0) DEFAULT nextval('id_museos_secuencia') PRIMARY KEY,
 	nombre varchar(50) NOT NULL,
 	tipo_institucion varchar(7) NOT NULL,
 	fecha_fundacion DATE NOT NULL,
 	mision varchar(200) NOT NULL,
-	id_lugar INT NOT NULL,
+	id_lugar NUMERIC(4,0) NOT NULL,
 	CONSTRAINT FK_lugar FOREIGN KEY(id_lugar) REFERENCES lugar_geografico(id),
 	CONSTRAINT tipo_de_institucion CHECK(tipo_institucion IN ('PUBLICA','PRIVADA'))
 ); 
 
+CREATE SEQUENCE id_eventos_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+CACHE 10;
+
 CREATE TABLE EVENTOS (
-	id SERIAL NOT NULL,
-	id_museo INT NOT NULL,
+	id NUMERIC(4,0) DEFAULT nextval('id_eventos_secuencia') NOT NULL,
+	id_museo NUMERIC(1,0) NOT NULL,
 	fecha_inicio DATE NOT NULL,
 	fecha_fin DATE NOT NULL,
 	nombre VARCHAR(20) NOT NULL,
@@ -80,8 +128,9 @@ CREATE TABLE EVENTOS (
 	CONSTRAINT tipo_evento CHECK (tipo IN ('EVENTO', 'EXPOSICION'))
 );
 
+
 CREATE TABLE tipo_tickets(
-    id_museo integer NOT NULL,
+    id_museo NUMERIC(1,0) NOT NULL,
     fecha_inicio date NOT NULL,
     fecha_fin date,
     precio_dolares numeric(6,2)NOT NULL,
@@ -91,9 +140,16 @@ CREATE TABLE tipo_tickets(
     constraint PK_museo Primary Key(id_museo,fecha_inicio)
 );
 
+
+CREATE SEQUENCE id_tickets_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+CACHE 20;
+
 CREATE TABLE tickets(
-    id_museo integer not null, 
-    id serial not null,
+    id_museo NUMERIC(1,0) not null, 
+    id NUMERIC(5,0) DEFAULT nextval('id_tickets_secuencia') not null,
     fecha_hora_emision TIMESTAMP not null, 
     monto_dolares numeric(8,2) not null,
     tipo varchar(20) not null, 
@@ -102,8 +158,16 @@ CREATE TABLE tickets(
     constraint PK_museo_ticket Primary Key(id_museo,id)
 );
 
+
+CREATE SEQUENCE id_artistas_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 9999
+CACHE 20;
+
 CREATE TABLE artistas (
-	id SERIAL PRIMARY KEY,
+	id NUMERIC(4,0) DEFAULT nextval('id_artistas_secuencia') PRIMARY KEY,
 	p_nombre VARCHAR(15),
 	s_nombre VARCHAR(15),	
 	p_apellido VARCHAR(15),
@@ -111,12 +175,12 @@ CREATE TABLE artistas (
 	apodo VARCHAR(15),
 	nacimiento DATE,
 	deceso DATE,
-	id_lugar INT,
+	id_lugar NUMERIC (4,0),
 	CONSTRAINT FK_lugar FOREIGN KEY(id_lugar) REFERENCES lugar_geografico(id)
 );
 
 CREATE TABLE dia_horario(
-    id_museo integer not null,
+    id_museo numeric(1,0) not null,
     dia date not null,
     hora_apertura time not null,
     hora_cierre time not null,
@@ -125,8 +189,15 @@ CREATE TABLE dia_horario(
     constraint PK_dia_horario Primary Key(id_museo,dia)
 );
 
+CREATE SEQUENCE id_obras_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 9999
+CACHE 20;
+
 CREATE table obras(
-	id SERIAL PRIMARY KEY,
+	id NUMERIC (4,0) DEFAULT nextval('id_obras_secuencia') PRIMARY KEY,
 	nombre VARCHAR(50) NOT NULL,
 	fecha_elaboracion DATE NOT NULL,
 	tipo VARCHAR(9) NOT NULL,
@@ -139,64 +210,91 @@ CREATE table obras(
 );
 
 CREATE TABLE art_ob(
-	id_artista INT NOT NULL,
-	id_obra INT NOT NULL,
+	id_artista NUMERIC(4,0) NOT NULL,
+	id_obra NUMERIC (4,0) NOT NULL,
 	CONSTRAINT FK_artista FOREIGN KEY (id_artista) REFERENCES artistas(id),
 	CONSTRAINT FK_obra FOREIGN KEY (id_obra) REFERENCES obras(id),
 	CONSTRAINT PK_art_ob PRIMARY KEY (id_artista, id_obra)
 );
 
 CREATE TABLE historico_historia_museo(
-	id_museo INT NOT NULL,
+	id_museo NUMERIC(1,0) NOT NULL,
 	anio DATE NOT NULL,
 	hechos varchar(350) NOT NULL,
 	CONSTRAINT FK_museo FOREIGN KEY(id_museo) REFERENCES museos(id),
 	CONSTRAINT PK_historico_historia_museo PRIMARY KEY(id_museo, anio)
 );
+CREATE SEQUENCE id_estructura_fisica_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 99999
+CACHE 30;
 
 CREATE TABLE estructura_fisica(
-	id_museo INT NOT NULL,
-	id SERIAL NOT NULL,
+	id_museo NUMERIC(1,0) NOT NULL,
+	id NUMERIC(5,0) DEFAULT nextval('id_estructura_fisica_secuencia') NOT NULL,
 	nombre varchar(50) NOT NULL,
 	tipo varchar(8) NOT NULL,
 	descripcion varchar(150),
 	direccion varchar(75),
-	id_padre_museo INT,
-	id_padre_estructura INT, 
+	id_padre_museo numeric(1,0),
+	id_padre_estructura NUMERIC(5,0), 
 	CONSTRAINT tipo_estructura CHECK (tipo IN('EDIFICIO','PISO','AREA')),
 	CONSTRAINT FK_museo FOREIGN KEY (id_museo) REFERENCES museos(id),
 	CONSTRAINT PK_estructura PRIMARY KEY(id_museo,id),
 	CONSTRAINT FK_padre_museo FOREIGN KEY (id_padre_museo, id_padre_estructura) REFERENCES estructura_fisica(id_museo, id)
 );
 
+CREATE SEQUENCE id_sala_exp_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 999
+CACHE 20;
+
 CREATE TABLE sala_exp(
-	id_museo INT NOT NULL,
-	id_estructura_fisica INT NOT NULL,
-	id SERIAL NOT NULL,
+	id_museo NUMERIC(1,0) NOT NULL,
+	id_estructura_fisica NUMERIC(5,0) NOT NULL,
+	id NUMERIC(3,0) DEFAULT nextval('id_sala_exp_secuencia') NOT NULL,
 	nombre varchar(50),
 	descripcion varchar(150),
 	CONSTRAINT FK_estructura FOREIGN KEY (id_museo,id_estructura_fisica) REFERENCES estructura_fisica(id_museo,id),
 	CONSTRAINT PK_sala PRIMARY KEY (id_museo,id_estructura_fisica,id)
 );
 
+CREATE SEQUENCE id_estructura_org_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 999
+CACHE 30;
+
 CREATE TABLE estructura_org(
-	id_museo INT NOT NULL,
-	id SERIAL NOT NULL,
+	id_museo numeric(1,0) NOT NULL,
+	id NUMERIC(3,0) DEFAULT nextval('id_estructura_org_secuencia') NOT NULL,
 	nombre varchar(50) NOT NULL,
 	tipo varchar(15) NOT NULL,
 	descripcion varchar(200),
-	id_padre_museo INT,
-	id_padre_estructura INT,
+	id_padre_museo NUMERIC(1,0),
+	id_padre_estructura NUMERIC(3,0),
 	CONSTRAINT tipo_estructura CHECK(tipo IN('DIRECCION','DEPARTAMENTO','SECCION','SUBDEPARTAMENTO','SUBSECCION')),
 	CONSTRAINT FK_museo FOREIGN KEY (id_museo) REFERENCES museos(id),
 	CONSTRAINT PK_estructura_org PRIMARY KEY (id_museo, id),
 	CONSTRAINT FK_padre FOREIGN KEY (id_padre_museo,id_padre_estructura) REFERENCES estructura_org(id_museo,id)
 );
 
+CREATE SEQUENCE id_colecciones_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 999
+CACHE 30;
+
 CREATE TABLE colecciones(
-    id_museo integer not null,
-    id_estructura_org integer not null,
-    id serial not null,
+    id_museo numeric(1,0) not null,
+    id_estructura_org NUMERIC(3,0) not null,
+    id numeric(3,0) DEFAULT nextval('id_colecciones_secuencia') not null,
     nombre varchar(50) not null,
     descripcion varchar(500) not null,
     palabra_clave varchar(20) not null,
@@ -205,20 +303,22 @@ CREATE TABLE colecciones(
     constraint PK_colecciones Primary Key(id_museo,id_estructura_org,id) 
 );
 
+
 CREATE TABLE historico_cierre(
-	id_museo INT NOT NULL,
-	id_estructura_fisica INT NOT NULL,
-	id_sala INT NOT NULL,
+	id_museo NUMERIC(1,0) NOT NULL,
+	id_estructura_fisica NUMERIC(5,0) NOT NULL,
+	id_sala NUMERIC(3,0) NOT NULL,
 	fecha_inicio DATE NOT NULL,
 	fecha_fin DATE,
 	CONSTRAINT FK_sala FOREIGN KEY(id_museo,id_estructura_fisica,id_sala) REFERENCES sala_exp(id_museo,id_estructura_fisica,id),
 	CONSTRAINT PK_historico_cierre PRIMARY KEY(id_museo,id_estructura_fisica,id_sala,fecha_inicio)
 );
 
+
 CREATE TABLE historico_empleado(
-	id_museo INT NOT NULL,
-	id_estructura_org INT NOT NULL,
-	id_empleado INT NOT NULL,
+	id_museo NUMERIC(1,0) NOT NULL,
+	id_estructura_org NUMERIC(3,0) NOT NULL,
+	id_empleado NUMERIC(4,0) NOT NULL,
 	fecha_inicio DATE NOT NULL,
 	cargo varchar(13),
 	fecha_fin DATE,
@@ -231,9 +331,9 @@ CREATE TABLE historico_empleado(
 
 CREATE TABLE ASIGNACION_MENSUAL(
 	mes_anio DATE NOT NULL,
-	id_empleado INT NOT NULL,
-	id_museo INT NOT NULL,
-	id_estructura_fisica INT NOT NULL,
+	id_empleado NUMERIC(4,0) NOT NULL,
+	id_museo NUMERIC(1,0) NOT NULL,
+	id_estructura_fisica NUMERIC(5,0) NOT NULL,
 	turno VARCHAR (10) NOT NULL,
 	CONSTRAINT FK_empleado FOREIGN KEY (id_empleado) REFERENCES EMPLEADO_MANT_VIG (id),
 	CONSTRAINT FK_estructura FOREIGN KEY (id_estructura_fisica,id_museo) REFERENCES ESTRUCTURA_FISICA (id,id_museo),
@@ -242,31 +342,37 @@ CREATE TABLE ASIGNACION_MENSUAL(
 );
 
 CREATE TABLE COL_SAL(
-	id_museo1 INT NOT NULL,
-	id_estructura_org INT NOT NULL,
-	id_coleccion INT NOT NULL,
-	id_museo2 INT NOT NULL,
-	id_estructura_fisica INT NOT NULL,
-	id_sala INT NOT NULL,
+	id_museo1 NUMERIC(1,0) NOT NULL,
+	id_estructura_org NUMERIC(3,0) NOT NULL,
+	id_coleccion NUMERIC(3,0) NOT NULL,
+	id_museo2 NUMERIC(1,0) NOT NULL,
+	id_estructura_fisica NUMERIC(5,0) NOT NULL,
+	id_sala NUMERIC(3,0) NOT NULL,
 	orden NUMERIC (2,0) NOT NULL,
 	CONSTRAINT FK_sala FOREIGN KEY (id_museo2, id_estructura_fisica, id_sala) REFERENCES SALA_EXP (id_museo,id_estructura_fisica,id),
 	CONSTRAINT FK_coleccion FOREIGN KEY (id_museo1, id_estructura_org, id_coleccion) REFERENCES COLECCIONES (id_museo,id_estructura_org,id),
 	CONSTRAINT PK_col_sal PRIMARY KEY(id_museo1,id_estructura_org,id_coleccion,id_museo2, id_estructura_fisica,id_sala)
 );
+CREATE SEQUENCE idcatmuseo_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 99999
+CACHE 30;
 
 CREATE TABLE historico_obras_mov(
-    id_obra INTEGER NOT NULL,
-    idcatmuseo SERIAL NOT NULL,
+    id_obra NUMERIC(4,0) NOT NULL,
+    idcatmuseo NUMERIC(5,0) DEFAULT nextval('idcatmuseo_secuencia') NOT NULL,
     fecha_adquisicion date NOT NULL,
     tipo_llegada varchar(50) NOT NULL,
     destacadas varchar(20) NOT NULL,
-    id_emp_pro INTEGER NOT NULL,
-    id_museo1 INTEGER NOT NULL,
-    id_estructura_org INTEGER NOT NULL,
-    id_coleccion INTEGER NOT NULL,
-    id_mueso2 INTEGER NOT NULL,
-    id_estructura_fis INTEGER NOT NULL,
-    id_sala_expo INTEGER NOT NULL,
+    id_emp_pro NUMERIC(4,0) NOT NULL,
+    id_museo1 NUMERIC(1,0) NOT NULL,
+    id_estructura_org NUMERIC(3,0) NOT NULL,
+    id_coleccion NUMERIC(3,0) NOT NULL,
+    id_mueso2 NUMERIC(1,0) NOT NULL,
+    id_estructura_fis NUMERIC(5,0) NOT NULL,
+    id_sala_expo NUMERIC(3,0) NOT NULL,
 	fecha_fin date,
 	orden_recorrido numeric(4,0),
 	valor_monetario numeric(12,2),
@@ -279,10 +385,17 @@ CREATE TABLE historico_obras_mov(
     constraint FK_sala_exp FOREIGN KEY(id_mueso2,id_estructura_fis,id_sala_expo) REFERENCES sala_exp(id_museo,id_estructura_fisica,id)
 );
 
+CREATE SEQUENCE id_programa_mantenimiento_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 9999
+CACHE 20;
+
 CREATE TABLE programa_mantenimiento(
-    id_obra integer not null,
-	idcatmuseo integer not null,
-    id serial not null,
+    id_obra NUMERIC(4,0) not null,
+	idcatmuseo NUMERIC(5,0) not null,
+    id NUMERIC(4,0) DEFAULT nextval ('id_programa_mantenimiento_secuencia') not null,
     actividad varchar(100) not null,
     frecuencia varchar(10) not null,
     tipo_responsable varchar(11) not null,
@@ -292,12 +405,19 @@ CREATE TABLE programa_mantenimiento(
     constraint PK_programa Primary Key(idcatmuseo,id_obra,id)
 );
 
+CREATE SEQUENCE id_act_mantenimiento_secuencia
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 9999
+CACHE 20;
+
 CREATE TABLE ACT_MANTENIMIENTO( 
-    id SERIAL NOT NULL, 
-    id_programa INT NOT NULL, 
-    id_obra INT NOT NULL, 
-    id_empleado INT NOT NULL, 
-    idcatmuseo INT NOT NULL, 
+    id NUMERIC(4,0) DEFAULT nextval('id_act_mantenimiento_secuencia') NOT NULL, 
+    id_programa NUMERIC(4,0) NOT NULL, 
+    id_obra NUMERIC(4,0) NOT NULL, 
+    id_empleado NUMERIC(4,0) NOT NULL, 
+    idcatmuseo NUMERIC(5,0) NOT NULL, 
     fecha_inicio DATE NOT NULL, 
     descripcion VARCHAR(100) NOT NULL, 
     fecha_fin DATE, 
@@ -305,3 +425,4 @@ CREATE TABLE ACT_MANTENIMIENTO(
     CONSTRAINT FK_programa FOREIGN KEY (id_programa,id_obra,idcatmuseo) REFERENCES programa_mantenimiento (id, id_obra, idcatmuseo), 
     CONSTRAINT PK_act PRIMARY KEY (id_programa,id,id_obra,idcatmuseo) 
 );
+
