@@ -1,12 +1,12 @@
 let idMuseo = null;
-/*document.addEventListener("DOMContentLoaded",()=>{
+document.addEventListener("DOMContentLoaded",()=>{
     idMuseo = localStorage.getItem("idMuseo");
     if(idMuseo){
         console.log(idMuseo);
     }else{
         console.log("no encontrado");
     }
-});*/
+});
 document.getElementById("continente").value = "";
 let paisLabel = document.querySelector('label[for="pais"]');
 let paisInput = document.getElementById("pais");
@@ -52,6 +52,12 @@ document.getElementById("continente").addEventListener("change", function() {
         ciudadLabel.hidden = false;
         ciudadInput.hidden = false;
     }
+});
+
+const botonConfirmar = document.getElementById("btn-registrar");
+botonConfirmar.addEventListener("click", async function(event) {
+    event.preventDefault;
+    registrarArtista();
 });
 
 
