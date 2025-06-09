@@ -426,3 +426,41 @@ CREATE TABLE ACT_MANTENIMIENTO(
     CONSTRAINT PK_act PRIMARY KEY (id_programa,id,id_obra,idcatmuseo) 
 );
 
+
+CREATE OR REPLACE FUNCTION verificar_jerarquia_lugar()
+RETURNS TRIGGER AS
+$$
+DECLARE 
+ tipo_padre VARCHAR(3);
+BEGIN
+	if NEW.tipo='P' THEN
+	 	IF NEW.continente IS NULL THEN
+		RAISE EXCEPTION 'ERROR: no hay continente referenciado';
+		END IF;
+	ELSE
+	BEGIN
+	select COALESCE(tipo, 'XXX') into tipo_padre from lugar_geografico where id=COALESCE(NEW.id_padre, -1);
+		IF NEW.continente IS NOT NULL THEN
+		RAISE EXCEPTION 'ERROR: el continente no puede estar lleno si el tipo de lugar no es un pais';
+		END IF;
+		IF NEW.tipo ='CIU' AND tipo_padre <>'EST' THEN
+		RAISE EXCEPTION 'ERROR: El lugar referenciado no es un estado';
+		END IF;
+		IF NEW.tipo ='EST' AND tipo_padre<>'P' THEN
+		RAISE EXCEPTION 'ERROR: El lugar referenciado no es un pais';
+		END IF;
+		IF tipo_padre='XXX' THEN
+		RAISE EXCEPTION 'ERROR: no existe el lugar referenciado';
+		END IF;
+	END;
+	END IF;
+	
+	RETURN NEW;
+END;
+$$
+LANGUAGE plpgsql;
+
+create trigger verificacion_fechas
+before INSERT or UPDATE on lugar_geografico
+for each row
+EXECUTE FUNCTION verificar_jerarquia_lugar();
