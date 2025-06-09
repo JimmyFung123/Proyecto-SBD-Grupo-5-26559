@@ -798,7 +798,7 @@ INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'03-04-2025',NULL,3.00,'ESTUDIANTE');
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'04-04-2025',NULL,3.00,'TERCERA EDAD');
 --entradas guimet (solo cobra a los adultos, y el carnavalet es gratis)
-INSERT INTO tipo_tickets (id_museo, fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (5, '01-01-2025', NULL, 13, 'ADULTO');
+INSERT INTO tipo_tickets (id_museo, fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (5, '01-01-2025', NULL, 13.00, 'ADULTO');
 --kunst LOS NIÑOS ENTRAN GRATIS
 INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES(3,'01-01-2023','31-12-2023',15.0,'ADULTO');
 INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(3,'01-01-2024',17.50,'ADULTO');
@@ -816,9 +816,9 @@ INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'05-06-2025 15:03:20', 3.00,'ESTUDIANTE');
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'02-06-2025 14:00:00', 3.00,'TERCERA EDAD');
 --museo guimet
-INSERT INTO tickets (id_museo, fecha_hora_emision, monto_dolares, tipo) VALUES (5, '05-06-2025 10:30:00', 12.50, 'ADULTO');
-INSERT INTO tickets (id_museo, fecha_hora_emision, monto_dolares, tipo) VALUES (5, '05-06-2025 14:15:00', 8.00, 'ADULTO');
-INSERT INTO tickets (id_museo, fecha_hora_emision, monto_dolares, tipo) VALUES (5, '06-06-2025 09:45:00', 15.00, 'ADULTO');
+INSERT INTO tickets (id_museo, fecha_hora_emision, monto_dolares, tipo) VALUES (5, '05-06-2025 10:30:00', 13.00, 'ADULTO');
+INSERT INTO tickets (id_museo, fecha_hora_emision, monto_dolares, tipo) VALUES (5, '05-06-2025 14:15:00', 13.00, 'ADULTO');
+INSERT INTO tickets (id_museo, fecha_hora_emision, monto_dolares, tipo) VALUES (5, '06-06-2025 09:45:00', 13.00, 'ADULTO');
 --KUNST
 INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(3,'01-06-2025 11:45:00',17.50,'ADULTO');
 INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(3,'02-06-2025 12:30:00',8.00,'ESTUDIANTE');
@@ -826,7 +826,7 @@ INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(3,'03
 --STADEL 
 INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(4,'04-06-2025 13:30:00',20.00,'ADULTO');
 INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(4,'04-06-2025 13:30:00',7.00,'INFANTE');
-INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(4,'05-06-2025 14:30:00',10.00,'ESTUDIANTE');
+INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(4,'05-06-2025 14:30:00',12.00,'ESTUDIANTE');
 
 --HISTORICO_CIERRE
 --MUSEO DE BELLAS ARTES
