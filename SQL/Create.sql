@@ -426,7 +426,9 @@ CREATE TABLE ACT_MANTENIMIENTO(
     CONSTRAINT PK_act PRIMARY KEY (id_programa,id,id_obra,idcatmuseo) 
 );
 
+--TRIGGERS Y PROGRAMAS ALMACENADOS: PostgreSQL requiere que cada trigger tenga un programa almacenado
 
+--verificar jerarquia de lugar_geografico
 CREATE OR REPLACE FUNCTION verificar_jerarquia_lugar()
 RETURNS TRIGGER AS
 $$
@@ -437,6 +439,9 @@ BEGIN
 	 	IF NEW.continente IS NULL THEN
 		RAISE EXCEPTION 'ERROR: no hay continente referenciado';
 		END IF;
+	IF NEW.id_padre IS NOT NULL THEN
+		RAISE EXCEPTION 'ERROR: no se puede asignar un id padre a un pais';
+	END IF;
 	ELSE
 	BEGIN
 	select COALESCE(tipo, 'XXX') into tipo_padre from lugar_geografico where id=COALESCE(NEW.id_padre, -1);
@@ -460,7 +465,58 @@ END;
 $$
 LANGUAGE plpgsql;
 
-create trigger verificacion_fechas
+create trigger verificacion_lugar_geografico
 before INSERT or UPDATE on lugar_geografico
 for each row
 EXECUTE FUNCTION verificar_jerarquia_lugar();
+
+--verificar jerarquia de estructura fisica
+CREATE OR REPLACE FUNCTION verificar_jerarquia_estructura_fisica()
+RETURNS TRIGGER AS
+$$
+DECLARE 
+ tipo_padre VARCHAR(8);
+BEGIN
+	if NEW.tipo='EDIFICIO' THEN
+	 	IF NEW.direccion IS NULL THEN
+		RAISE EXCEPTION 'ERROR: Cada edificio debe tener una direccion referenciada';
+		END IF;
+		IF NEW.id_padre_estructura IS NOT NULL OR NEW.id_padre_museo IS NOT NULL THEN
+		RAISE EXCEPTION 'ERROR: un edificio no puede tener un id padre de museo o estructura';
+		END IF;
+		IF NEW.descripcion IS NOT NULL THEN
+		RAISE EXCEPTION 'ERROR: un edificio no puede tener una descripcion';
+		END IF;
+	ELSE
+	BEGIN
+	select COALESCE(tipo, 'XXX') into tipo_padre from estructura_fisica where id=COALESCE(NEW.id_padre_estructura, -1);
+		IF NEW.direccion IS NOT NULL THEN
+		RAISE EXCEPTION 'ERROR: la direccion no puede estar llena si el tipo de estructura fisica no es un edificio';
+		END IF;
+		IF NEW.tipo ='AREA' AND tipo_padre <>'PISO' THEN
+		RAISE EXCEPTION 'ERROR: La estructura referenciada no es un piso';
+		END IF;
+		IF NEW.tipo ='AREA' AND NEW.descripcion IS NULL THEN
+		RAISE EXCEPTION 'ERROR: Cada estructura de tipo Area necesita una descripcion';
+		END IF;
+		IF NEW.descripcion IS NOT NULL AND NEW.tipo <> 'AREA' THEN
+		RAISE EXCEPTION 'ERROR: La descripcion no puede estar llena si el tipo de estructura no es Area';
+		END IF;
+		IF NEW.tipo ='PISO' AND tipo_padre<>'EDIFICIO' THEN
+		RAISE EXCEPTION 'ERROR:  La estructura referenciada no es un edificio';
+		END IF;
+		IF tipo_padre='XXX' THEN
+		RAISE EXCEPTION 'ERROR: no existe la estructura referenciada';
+		END IF;
+	END;
+	END IF;
+	
+	RETURN NEW;
+END;
+$$
+LANGUAGE plpgsql;
+
+create trigger verificacion_estructura_fisica
+before INSERT or UPDATE on estructura_fisica
+for each row
+EXECUTE FUNCTION verificar_jerarquia_estructura_fisica();
