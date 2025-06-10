@@ -18,10 +18,25 @@ router.get('/buscarArtistas', async (req,res) =>{
 
 router.get('/buscarColecciones', async (req,res) =>{
     console.log("me imprimo");
-    const colecciones= await pool.query("select id, nombre from colecciones where id_museo = $1",[museo]);
+    const colecciones= await pool.query("select id, id_estructura_org, nombre FROM colecciones where id_museo = $1",[museo]);
     return res.json(colecciones.rows);
 })
+//Se llama primero a buscarCOL_SAL
+//Con lo que devuelve llamas a bucarSalas
+// Y obtienes las salas y toda su primary key
+router.get('/buscarCol_SAL', async (req,res) =>{
+    console.log("me imprimo");
+    const {museo, estructura_org, coleccion} = req.body;
+    const salas= await pool.query("select id_museo2, id_estructura_fisica, id_sala FROM COL_SAL WHERE id_museo1 = $1 AND id_estructura_org = $2 AND id_coleccion = $3",[museo, estructura_org, coleccion]);
+    return res.json(salas.rows);
+})
 
+router.get('/buscarSalas', async (req,res) =>{
+    console.log("me imprimo");
+    const {museo, estructura_fisica, id} = req.body;
+    const salas= await pool.query("select id_museo, id_estructura_fisica, id, nombre FROM sala_exp WHERE id_museo = $1 AND id_estructura_fisica = $2 AND id = $3",[museo, estructura_fisica, id]);
+    return res.json(salas.rows);
+})
 
 router.post('/actualizarHistoriaMuseo', async (req, res) => {
     try {
