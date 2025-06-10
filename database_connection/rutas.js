@@ -16,6 +16,13 @@ router.get('/buscarArtistas', async (req,res) =>{
     return res.json(artistas.rows);
 })
 
+router.get('/buscarColecciones', async (req,res) =>{
+    console.log("me imprimo");
+    const colecciones= await pool.query("select id, nombre from colecciones where id_museo = $1",[museo]);
+    return res.json(colecciones.rows);
+})
+
+
 router.post('/actualizarHistoriaMuseo', async (req, res) => {
     try {
         console.log("apareci");
