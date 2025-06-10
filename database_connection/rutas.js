@@ -242,52 +242,50 @@ router.post('/enviarArtista', async (req, res) => {
     const {p_nombre,s_nombre,p_apellido,s_apellido,apodo,fechaNacimiento,fechaFallecimiento,continente,pais,estado,ciudad} = req.body;
     let idLugarPadre = 0;
     try{
-        if(continente ===""){
-            enviarSQL = await pool.query("INSERT INTO artistas(p_nombre,s_nombre,p_apellido,s_apellido,apodo,fechaNacimiento,fechaFallecimiento) VALUES ($1,$2,$3,$4,$5,$6,$7)",[p_nombre,s_nombre,p_apellido,s_apellido,apodo,fechaNacimiento,fechaFallecimiento]);
+        if(continente ==="" || continente === null){
+            console.log("no hay continente");
+            await pool.query("INSERT INTO artistas(p_nombre,s_nombre,p_apellido,s_apellido,apodo,nacimiento,deceso) VALUES ($1,$2,$3,$4,$5,$6,$7)",[p_nombre,s_nombre,p_apellido,s_apellido,apodo,fechaNacimiento,fechaFallecimiento]);
             return res.status(200).json({message:"Artista agregado con exito"});
         }else{
-            let recibirSQL = await pool.query("SELECT l.id FROM lugar_geografico l WHERE (l.nombre = $1 and l.tipo = $2 ORDER BY l.id desc",[pais,"P",continente]);
-            //reviso si el pais ya existe
-            //si no existe lo inserto y tomo su id
+            console.log("hay continente");
+            // Buscar país
+            let recibirSQL = await pool.query("SELECT l.id FROM lugar_geografico l WHERE l.nombre = $1 and l.tipo = $2 and l.continente = $3 ORDER BY l.id desc",[pais,"P",continente]);
             if(recibirSQL.rowCount === 0){
-                enviarSQL = await pool.query("INSERT INTO lugar_geografico(nombre,tipo,continente) VALUES ($1,$2,$3)",[pais,"P",continente]);
-                recibirSQL = await pool.query("SELECT l.id FROM lugar_geografico l WHERE (l.nombre = $1 and l.tipo = $2 ORDER BY l.id desc",[pais,"P",continente]);
+                let enviarSQL = await pool.query("INSERT INTO lugar_geografico(nombre,tipo,continente) VALUES ($1,$2,$3) RETURNING id",[pais,"P",continente]);
                 idLugarPadre = enviarSQL.rows[0].id;
             }else{
                 idLugarPadre = recibirSQL.rows[0].id; 
             }
-            //si no ingresó estado, inserto directamente
-            //si ingresó uno, reviso si ya existe el estado,
-            //si no existe lo inserto
+            // Estado
             if(estado === ""){
-                enviarSQL = await pool.query("INSERT INTO artistas(p_nombre,s_nombre,p_apellido,s_apellido,apodo,fechaNacimiento,fechaFallecimiento,idLugarPadre) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)",[p_nombre,s_nombre,p_apellido,s_apellido,apodo,fechaNacimiento,fechaFallecimiento,idLugarPadre]);
+                console.log("no hay estado");
+                await pool.query("INSERT INTO artistas(p_nombre,s_nombre,p_apellido,s_apellido,apodo,nacimiento,deceso,id_lugar) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)",[p_nombre,s_nombre,p_apellido,s_apellido,apodo,fechaNacimiento,fechaFallecimiento,idLugarPadre]);
                 return res.status(200).json({message:"Artista agregado con exito"});
             }else{
-                recibirSQL = await pool.query("SELECT l.id FROM lugar_geografico l WHERE (l.nombre = $1 and l.tipo = $2 and id_padre = $3 ORDER BY l.id desc",[pais,"EST",idLugarPadre]);	
+                console.log("hay estado");
+                recibirSQL = await pool.query("SELECT l.id FROM lugar_geografico l WHERE l.nombre = $1 and l.tipo = $2 and l.id_padre = $3 ORDER BY l.id desc",[estado,"EST",idLugarPadre]);	
                 if(recibirSQL.rowCount === 0){
-                    enviarSQL = await pool.query("INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ($1,$2,$3)",[pais,"EST",idLugarPadre]);
-                    recibirSQL = await pool.query("SELECT l.id FROM lugar_geografico l WHERE (l.nombre = $1 and l.tipo = $2 and id_padre = $3 ORDER BY l.id desc",[pais,"EST",idLugarPadre]);
+                    let enviarSQL = await pool.query("INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ($1,$2,$3) RETURNING id",[estado,"EST",idLugarPadre]);
                     idLugarPadre = enviarSQL.rows[0].id;
                 }else{
                     idLugarPadre = recibirSQL.rows[0].id; 
                 }
             }
-            //si no ingresó ciudad, inserto directamente
-            //si ingresó uno, reviso si ya existe el estado,
-            //si no existe lo inserto
+            // Ciudad
             if(ciudad === ""){
-                enviarSQL = await pool.query("INSERT INTO artistas(p_nombre,s_nombre,p_apellido,s_apellido,apodo,fechaNacimiento,fechaFallecimiento,idLugarPadre) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)",[p_nombre,s_nombre,p_apellido,s_apellido,apodo,fechaNacimiento,fechaFallecimiento,idLugarPadre]);
+                console.log("no hay ciudad");
+                await pool.query("INSERT INTO artistas(p_nombre,s_nombre,p_apellido,s_apellido,apodo,nacimiento,deceso,id_lugar) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)",[p_nombre,s_nombre,p_apellido,s_apellido,apodo,fechaNacimiento,fechaFallecimiento,idLugarPadre]);
                 return res.status(200).json({message:"Artista agregado con exito"});
             }else{
-                recibirSQL = await pool.query("SELECT l.id FROM lugar_geografico l WHERE (l.nombre = $1 and l.tipo = $2 and id_padre = $3 ORDER BY l.id desc",[pais,"CIU",idLugarPadre]);	
+                console.log("hay ciudad");
+                recibirSQL = await pool.query("SELECT l.id FROM lugar_geografico l WHERE l.nombre = $1 and l.tipo = $2 and l.id_padre = $3 ORDER BY l.id desc",[ciudad,"CIU",idLugarPadre]);	
                 if(recibirSQL.rowCount === 0){
-                    enviarSQL = await pool.query("INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ($1,$2,$3)",[pais,"CIU",idLugarPadre]);
-                    recibirSQL = await pool.query("SELECT l.id FROM lugar_geografico l WHERE (l.nombre = $1 and l.tipo = $2 and id_padre = $3 ORDER BY l.id desc",[pais,"CIU",idLugarPadre]);
+                    let enviarSQL = await pool.query("INSERT INTO lugar_geografico(nombre,tipo,id_padre) VALUES ($1,$2,$3) RETURNING id",[ciudad,"CIU",idLugarPadre]);
                     idLugarPadre = enviarSQL.rows[0].id;
                 }else{
                     idLugarPadre = recibirSQL.rows[0].id; 
                 }
-                enviarSQL = await pool.query("INSERT INTO artistas(p_nombre,s_nombre,p_apellido,s_apellido,apodo,fechaNacimiento,fechaFallecimiento,idLugarPadre) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)",[p_nombre,s_nombre,p_apellido,s_apellido,apodo,fechaNacimiento,fechaFallecimiento,idLugarPadre]);
+                await pool.query("INSERT INTO artistas(p_nombre,s_nombre,p_apellido,s_apellido,apodo,nacimiento,deceso,id_lugar) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)",[p_nombre,s_nombre,p_apellido,s_apellido,apodo,fechaNacimiento,fechaFallecimiento,idLugarPadre]);
                 return res.status(200).json({message:"Artista agregado con exito"});
             }
         }
