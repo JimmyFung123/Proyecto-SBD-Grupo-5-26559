@@ -7,6 +7,151 @@ document.addEventListener("DOMContentLoaded",()=>{
         console.log("no encontrado");
     }
 });
+const asignarBtn = document.getElementById("asignarBtn");
+const artistasContainer = document.getElementById("artistas-container");
+
+// Array donde guardaremos los artistas obtenidos del servidor
+let arrayArtistas = [];
+
+// Array donde guardaremos los artistas seleccionados
+let artistasSeleccionados = [];
+
+// Obtener artistas del servidor al cargar la página
+document.addEventListener("DOMContentLoaded", async () => {
+    await obtenerArtistas();
+});
+
+// Función para obtener artistas desde el servidor
+async function obtenerArtistas() {
+    try {
+        const respuesta = await fetch("http://localhost:4000/buscarArtistas");
+        if (!respuesta.ok) throw new Error("Error al obtener los artistas");
+
+        const data = await respuesta.json();
+        
+        // Formatear los datos para unificar nombres completos
+        arrayArtistas = data.map(artista => ({
+            id: artista.id,
+            nombre: `${artista.p_nombre || ""} ${artista.s_nombre || ""} ${artista.p_apellido || ""} ${artista.s_apellido || ""}`.trim() || artista.apodo
+        }));
+
+        console.log("Artistas obtenidos:", arrayArtistas);
+    } catch (error) {
+        console.error("Error al traer los artistas:", error);
+    }
+}
+
+// Evento para asignar artistas al formulario
+asignarBtn.addEventListener("click", () => {
+    agregarSelectArtista();
+});
+
+function agregarSelectArtista() {
+    const contenedor = document.createElement("div");
+    contenedor.classList.add("artista-item");
+
+    // Input para filtrar
+    const filtroInput = document.createElement("input");
+    filtroInput.type = "text";
+    filtroInput.placeholder = "Escriba para buscar...";
+
+    // Select de artistas
+    const select = document.createElement("select");
+    select.name = "Asignar Artista";
+
+    // Opción por defecto
+    const opcionDefault = document.createElement("option");
+    opcionDefault.value = "";
+    opcionDefault.textContent = "Seleccione un artista";
+    select.appendChild(opcionDefault);
+
+    // Agregar artistas al select
+    arrayArtistas.forEach(artista => {
+        const option = document.createElement("option");
+        option.value = artista.id;
+        option.textContent = artista.nombre;
+        select.appendChild(option);
+    });
+
+    // Botón para eliminar el select
+    const eliminarBtn = document.createElement("button");
+    eliminarBtn.textContent = "✖";
+    eliminarBtn.classList.add("btn-eliminar");
+
+    eliminarBtn.addEventListener("click", () => {
+        eliminarArtista(select.value);
+        contenedor.remove();
+    });
+
+    // Evento para guardar el artista seleccionado
+    select.addEventListener("change", function () {
+    guardarArtistaSeleccionado(this.value, this);
+    });
+
+    filtroInput.addEventListener("input", () => filtrarArtistas(filtroInput, select));
+
+    // Agregar elementos al contenedor
+    contenedor.appendChild(filtroInput);
+    contenedor.appendChild(select);
+    contenedor.appendChild(eliminarBtn);
+
+    artistasContainer.appendChild(contenedor);
+}
+
+function filtrarArtistas(input, select) {
+    const filtro = input.value.toLowerCase();
+    const opciones = select.querySelectorAll("option");
+
+    opciones.forEach(opcion => {
+        if (opcion.textContent.toLowerCase().includes(filtro) || opcion.value === "") {
+            opcion.style.display = "block";
+        } else {
+            opcion.style.display = "none";
+        }
+    });
+}
+
+function guardarArtistaSeleccionado(id, select) {
+    if (id !== "") {
+        // Primero elimina el artista previo si existía
+        artistasSeleccionados = artistasSeleccionados.filter(artistaId => artistaId !== select.dataset.prevId);
+
+        if (!artistasSeleccionados.includes(id)) {
+            artistasSeleccionados.push(id);
+            console.log("IDs actualizados de artistas seleccionados:", artistasSeleccionados);
+        }
+
+        // Guardamos el nuevo ID en el dataset del select
+        select.dataset.prevId = id;
+
+        // Llamamos a la función que actualiza los selects
+        actualizarOpcionesSelects();
+    }
+}
+
+function actualizarOpcionesSelects() {
+    // Obtener todos los selects de artistas
+    const selects = document.querySelectorAll('select[name="Asignar Artista"]');
+
+    selects.forEach(select => {
+        const opciones = select.querySelectorAll("option");
+
+        opciones.forEach(opcion => {
+            if (opcion.value !== "" && artistasSeleccionados.includes(opcion.value)) {
+                opcion.disabled = true; // Deshabilitar si ya está seleccionado
+            } else {
+                opcion.disabled = false; // Habilitar si aún no está en otro select
+            }
+        });
+    });
+}
+
+function eliminarArtista(id) {
+    artistasSeleccionados = artistasSeleccionados.filter(artistaId => artistaId != id);
+    console.log("IDs actualizados:", artistasSeleccionados);
+}
+
+
 const botonConfirmar = document.getElementById("btn-registrar");
 botonConfirmar.addEventListener("click", async function(event) {
     event.preventDefault();
@@ -20,7 +165,6 @@ let TipoSeleccionado = null;
 let LlegadaSeleccionada = null;
 let DestacadaSeleccionada = null;
 
-let arrayArtistas = null;
 
 Array.from(radiosTipo).forEach(radio => {
     radio.addEventListener("change", detectarTipo);

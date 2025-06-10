@@ -6,5 +6,5 @@ export const pool = new Pool({
     port:'5432', //puerto del servidor de la base de datos
     database:'ProyectoBD', //nombre de la base de datos
     user:'postgres', //usuarios permitidos para acceder a la base de datos
-    password:'Jp30871276!' //contraseña del usuario
+    password:'ma2508' //contraseña del usuario
 })
