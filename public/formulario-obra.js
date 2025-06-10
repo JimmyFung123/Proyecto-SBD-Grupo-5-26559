@@ -305,6 +305,13 @@ async function registrarObra() {
         campos.destacada = DestacadaSeleccionada;
     }
 
+    if(artistasSeleccionados.length === 0){
+        alert("Debe asignar al menos un artista a la obra");
+        return;
+    }else{
+        campos.artistas = artistasSeleccionados;
+    }
+
     try{
         const peticion = await fetch('http://localhost:4000/enviarObra',{
             method: 'POST',
