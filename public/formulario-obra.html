@@ -10,7 +10,7 @@
     <section class="formulario" id="obras"> 
         <h1>Inserte los datos de la obra que desea agregar</h1>
         <div class="campo">
-            <form>
+            <form id="form_obra">
                 <label for="tipo-obra"> <p>Tipo de obra:</p></label>
                     <label>
                         <input type="radio" name="tipo-obra" value="ESCULTURA"> Escultura
@@ -49,7 +49,7 @@
                         <input type="radio" name="tipo-llegada" value="COMPRADA A OTRO MUSEO"> Comprada a otro Museo
                     </label>
                     <label>
-                        <input type="radio" name="tipo-llegada" value="COMPRADA POR OTRO MUSEO"> Donada por otro Museo
+                        <input type="radio" name="tipo-llegada" value="DONADO POR OTRO MUSEO"> Donada por otro Museo
                     </label>
             <p>Seleccione si la obra es destacada o no</p>
                     <label>
@@ -62,6 +62,10 @@
                 <div id="coleccion"></div>
             <p>Seleccione la sala de exposición donde se guardará la obra</p>
                 <div id="salas-exposicion"></div>
+            <p>Seleccione el empleado encargado de la obra:</p>
+                <select id="empleados" name="empleados">
+                    <option value="Seleccione un departamento o sección">Seleccionar</option>
+                </select>
             </form>
         </div>
         <a class="boton" href="elegirformulario.html"> Regresar al menu de formularios</a>

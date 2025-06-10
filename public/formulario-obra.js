@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     if(idMuseo){
         console.log(idMuseo);
         cargarColecciones(idMuseo);
+        cargarEmpleados(idMuseo);
     }else{
         console.log("no encontrado");
     }
@@ -13,7 +14,9 @@ const artistasContainer = document.getElementById("artistas-container");
 
 // Array donde guardaremos los artistas obtenidos del servidor
 let arrayArtistas = [];
-
+let coleccionSeleccionada;
+let salaSeleccionada;
+let empleadoSeleccionado;
 // Array donde guardaremos los artistas seleccionados
 let artistasSeleccionados = [];
 
@@ -307,12 +310,35 @@ async function registrarObra() {
     }
 
     if(artistasSeleccionados.length === 0){
-        alert("Debe asignar al menos un artista a la obra");
-        return;
+        campos.artistas = [];
     }else{
         campos.artistas = artistasSeleccionados;
     }
 
+    if (!coleccionSeleccionada){
+        alert("Seleccione una colección");
+        return;
+    }
+    else{
+        campos.coleccion=coleccionSeleccionada;
+    }
+
+    if (!salaSeleccionada){
+        alert("Seleccione una sala");
+        return;
+    }
+    else{
+        campos.sala=salaSeleccionada;
+    }
+    if (!empleadoSeleccionado){
+        alert("Seleccione una empleado encargado");
+        return;
+    }
+    else{
+        campos.empleado=empleadoSeleccionado;
+    }
+    campos.museo=localStorage.getItem("idMuseo");
+    console.log(campos);
     try{
         const peticion = await fetch('http://localhost:4000/enviarObra',{
             method: 'POST',
@@ -330,9 +356,9 @@ async function registrarObra() {
         
         const respuesta = await peticion.json();
             
-        if(respuesta.message == "Obra agregada con exito"){
+        if(respuesta.message == "Obra agregada con exito" || peticion.ok){
             alert('Registro exitoso!');
-            document.getElementById('form_artista').reset();
+            document.getElementById('form_obra').reset();
         } else {
             alert(respuesta?.error.message || "Error en el registro");
         }
@@ -371,6 +397,10 @@ const salaContainer = document.getElementById('salas-exposicion');
         contenedor.appendChild(texto);
 
         salaContainer.appendChild(contenedor);
+        input.addEventListener('change', function() {
+        salaSeleccionada = this.value;
+        console.log("he seleccionado la sala", salaSeleccionada);
+    });
 });
 }
 
@@ -405,6 +435,8 @@ function crearColecciones(colecciones) {
     input.addEventListener('change', async function() {
     try {
         let coleccionElegida = this.value;
+        coleccionSeleccionada=coleccionElegida;
+        console.log( "he seleccionado la coleccion", coleccionSeleccionada);
         const peticion = await fetch(
             `http://localhost:4000/buscarCol_SAL?museo=${encodeURIComponent(idMuseo)}&coleccion=${encodeURIComponent(coleccionElegida)}`,
             {
@@ -436,6 +468,48 @@ async function cargarColecciones(idMuseo){
             console.log("he aqui las colecciones");
             console.log(colecciones);
             crearColecciones(colecciones);
+            }
+        }
+        catch(error)
+        {
+            console.log("Error completo:", error);
+        }
+}
+
+function agregarEmpleados(empleados) {
+    const select = document.getElementById('empleados');
+    select.innerHTML = ""; // Limpia opciones previas
+
+    // Opción por defecto
+    const opcionDefault = document.createElement("option");
+    opcionDefault.value = "";
+    opcionDefault.textContent = "Seleccionar";
+    select.appendChild(opcionDefault);
+
+    empleados.forEach(empleado => {
+        const option = document.createElement("option");
+        // Concatenar nombre y cargo
+        option.value = empleado.id; // Usa el id del empleado como valor
+        option.textContent = `${empleado.nombre} - ${empleado.cargo}`;
+        select.appendChild(option);
+    });
+    select.addEventListener('change', function() {
+        empleadoSeleccionado = this.value;
+        console.log("Empleado seleccionado:", empleadoSeleccionado);
+    });
+}
+
+async function cargarEmpleados(idMuseo){
+        try{
+            const peticion = await fetch(`http://localhost:4000/buscarEmpleados?museo=${encodeURIComponent(idMuseo)}`, {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            if (peticion.ok){
+            let empleados= await peticion.json();
+            console.log("he aqui los empleados");
+            console.log(empleados);
+            agregarEmpleados(empleados);
             }
         }
         catch(error)

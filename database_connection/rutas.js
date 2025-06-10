@@ -33,6 +33,13 @@ router.get('/buscarCol_SAL', async (req,res) =>{
     return res.json(salas.rows);
 })
 
+router.get('/buscarEmpleados', async (req,res) =>{
+    console.log("me imprimo para buscar empleados");
+    const museo= req.query.museo;
+    const empleados= await pool.query("select  emp.id, hist.cargo,emp.primer_nombre || ' ' ||COALESCE(emp.segundo_nombre, '') || ' ' ||emp.primer_apellido || ' ' ||emp.segundo_apellido AS nombre FROM HISTORICO_EMPLEADO hist, EMPLEADO_profesional emp WHERE hist.id_museo = $1 AND fecha_fin IS NULL AND emp.id=hist.id_empleado",[museo]);
+    return res.json(empleados.rows);
+})
+
 router.post('/actualizarHistoriaMuseo', async (req, res) => {
     try {
         console.log("apareci");
@@ -285,6 +292,79 @@ router.post('/enviarArtista', async (req, res) => {
             }
         }
     }catch(error){
+        if (error.code === '23503') { // Código para "foreign_key_violation"
+            const match = error.detail?.match(/Key \((.*?)\)=\((.*?)\) is not present in table "(.*?)"/);
+            const [campo, valor, tabla] = match?.slice(1) ?? []; 
+            
+            const mensaje = tabla && campo 
+                ? `El valor '${valor}' en el campo ${campo} no existe en la tabla ${tabla}`
+                : 'Referencia inválida (registro relacionado no encontrado)';
+        
+            return res.status(400).json({
+                success: false,
+                error: mensaje,
+                detalle: {
+                    campoViolado: campo,
+                    valorRechazado: valor,
+                    tablaReferenciada: tabla
+                }
+            });
+        } else if (error.code === '23502') {
+            const campo = error.column || 'campo desconocido';
+            return res.status(400).json({
+                success: false,
+                error: `El campo '${campo}' es obligatorio`
+            });
+        }
+        else {
+            // Otros errores
+            res.status(500).json({ 
+                success: false, 
+                error: "Error en el servidor" 
+            });
+        }
+    }
+});
+
+router.post('/enviarObra', async (req, res) => {
+    console.log("Ingresare la obra");
+    console.log(req.body);
+    const {nombre_obra ,tematica,periodo,dimensiones,fecha,descripcion_estilo,descripcion_materiales,valor_obra ,tipo ,tipoLlegada,destacada, artistas,coleccion,sala,empleado,museo } = req.body;
+    try{
+        await pool.query("INSERT INTO OBRAS(nombre,fecha_elaboracion, tipo, tematica, periodo, descrip_mov_art_est, descrip_material,tamano) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)",[nombre_obra,fecha,tipo,tematica,periodo,descripcion_estilo,descripcion_materiales,dimensiones]);
+        console.log("guarde la obra");
+        const obra= await pool.query("SELECT id FROM obras WHERE nombre = $1 AND fecha_elaboracion=$2",[nombre_obra,fecha]);
+        if (obra.rowCount===0)
+            return res.status(400).json({message:"La obra no se encontro"});
+        const obraId = obra.rows[0].id;
+        console.log("encontre la obra ", obraId);
+
+        const estructuraOrg= await pool.query("SELECT id_estructura_org FROM COLECCIONES WHERE id = $1",[coleccion]);
+        if (estructuraOrg.rowCount===0)
+            return res.status(400).json({message:"La estructura organizacional no se encontro"});
+        const estructuraOrgId = estructuraOrg.rows[0].id_estructura_org;
+         console.log("encontre la estructura_org ", estructuraOrgId);
+
+        const estructuraFis= await pool.query("SELECT id_estructura_fisica FROM SALA_EXP WHERE id = $1",[sala]);
+        if (estructuraFis.rowCount===0)
+            return res.status(400).json({message:"La estructura fisica no se encontro"});
+        const estructuraFisId = estructuraFis.rows[0].id_estructura_fisica;
+        console.log("encontre la estructura_fis", estructuraFisId);
+        console.log(artistas);
+        if (artistas.length != 0) {
+            for (let i=0;i<artistas.length;i++)
+            {
+                await pool.query("INSERT INTO ART_OB (id_artista,id_obra) VALUES ($1,$2);",[artistas[i],obraId]);
+            }
+            console.log("guarde los art_ob");
+        }
+        console.log("casi abro el historico");
+        await pool.query("INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo1, id_estructura_org, id_coleccion, id_mueso2, id_estructura_fis, id_sala_expo, fecha_fin) VALUES ($1, CURRENT_DATE ,$2,$3,NULL ,$4 ,$5 ,$6 ,$7 ,$8 ,$9 ,$10 ,$11,NULL );",[obraId,tipoLlegada,destacada,valor_obra,empleado,museo,estructuraOrgId,coleccion,museo,estructuraFisId,sala]);
+        console.log("abro el historico");
+        return res.status(200).json({message:"Obra agregada con exito"});
+    }
+    catch(error){
+        console.log(error);
         if (error.code === '23503') { // Código para "foreign_key_violation"
             const match = error.detail?.match(/Key \((.*?)\)=\((.*?)\) is not present in table "(.*?)"/);
             const [campo, valor, tabla] = match?.slice(1) ?? []; 
