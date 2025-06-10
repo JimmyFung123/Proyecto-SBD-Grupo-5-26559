@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     idMuseo = localStorage.getItem("idMuseo");
     if(idMuseo){
         console.log(idMuseo);
+        cargarColecciones(idMuseo);
     }else{
         console.log("no encontrado");
     }
@@ -342,4 +343,103 @@ async function registrarObra() {
         console.error(errorMensaje);
         alert(errorMensaje.error || "Error al enviar el formulario");
     }
+}
+
+function crearSalas(salas){
+const salaContainer = document.getElementById('salas-exposicion');
+    salaContainer.innerHTML = ""; // Limpia el contenido anterior
+
+    salas.forEach(sala => {
+        // Crea un contenedor para cada radio+texto
+        const contenedor = document.createElement('div');
+        contenedor.style.display = "flex";
+        contenedor.style.alignItems = "center";
+        contenedor.style.gap = "8px";
+
+        // Crea el input radio
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'salas-exposicion';
+        input.value = sala.id;
+        input.id = `sala-${sala.id}`;
+
+        // Crea el nodo de texto con el nombre de la colección
+        const texto = document.createTextNode(sala.nombre);
+
+        // Agrega el radio y el texto al contenedor
+        contenedor.appendChild(input);
+        contenedor.appendChild(texto);
+
+        salaContainer.appendChild(contenedor);
+});
+}
+
+function crearColecciones(colecciones) {
+    const coleccionContainer = document.getElementById('coleccion');
+    coleccionContainer.innerHTML = ""; // Limpia el contenido anterior
+
+    colecciones.forEach(coleccion => {
+        // Crea un contenedor para cada radio+texto
+        const contenedor = document.createElement('div');
+        contenedor.style.display = "flex";
+        contenedor.style.alignItems = "center";
+        contenedor.style.gap = "8px";
+
+        // Crea el input radio
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'coleccion';
+        input.value = coleccion.id;
+        input.id = `coleccion-${coleccion.id}`;
+
+        // Crea el nodo de texto con el nombre de la colección
+        const texto = document.createTextNode(coleccion.nombre);
+
+        // Agrega el radio y el texto al contenedor
+        contenedor.appendChild(input);
+        contenedor.appendChild(texto);
+
+        // Agrega el contenedor al div principal
+        coleccionContainer.appendChild(contenedor);
+         // Agrega el event listener para reaccionar a la selección
+    input.addEventListener('change', async function() {
+    try {
+        let coleccionElegida = this.value;
+        const peticion = await fetch(
+            `http://localhost:4000/buscarCol_SAL?museo=${encodeURIComponent(idMuseo)}&coleccion=${encodeURIComponent(coleccionElegida)}`,
+            {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' }
+            }
+        );
+        if (peticion.ok) {
+            let salas = await peticion.json();
+            console.log("he aqui las salas");
+            console.log(salas);
+            crearSalas(salas);
+        }
+        } catch (error) {
+            console.log("Error completo:", error);
+        }
+    });
+    });
+}
+
+async function cargarColecciones(idMuseo){
+        try{
+            const peticion = await fetch(`http://localhost:4000/buscarColecciones?museo=${encodeURIComponent(idMuseo)}`, {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            if (peticion.ok){
+            let colecciones= await peticion.json();
+            console.log("he aqui las colecciones");
+            console.log(colecciones);
+            crearColecciones(colecciones);
+            }
+        }
+        catch(error)
+        {
+            console.log("Error completo:", error);
+        }
 }

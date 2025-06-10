@@ -175,4 +175,9 @@ input[type="text"]:hover {
     background-color: #f4e3d1; /* Cambia el fondo */
 
 }
+#coleccion {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
 
