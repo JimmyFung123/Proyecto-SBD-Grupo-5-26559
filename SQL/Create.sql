@@ -275,7 +275,8 @@ CREATE TABLE estructura_org(
 	id NUMERIC(3,0) DEFAULT nextval('id_estructura_org_secuencia') NOT NULL,
 	nombre varchar(50) NOT NULL,
 	tipo varchar(15) NOT NULL,
-	descripcion varchar(200),
+	nivel NUMERIC(1,0) NOT NULL,
+	descripcion varchar(200) NOT NULL,
 	id_padre_museo NUMERIC(1,0),
 	id_padre_estructura NUMERIC(3,0),
 	CONSTRAINT tipo_estructura CHECK(tipo IN('DIRECCION','DEPARTAMENTO','SECCION','SUBDEPARTAMENTO','SUBSECCION')),
@@ -520,3 +521,60 @@ create trigger verificacion_estructura_fisica
 before INSERT or UPDATE on estructura_fisica
 for each row
 EXECUTE FUNCTION verificar_jerarquia_estructura_fisica();
+
+--verificar jerarquia en estructura organizacional
+CREATE OR REPLACE FUNCTION verificar_jerarquia_estructura_organizacional()
+RETURNS TRIGGER AS
+$$
+DECLARE 
+ tipo_padre VARCHAR(15);
+BEGIN
+	if NEW.tipo='DIRECCION' THEN
+	 	IF NEW.nivel <> 1 THEN
+		RAISE EXCEPTION 'ERROR: La direccion general debe ser de nivel 1';
+		END IF;
+		IF NEW.id_padre_estructura IS NOT NULL OR NEW.id_padre_museo IS NOT NULL THEN
+		RAISE EXCEPTION 'ERROR: La direccion general no puede tener un id padre de museo o estructura organizacional';
+		END IF;
+	ELSE
+	BEGIN
+	select COALESCE(tipo, 'XXX') into tipo_padre from estructura_org where id=COALESCE(NEW.id_padre_estructura, -1);
+		IF NEW.tipo ='DEPARTAMENTO' AND tipo_padre <>'DIRECCION' THEN
+		RAISE EXCEPTION 'ERROR: La estructura referenciada no es una DIRECCION';
+		END IF;
+		IF NEW.tipo ='DEPARTAMENTO' AND NEW.nivel <>2 THEN
+		RAISE EXCEPTION 'ERROR: Los departamentos deben ser de nivel 2';
+		END IF;
+		IF NEW.tipo ='SECCION' AND tipo_padre <>'DEPARTAMENTO' THEN
+		RAISE EXCEPTION 'ERROR: La estructura referenciada no es un DEPARTAMENTO';
+		END IF;
+		IF NEW.tipo ='SECCION' AND NEW.nivel <>3 THEN
+		RAISE EXCEPTION 'ERROR: Las secciones deben ser de nivel 3';
+		END IF;
+		IF NEW.tipo ='SUBDEPARTAMENTO' AND tipo_padre <>'SECCION' THEN
+		RAISE EXCEPTION 'ERROR: La estructura referenciada no es una SECCION';
+		END IF;
+		IF NEW.tipo ='SUBDEPARTAMENTO' AND NEW.nivel <>3  THEN
+		RAISE EXCEPTION 'ERROR: Los subdepartamentos deben ser de nivel 3';
+		END IF;
+		IF NEW.tipo ='SUBSECCION' AND tipo_padre <>'SUBDEPARTAMENTO' THEN
+		RAISE EXCEPTION 'ERROR: La estructura referenciada no es un SUBDEPARTAMENTO';
+		END IF;
+		IF NEW.tipo ='SUBSECCION' AND NEW.nivel <>3 THEN
+		RAISE EXCEPTION 'ERROR: Las subsecciones deben ser de nivel 3';
+		END IF;
+		IF tipo_padre='XXX' THEN
+		RAISE EXCEPTION 'ERROR: no existe la estructura referenciada';
+		END IF;
+	END;
+	END IF;
+	
+	RETURN NEW;
+END;
+$$
+LANGUAGE plpgsql;
+
+create trigger verificacion_estructura_organizacional
+before INSERT or UPDATE on estructura_org
+for each row
+EXECUTE FUNCTION verificar_jerarquia_estructura_organizacional();
