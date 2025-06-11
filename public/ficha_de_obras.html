@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Información de Obra</title>
+    <link rel="stylesheet" href="museo.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f5f5f5;
+        }
+        
+        .ficha {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            width: 1000px;
+        }
+        
+        #info{
+            text-align: center;
+        }
+        
+        .campo {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        span {
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .dato {
+            padding: 8px;
+            background-color: #eaeaea;
+            border-radius: 5px;
+            flex-grow: 1;
+            margin-left: 5px;
+        }
+
+        #nombre_mueso{
+            text-align: left;
+        }
+        
+        #info-pintura{
+            text-align: left;
+        }
+
+        #titulo{
+            text-align: left;
+        }
+
+        .boton {
+            text-decoration: none; /* Quita el subrayado */
+            color: rgb(0, 0, 0); /* Texto en blanco para mejor contraste */
+            background-color: #b9a5a5; /* Color del botón */
+            border-radius: 50px; /* Bordes redondeados */
+            padding: 10px 20px; /* Ajustar el tamaño */
+            display: inline-block; /* Mantener un tamaño ajustado */
+            text-align: center;
+            margin: auto; /* Centrarlo si está dentro de un contenedor */
+            width: fit-content; /* Ajusta el ancho al contenido */
+            display: block;
+            margin-top: 10px;
+        }
+        
+        .boton:hover {
+            background-color: #f4e3d1; /* Nuevo color al pasar el mouse */
+        }
+    </style>
+</head>
+<body>
+    <div class="ficha">
+        <h2 id="info">Ficha de Información de Obra</h2>
+        <h2 id="nombre_museo"><p>Nombre del museo</p></h2>
+        <h2 id="info-pintura-escultura">Pintura o Escultura</h2>
+        <h2 id="titulo"><p>Título de la obra</p></h2>
+        <div class="campo"><span>Autor:</span> <p class="dato">Nombre del autor</p></div>
+        <div class="campo"><span>Fecha de Elaboración:</span> <p class="dato">Año de creación</p></div>
+        <div class="campo"><span>Temática:</span> <p class="dato">Técnica utilizada</p></div>
+        <div class="campo"><span>Periodo:</span> <p class="dato">Periodo</p></div>
+        <div class="campo"><span>Tamaño <br>de obra:</span> <p class="dato">Dimensiones de la obra</p></div>
+        <div class="campo"><span>Movimiento<br>o estilo <br>artistico:</span> <p class="dato">movi o estilo de la obra</p></div>
+        <div class="campo"><span>Material <br> de la obra:</span> <p class="dato">material utilizada</p></div>
+        <a class="boton" href="elegirformulario.html">Regresar al menu de formularios</a>
+    </div>
+    
+</body>
+</html>
