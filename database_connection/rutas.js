@@ -510,5 +510,23 @@ router.post("/obtenerDatosDeObraFicha",async (req,res)=>{
     }
 });
 
+
+router.get('/buscarColeccionesOrdenadas', async (req,res) =>{
+    console.log("me imprimo para buscar colecciones");
+    const museo=req.query.museo;
+    const colecciones= await pool.query("select id, nombre, orden_recorrido from colecciones where id_museo=$1 ORDER BY orden_recorrido;",[museo]);
+    console.log(colecciones.rows);
+    return res.json(colecciones.rows);
+})
+
+router.get('/buscarSalasXColeccion', async (req,res) =>{
+    console.log("me imprimo para buscar salas de exposicion ordenadas");
+    const museo=req.query.museo;
+    const coleccion=req.query.coleccion;
+    const colecciones= await pool.query("select  s.nombre,colsal.orden FROM COL_SAL colsal, sala_exp s WHERE colsal.id_museo1 =$1 AND colsal.id_coleccion = $2 AND s.id=colsal.id_sala ORDER BY colsal.orden",[museo,coleccion]);
+    console.log(colecciones.rows);
+    return res.json(colecciones.rows);
+})
+
 export default router;
 
