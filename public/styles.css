@@ -119,28 +119,28 @@ textarea:hover{
 }
 
 input[type="text"] {
-    width: 75%; /* Ocupar todo el ancho disponible */
-    height: 25px; /* Ajustar la altura */
-    background-color: #ebd0bf; /* Color de fondo */
-    border: 2px solid #e2bba6; /* Borde con color */
-    border-radius: 10px; /* Bordes redondeados */
-    padding: 10px; /* Espaciado interno */
-    font-size: 16px; /* Tamaño de letra */
-    resize: none; /* Evita que el usuario cambie el tamaño */
+    width: 75%; 
+    height: 25px; 
+    background-color: #ebd0bf; 
+    border: 2px solid #e2bba6; 
+    border-radius: 10px;
+    padding: 10px; 
+    font-size: 16px; 
+    resize: none; 
 }
 
 input[type="checkbox"] {
-    appearance: none; /* Quita el estilo predeterminado */
+    appearance: none; 
     width: 20px;
     height: 20px;
-    border: 1px solid black; /* Borde negro */
-    border-radius: 5px; /* Bordes cuadrados */
-    background-color: white; /* Fondo blanco */
-    cursor: pointer; /* Cambia el cursor */
+    border: 1px solid black; 
+    border-radius: 5px; 
+    background-color: white; 
+    cursor: pointer; 
 }
 
 input[type="checkbox"]:checked {
-    background-color: rgb(192, 153, 153); /* Cambia el fondo */
+    background-color: rgb(192, 153, 153); 
 
 }
 #idiomas {
@@ -151,28 +151,28 @@ input[type="checkbox"]:checked {
     margin-bottom: 10px;
 }
 select {
-    background-color: #f1d9cc; /* Color de fondo */
-    border: 2px solid #e2bba6; /* Borde con color */
-    border-radius: 10px; /* Bordes redondeados */
-    padding: 10px; /* Espaciado interno */
-    font-size: 16px; /* Tamaño de fuente */
-    cursor: pointer; /* Cambia el cursor */
-    width: 100%; /* Ajusta el ancho al contenedor */
-    appearance: none; /* Quita el diseño predeterminado del navegador */
+    background-color: #f1d9cc; 
+    border: 2px solid #e2bba6; 
+    border-radius: 10px;
+    padding: 10px; 
+    font-size: 16px; 
+    cursor: pointer;
+    width: 100%; 
+    appearance: none; 
 }
 
-/* 🔥 Agregar un efecto al pasar el mouse */
+
 select:hover {
     background-color: #f4e3d1;
 }
 
-/* ✅ Estilo de opciones */
+
 option {
     padding: 5px;
     font-size: 16px;
 }
 input[type="text"]:hover {
-    background-color: #f4e3d1; /* Cambia el fondo */
+    background-color: #f4e3d1; 
 
 }
 #coleccion {
@@ -219,19 +219,14 @@ li{
     text-align: right;
     color: #a57555;
 }
-.header-item {
-    font-weight: bold;
-    background: #f0e6d6;
-    border-bottom: 2px solid #bfa76f;
-}
 
 .coleccion-item {
     display: flex;
-    flex-direction: column; /* Cambia a columna para apilar los elementos */
+    flex-direction: column; 
     align-items: flex-start;
     gap: 0;
     font-size: 18px;
-    margin-bottom: 10px; /* Espacio entre colecciones */
+    margin-bottom: 10px; 
 }
 
 .fila-coleccion {
@@ -244,7 +239,7 @@ li{
 .coleccion-item > ol {
     list-style-type: none;
     padding-left: 0;
-    margin-left: 30px; /* Mantén la indentación si lo deseas */
+    margin-left: 30px; 
 }
 
 .coleccion-item > ol > li {
@@ -257,16 +252,60 @@ li{
     flex: 0 0 60px;
     text-align: left;
     font-weight: bold;
-    color: #2b4b6b;
+    font-size: 20px;
+    color: #000000;
 }
 
 .nombre-coleccion {
     flex: 1;
     text-align: left;
+    font-weight: bold;
+    padding: 10px;
+    font-size: 20px;
+        justify-content: center;
+    text-align: center;
 }
 
 .header-item {
     font-weight: bold;
     background: #f0e6d6;
     border-bottom: 2px solid #bfa76f;
+    border-radius: 10px; 
 }
+
+.sala-header {
+    font-weight: bold;
+    background: #f0e6d6;
+    border-bottom: 1px solid #bfa76f;
+    border-radius: 20px;
+    padding: 6px 16px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.sala-header .orden-sala-header {
+    width: 60px;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+.sala-header .nombre-sala-header {
+    flex: 1;
+    text-align: center;
+}
+
+.orden-sala-header {
+    width: 60px;
+    text-align: left;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.nombre-sala-expo {
+    margin-left: 16px;
+    color: #462d18; 
+}
+
+

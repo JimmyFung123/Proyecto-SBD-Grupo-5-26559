@@ -39,7 +39,7 @@ async function cargarColecciones(colecciones) {
 
     const thOrden = document.createElement('span');
     thOrden.classList.add('orden-recorrido');
-    thOrden.textContent = "Orden";
+    thOrden.textContent = "Orden de Recorrido";
 
     const thColeccion = document.createElement('span');
     thColeccion.classList.add('nombre-coleccion');
@@ -101,18 +101,14 @@ function cargarSalas(salas, olSalas) {
 
     // Encabezado como <div>
     const header = document.createElement('div');
-    header.style.fontWeight = "bold";
-    header.style.background = "#f0e6d6";
-    header.style.borderBottom = "1px solid #bfa76f";
-    header.style.padding = "2px 0";
+    header.classList.add('sala-header');
 
     const spanOrden = document.createElement('span');
-    spanOrden.style.display = "inline-block";
-    spanOrden.style.width = "60px";
+    spanOrden.classList.add('orden-sala-header');
     spanOrden.textContent = "Orden";
 
     const spanSala = document.createElement('span');
-    spanSala.style.marginLeft = "16px";
+    spanSala.classList.add('nombre-sala-header');
     spanSala.textContent = "Sala";
 
     header.appendChild(spanOrden);
@@ -123,12 +119,11 @@ function cargarSalas(salas, olSalas) {
     salas.forEach(sala => {
         const li = document.createElement('li');
         const spanOrdenSala = document.createElement('span');
-        spanOrdenSala.style.display = "inline-block";
-        spanOrdenSala.style.width = "60px";
+        spanOrdenSala.classList.add('orden-sala-header');
         spanOrdenSala.textContent = sala.orden ?? "";
 
         const spanNombreSala = document.createElement('span');
-        spanNombreSala.style.marginLeft = "16px";
+        spanNombreSala.classList.add('nombre-sala-expo');
         spanNombreSala.textContent = sala.nombre || sala.nombre_sala || "Sala sin nombre";
 
         li.appendChild(spanOrdenSala);
