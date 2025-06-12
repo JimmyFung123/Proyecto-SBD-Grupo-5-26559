@@ -224,3 +224,49 @@ li{
     background: #f0e6d6;
     border-bottom: 2px solid #bfa76f;
 }
+
+.coleccion-item {
+    display: flex;
+    flex-direction: column; /* Cambia a columna para apilar los elementos */
+    align-items: flex-start;
+    gap: 0;
+    font-size: 18px;
+    margin-bottom: 10px; /* Espacio entre colecciones */
+}
+
+.fila-coleccion {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    gap: 16px;
+}
+.coleccion-item > ol {
+    list-style-type: none;
+    padding-left: 0;
+    margin-left: 30px; /* Mantén la indentación si lo deseas */
+}
+
+.coleccion-item > ol > li {
+    font-size: 16px;
+    color: #6b4b2b;
+    padding: 2px 0;
+}
+
+.orden-recorrido {
+    flex: 0 0 60px;
+    text-align: left;
+    font-weight: bold;
+    color: #2b4b6b;
+}
+
+.nombre-coleccion {
+    flex: 1;
+    text-align: left;
+}
+
+.header-item {
+    font-weight: bold;
+    background: #f0e6d6;
+    border-bottom: 2px solid #bfa76f;
+}

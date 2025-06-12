@@ -9,10 +9,13 @@
         body {
             font-family: Arial, sans-serif;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
         }
         
         .ficha {
@@ -21,6 +24,7 @@
             border-radius: 10px;
             box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
             width: 1000px;
+            margin-bottom: 20px;
         }
         
         #info{
@@ -59,39 +63,36 @@
         }
 
         .boton {
-            text-decoration: none; /* Quita el subrayado */
-            color: rgb(0, 0, 0); /* Texto en blanco para mejor contraste */
-            background-color: #b9a5a5; /* Color del botón */
-            border-radius: 50px; /* Bordes redondeados */
-            padding: 10px 20px; /* Ajustar el tamaño */
-            display: inline-block; /* Mantener un tamaño ajustado */
+            text-decoration: none;
+            color: rgb(0, 0, 0);
+            background-color: #b9a5a5;
+            border-radius: 50px;
+            padding: 10px 20px;
+            display: inline-block;
             text-align: center;
-            margin: auto; /* Centrarlo si está dentro de un contenedor */
-            width: fit-content; /* Ajusta el ancho al contenido */
-            display: block;
-            margin-top: 10px;
+            width: fit-content;
         }
         
         .boton:hover {
-            background-color: #f4e3d1; /* Nuevo color al pasar el mouse */
+            background-color: #f4e3d1;
         }
     </style>
 </head>
 <body>
-    <div class="ficha">
+    <div class="ficha" id="ficha">
         <h2 id="info">Ficha de Información de Obra</h2>
         <h2 id="nombre_museo"><p>Nombre del museo</p></h2>
         <h2 id="info-pintura-escultura">Pintura o Escultura</h2>
         <h2 id="titulo"><p>Título de la obra</p></h2>
-        <div class="campo"><span>Autor:</span> <p class="dato">Nombre del autor</p></div>
-        <div class="campo"><span>Fecha de Elaboración:</span> <p class="dato">Año de creación</p></div>
-        <div class="campo"><span>Temática:</span> <p class="dato">Técnica utilizada</p></div>
-        <div class="campo"><span>Periodo:</span> <p class="dato">Periodo</p></div>
-        <div class="campo"><span>Tamaño <br>de obra:</span> <p class="dato">Dimensiones de la obra</p></div>
-        <div class="campo"><span>Movimiento<br>o estilo <br>artistico:</span> <p class="dato">movi o estilo de la obra</p></div>
-        <div class="campo"><span>Material <br> de la obra:</span> <p class="dato">material utilizada</p></div>
-        <a class="boton" href="elegirformulario.html">Regresar al menu de formularios</a>
+        <div class="campo"><span>Autor:</span> <p class="dato" id="nombre-artista">Nombre del autor</p></div>
+        <div class="campo"><span>Fecha de Elaboración:</span> <p class="dato" id="fecha-creacion">Año de creación</p></div>
+        <div class="campo"><span>Temática:</span> <p class="dato" id="tecnica">Técnica utilizada</p></div>
+        <div class="campo"><span>Periodo:</span> <p class="dato" id="periodo">Periodo</p></div>
+        <div class="campo"><span>Tamaño <br>de obra:</span> <p class="dato" id="tamano">Dimensiones de la obra</p></div>
+        <div class="campo"><span>Movimiento<br>o estilo <br>artistico:</span> <p class="dato" id="estilo">movi o estilo de la obra</p></div>
+        <div class="campo"><span>Material <br> de la obra:</span> <p class="dato" id="material">material utilizada</p></div>
     </div>
-    
+    <a class="boton" href="eleccion_de_obra.html">Regresar al menu de eleccion de obras</a>
 </body>
+<script src="ficha_de_obras.js"></script>
 </html>
