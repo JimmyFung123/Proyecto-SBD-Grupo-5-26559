@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reporte de Artista</title>
+  <link rel="stylesheet" href="style-reporte.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Reporte de Artista</h1>
+
+        <label for="artista">Selecciona un artista:</label>
+        <select id="artista">
+            <option value="">Cargando artistas...</option>
+        </select>
+        
+        <div id="reporte">
+            <h2>Datos del Artista</h2>
+            <p><strong>Nombre:</strong> <span id="nombre"></span></p>
+            <p><strong>Nacimiento:</strong> <span id="nacimiento"></span></p>
+            <p><strong>Deceso:</strong> <span id="deceso"></span></p>
+            <p><strong>Lugar de Nacimiento:</strong> <span id="lugar_nacimiento"></span></p>
+            <h2>Obras del Artista</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Obra</th>
+                        <th>Tipo</th>
+                        <th>Estilo</th>
+                        <th>Museo</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-obras"></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="reporte-artista.js"></script>
+</body>
+</html>

@@ -424,8 +424,8 @@ INSERT INTO art_ob(id_artista,id_obra)VALUES(11,3);
 INSERT INTO art_ob(id_artista,id_obra)VALUES(12,4);
 
 -- obras francesas
-INSERT INTO art_ob(id_artista,id_obra) VALUES (10, 13);
-INSERT INTO art_ob(id_artista,id_obra) VALUES (11, 14);
+INSERT INTO art_ob(id_artista,id_obra) VALUES (13, 10);
+INSERT INTO art_ob(id_artista,id_obra) VALUES (14, 11);
 
 -- OBRAS ESPAÑA
 INSERT INTO ART_OB(ID_ARTISTA,ID_OBRA) VALUES (1,23);

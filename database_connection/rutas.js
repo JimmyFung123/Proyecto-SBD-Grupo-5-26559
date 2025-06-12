@@ -40,6 +40,28 @@ router.get('/buscarEmpleados', async (req,res) =>{
     return res.json(empleados.rows);
 })
 
+router.get('/buscarDatosArtistas', async (req,res) =>{
+    console.log("me imprimo");
+    const artista = req.query.artista;
+    const artistaDatos= await pool.query("select p_nombre, s_nombre, p_apellido, s_apellido, apodo, nacimiento, deceso, id_lugar from artistas a WHERE a.id = $1",[artista]);
+    return res.json(artistaDatos.rows);
+})
+
+router.get('/buscarViewObras', async (req,res) =>{
+    console.log("me imprimo");
+    const artista = req.query.artista;
+    const obras= await pool.query("SELECT obra, tipo, descripcion, museo FROM vista_obras_formulario_artista WHERE id_artista = $1", [artista]);
+    return res.json(obras.rows);
+})
+//momento recursivo
+router.get('/buscarLugar', async (req,res) =>{
+    console.log("me imprimo");
+    const artistaLugar = req.query.artista;
+    const lugares= await pool.query("SELECT lg1.nombre AS lugar, lg2.nombre AS padre_1, lg3.nombre AS padre_2 FROM lugar_geografico lg1 LEFT JOIN lugar_geografico lg2 ON lg1.id_padre = lg2.id LEFT JOIN lugar_geografico lg3 ON lg2.id_padre = lg3.id WHERE lg1.id = $1;", [artistaLugar]);
+    console.log("Datos de lugar obtenidos:", lugares.rows);
+    return res.json(lugares.rows);
+})
+
 router.post('/actualizarHistoriaMuseo', async (req, res) => {
     try {
         console.log("apareci");
