@@ -10,10 +10,16 @@
     <section class="formulario" id="elegir-formularios"> 
         <h1>De click en la opcion que quieras reportar</h1>
         <div class="campo">
-            <div id="tipo_de_eleccion"> 
-                <input type="radio" name="eleccion" value="">Todas las obras
-                <input type="radio" name="eleccion" value="">Pinturas
-                <input type="radio" name="eleccion" value="">Esculturas
+            <div id="tipo_de_eleccion">
+                <label>
+                    <input type="radio" name="eleccion" value="OBRAS">Todas las obras
+                </label> 
+                <label>
+                    <input type="radio" name="eleccion" value="PINTURA">Pinturas
+                </label>
+                <label>
+                    <input type="radio" name="eleccion" value="ESCULTURA">Esculturas
+                </label>  
             </div>
             <div>
                 <select name="obras" id="obras-id">
@@ -21,12 +27,9 @@
                 </select>
             </div>
         </div>
-        <a class="boton" type="submit" id="btn-registrar">Generar reporte</a>
+        <button class="boton" type="submit" id="btn-registrar">Generar reporte</button>
         <a class="boton" href="elegirformulario.html">Regresar al menu de formularios</a>
     </section>
 </body>
-<script>
-    console.log(localStorage.getItem("idMuseo"));
-    console.log(localStorage.getItem("Nombre-museo"));
-</script>
+<script src="eleccion_de_obra.js"></script>
 </html>

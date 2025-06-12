@@ -404,7 +404,111 @@ router.get('/buscarObrasDestacadas', async (req,res) =>{
     const obrasDestacadas= await pool.query("select o.nombre NOMBRE_OBRA, hist.orden_recorrido, s.nombre NOMBRE_SALA FROM obras o, historico_obras_mov hist, sala_exp s WHERE hist.id_museo1=$1 AND hist.destacadas='SI' AND hist.fecha_fin IS NULL AND orden_recorrido IS NOT NULL AND o.id=hist.id_obra AND s.id=hist.id_sala_expo ORDER BY hist.orden_recorrido;",[museo]);
     console.log(obrasDestacadas.rows);
     return res.json(obrasDestacadas.rows);
-})
+});
+
+router.get('/obtenerobras', async (req,res)=>{
+    const eleccion = req.query.eleccion;
+    const idMuseo = req.query.museo;
+    console.log(eleccion);
+    console.log(idMuseo);
+    try{
+        if(eleccion == "OBRAS"){
+            const obtenerSQL = pool.query("select o.id, o.nombre, h.fecha_adquisicion, h.fecha_fin from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id where m.id = $1 order by o.nombre, h.fecha_fin",[idMuseo]);
+    
+            console.log((await obtenerSQL).rows);
+    
+            const arrayDeObras = (await obtenerSQL).rows;
+    
+            let arrayDeObrasDisponibles = [];
+    
+            for(let i = 0;i<arrayDeObras.length;i++){
+                if(!arrayDeObras[i].fecha_fin){
+                    arrayDeObrasDisponibles.push({id:arrayDeObras[i].id, nombre:arrayDeObras[i].nombre});
+                }
+            }
+
+            return res.json(arrayDeObrasDisponibles);
+        }else if(eleccion == "PINTURA"){
+            const obtenerSQL = pool.query("select o.id, o.nombre, h.fecha_adquisicion,h.fecha_fin from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id where m.id = $1 and o.tipo = 'PINTURA' order by h.fecha_adquisicion asc, h.fecha_fin",[idMuseo]);
+    
+            console.log((await obtenerSQL).rows);
+    
+            const arrayDeObras = (await obtenerSQL).rows;
+    
+            let arrayDeObrasDisponibles = [];
+    
+            for(let i = 0;i<arrayDeObras.length;i++){
+                if(!arrayDeObras[i].fecha_fin){
+                    arrayDeObrasDisponibles.push({id:arrayDeObras[i].id, nombre:arrayDeObras[i].nombre});
+                }
+            }
+
+            return res.json(arrayDeObrasDisponibles);
+        }else if(eleccion == "ESCULTURA"){
+
+            const obtenerSQL = pool.query("select o.id, o.nombre, h.fecha_adquisicion,h.fecha_fin from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id where m.id = $1 and o.tipo = 'ESCULTURA' order by h.fecha_adquisicion asc, h.fecha_fin",[idMuseo]);
+    
+            console.log((await obtenerSQL).rows);
+    
+            const arrayDeObras = (await obtenerSQL).rows;
+    
+            let arrayDeObrasDisponibles = [];
+    
+            for(let i = 0;i<arrayDeObras.length;i++){
+                if(!arrayDeObras[i].fecha_fin){
+                    arrayDeObrasDisponibles.push({id:arrayDeObras[i].id, nombre:arrayDeObras[i].nombre});
+                }
+            }
+
+            return res.json(arrayDeObrasDisponibles);
+        }
+
+    }catch{
+        console.log("hubo un error al consultar");
+    }
+});
+
+router.post("/obtenerDatosDeObraFicha",async (req,res)=>{
+    const {idMuseo,idObra} = req.body;
+    console.log(idObra);
+    console.log(idMuseo);
+    try{
+        let consultarSQL = pool.query("select m.nombre as nombreMuseo,o.tipo,o.nombre as nombreObra,art.p_nombre ,art.s_nombre,art.p_apellido,art.s_apellido, art.apodo , TO_CHAR(o.fecha_elaboracion,'DD-MM-YYYY') as fecha_elaboracion, o.tematica, o.periodo, o.tamano, o.descrip_mov_art_est, o.descrip_material,TO_CHAR(h.fecha_adquisicion,'DD-MM-YYYY') as fecha_adquisicion,TO_CHAR(h.fecha_fin,'DD-MM-YYYY') as fecha_fin from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id left join art_ob a on a.id_obra = o.id  left join artistas art on art.id = a.id_artista where m.id = $1 and o.id = $2 order by h.fecha_adquisicion asc, h.fecha_fin",[idMuseo,idObra]);
+
+        const obraProcesado = (await consultarSQL).rows;
+
+        let historialDeLlegada = [];
+
+        let historialDeSalida = [];
+
+        for(let i=0;i<obraProcesado.length;i++){
+            historialDeLlegada.push(obraProcesado[i].fecha_adquisicion);
+            historialDeSalida.push(obraProcesado[i].fecha_fin);
+        }
+
+        
+
+        let nombreArtistaCompleto;
+
+        console.log(obraProcesado);
+
+        if(!obraProcesado[0].p_nombre && !obraProcesado[0].s_nombre && !obraProcesado[0].p_apellido && !obraProcesado[0].s_apellido && !obraProcesado[0].apodo){
+            nombreArtistaCompleto = "DESCONOCIDO";
+        }else{
+            nombreArtistaCompleto = `${obraProcesado[0].p_nombre || ''} ${obraProcesado[0].s_nombre || ''} ${obraProcesado[0].p_apellido || ''} ${obraProcesado[0].s_apellido || ''} ${obraProcesado[0].apodo ? `"${obraProcesado[0].apodo}"` : ''}`
+        }
+
+        let arrayObraReportada = [];
+
+        arrayObraReportada.push({nombreMuseo:obraProcesado[0].nombremuseo, tipo:obraProcesado[0].tipo, nombreObra:obraProcesado[0].nombreobra, nombreCompleto:nombreArtistaCompleto, fechaElaboracion: obraProcesado[0].fecha_elaboracion, tematica: obraProcesado[0].tematica, periodo: obraProcesado[0].periodo, tamano: obraProcesado[0].tamano, movEstilo: obraProcesado[0].descrip_mov_art_est, material: obraProcesado[0].descrip_material, fechasLlegadas: historialDeLlegada, fechasSalidas: historialDeSalida});
+
+        console.log(arrayObraReportada);
+    
+        return res.json(arrayObraReportada);
+    }catch{
+        console.log("hubo un error")
+    }
+});
 
 export default router;
 
