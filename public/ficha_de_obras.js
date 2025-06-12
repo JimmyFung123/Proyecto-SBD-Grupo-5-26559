@@ -49,19 +49,18 @@ document.addEventListener("DOMContentLoaded",()=>{
 
         const arrayDeFechasSalidas = arrayDeObraReporte[0].fechasSalidas;
 
+        const arrayDeTipoLLegadas = arrayDeObraReporte[0].tiposLlegadas;
+
         for(let i=0;i<arrayDeFechasLlegadas.length;i++){
             let crearDiv = document.createElement("div");
             crearDiv.setAttribute("class","campo");
 
             let crearSpan = document.createElement("span");
-            crearSpan.innerHTML = "Fecha de llegada al museo";
+            crearSpan.innerHTML = "Fecha de llegada al museo:";
 
             let crearP = document.createElement("p");
             crearP.setAttribute("class","dato");
             crearP.innerHTML = arrayDeFechasLlegadas[i];
-
-            crearDiv = document.createElement("div");
-            crearDiv.setAttribute("class","campo");
 
             let unirFicha = document.getElementById("ficha");
             unirFicha.appendChild(crearDiv);
@@ -69,8 +68,11 @@ document.addEventListener("DOMContentLoaded",()=>{
             crearDiv.appendChild(crearP);
 
             if(arrayDeFechasSalidas[i]){
+                crearDiv = document.createElement("div");
+                crearDiv.setAttribute("class","campo");
+                
                 crearSpan = document.createElement("span");
-                crearSpan.innerHTML = "Fecha de salida del museo";
+                crearSpan.innerHTML = "Fecha de salida del museo:";
     
                 crearP = document.createElement("p");
                 crearP.setAttribute("class","dato");
@@ -79,9 +81,24 @@ document.addEventListener("DOMContentLoaded",()=>{
                 crearDiv.appendChild(crearSpan);
                 crearDiv.appendChild(crearP);
 
-                let unirFicha = document.getElementById("ficha");
+                unirFicha = document.getElementById("ficha");
                 unirFicha.appendChild(crearDiv);
             }
+
+            crearDiv = document.createElement("div");
+            crearDiv.setAttribute("class","campo");
+            
+            crearSpan = document.createElement("span");
+            crearSpan.innerHTML = "Tipo de llegada al museo:";
+
+            crearP = document.createElement("p");
+            crearP.setAttribute("class","dato");
+            crearP.innerHTML = arrayDeTipoLLegadas[i];
+
+            crearDiv.appendChild(crearSpan);
+            crearDiv.appendChild(crearP);
+            unirFicha = document.getElementById("ficha");
+            unirFicha.appendChild(crearDiv);
         }
 
     }else{

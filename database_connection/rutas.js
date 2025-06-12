@@ -413,54 +413,30 @@ router.get('/obtenerobras', async (req,res)=>{
     console.log(idMuseo);
     try{
         if(eleccion == "OBRAS"){
-            const obtenerSQL = pool.query("select o.id, o.nombre, h.fecha_adquisicion, h.fecha_fin from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id where m.id = $1 order by o.nombre, h.fecha_fin",[idMuseo]);
+            const obtenerSQL = pool.query("select o.id, o.nombre, h.fecha_adquisicion, h.fecha_fin from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id where m.id = $1 and h.fecha_fin is null order by o.nombre, h.fecha_fin",[idMuseo]);
     
             console.log((await obtenerSQL).rows);
     
             const arrayDeObras = (await obtenerSQL).rows;
     
-            let arrayDeObrasDisponibles = [];
-    
-            for(let i = 0;i<arrayDeObras.length;i++){
-                if(!arrayDeObras[i].fecha_fin){
-                    arrayDeObrasDisponibles.push({id:arrayDeObras[i].id, nombre:arrayDeObras[i].nombre});
-                }
-            }
-
-            return res.json(arrayDeObrasDisponibles);
+            return res.json(arrayDeObras);
         }else if(eleccion == "PINTURA"){
-            const obtenerSQL = pool.query("select o.id, o.nombre, h.fecha_adquisicion,h.fecha_fin from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id where m.id = $1 and o.tipo = 'PINTURA' order by h.fecha_adquisicion asc, h.fecha_fin",[idMuseo]);
+            const obtenerSQL = pool.query("select o.id, o.nombre, h.fecha_adquisicion,h.fecha_fin from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id where m.id = $1 and o.tipo = 'PINTURA' and h.fecha_fin is null order by h.fecha_adquisicion asc, h.fecha_fin",[idMuseo]);
     
             console.log((await obtenerSQL).rows);
     
             const arrayDeObras = (await obtenerSQL).rows;
-    
-            let arrayDeObrasDisponibles = [];
-    
-            for(let i = 0;i<arrayDeObras.length;i++){
-                if(!arrayDeObras[i].fecha_fin){
-                    arrayDeObrasDisponibles.push({id:arrayDeObras[i].id, nombre:arrayDeObras[i].nombre});
-                }
-            }
 
-            return res.json(arrayDeObrasDisponibles);
+            return res.json(arrayDeObras);
         }else if(eleccion == "ESCULTURA"){
 
-            const obtenerSQL = pool.query("select o.id, o.nombre, h.fecha_adquisicion,h.fecha_fin from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id where m.id = $1 and o.tipo = 'ESCULTURA' order by h.fecha_adquisicion asc, h.fecha_fin",[idMuseo]);
+            const obtenerSQL = pool.query("select o.id, o.nombre, h.fecha_adquisicion,h.fecha_fin from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id where m.id = $1 and o.tipo = 'ESCULTURA' and h.fecha_fin is null order by h.fecha_adquisicion asc, h.fecha_fin",[idMuseo]);
     
             console.log((await obtenerSQL).rows);
     
             const arrayDeObras = (await obtenerSQL).rows;
     
-            let arrayDeObrasDisponibles = [];
-    
-            for(let i = 0;i<arrayDeObras.length;i++){
-                if(!arrayDeObras[i].fecha_fin){
-                    arrayDeObrasDisponibles.push({id:arrayDeObras[i].id, nombre:arrayDeObras[i].nombre});
-                }
-            }
-
-            return res.json(arrayDeObrasDisponibles);
+            return res.json(arrayDeObras);
         }
 
     }catch{
@@ -473,7 +449,7 @@ router.post("/obtenerDatosDeObraFicha",async (req,res)=>{
     console.log(idObra);
     console.log(idMuseo);
     try{
-        let consultarSQL = pool.query("select m.nombre as nombreMuseo,o.tipo,o.nombre as nombreObra,art.p_nombre ,art.s_nombre,art.p_apellido,art.s_apellido, art.apodo , TO_CHAR(o.fecha_elaboracion,'DD-MM-YYYY') as fecha_elaboracion, o.tematica, o.periodo, o.tamano, o.descrip_mov_art_est, o.descrip_material,TO_CHAR(h.fecha_adquisicion,'DD-MM-YYYY') as fecha_adquisicion,TO_CHAR(h.fecha_fin,'DD-MM-YYYY') as fecha_fin from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id left join art_ob a on a.id_obra = o.id  left join artistas art on art.id = a.id_artista where m.id = $1 and o.id = $2 order by h.fecha_adquisicion asc, h.fecha_fin",[idMuseo,idObra]);
+        let consultarSQL = pool.query("select m.nombre as nombreMuseo,o.tipo,o.nombre as nombreObra,art.p_nombre ,art.s_nombre,art.p_apellido,art.s_apellido, art.apodo , TO_CHAR(o.fecha_elaboracion,'DD-MM-YYYY') as fecha_elaboracion, o.tematica, o.periodo, o.tamano, o.descrip_mov_art_est, o.descrip_material,TO_CHAR(h.fecha_adquisicion,'DD-MM-YYYY') as fecha_adquisicion,TO_CHAR(h.fecha_fin,'DD-MM-YYYY') as fecha_fin, h.tipo_llegada from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id left join art_ob a on a.id_obra = o.id  left join artistas art on art.id = a.id_artista where m.id = $1 and o.id = $2 order by h.fecha_adquisicion asc, h.fecha_fin",[idMuseo,idObra]);
 
         const obraProcesado = (await consultarSQL).rows;
 
@@ -481,12 +457,13 @@ router.post("/obtenerDatosDeObraFicha",async (req,res)=>{
 
         let historialDeSalida = [];
 
+        let historialDeTipoLlegada = [];
+
         for(let i=0;i<obraProcesado.length;i++){
             historialDeLlegada.push(obraProcesado[i].fecha_adquisicion);
             historialDeSalida.push(obraProcesado[i].fecha_fin);
+            historialDeTipoLlegada.push(obraProcesado[i].tipo_llegada);
         }
-
-        
 
         let nombreArtistaCompleto;
 
@@ -500,7 +477,7 @@ router.post("/obtenerDatosDeObraFicha",async (req,res)=>{
 
         let arrayObraReportada = [];
 
-        arrayObraReportada.push({nombreMuseo:obraProcesado[0].nombremuseo, tipo:obraProcesado[0].tipo, nombreObra:obraProcesado[0].nombreobra, nombreCompleto:nombreArtistaCompleto, fechaElaboracion: obraProcesado[0].fecha_elaboracion, tematica: obraProcesado[0].tematica, periodo: obraProcesado[0].periodo, tamano: obraProcesado[0].tamano, movEstilo: obraProcesado[0].descrip_mov_art_est, material: obraProcesado[0].descrip_material, fechasLlegadas: historialDeLlegada, fechasSalidas: historialDeSalida});
+        arrayObraReportada.push({nombreMuseo:obraProcesado[0].nombremuseo, tipo:obraProcesado[0].tipo, nombreObra:obraProcesado[0].nombreobra, nombreCompleto:nombreArtistaCompleto, fechaElaboracion: obraProcesado[0].fecha_elaboracion, tematica: obraProcesado[0].tematica, periodo: obraProcesado[0].periodo, tamano: obraProcesado[0].tamano, movEstilo: obraProcesado[0].descrip_mov_art_est, material: obraProcesado[0].descrip_material, fechasLlegadas: historialDeLlegada, fechasSalidas: historialDeSalida, tiposLlegadas: historialDeTipoLlegada});
 
         console.log(arrayObraReportada);
     
