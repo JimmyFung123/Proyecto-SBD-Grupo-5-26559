@@ -41,7 +41,7 @@ body {
     margin: auto; /* Centrarlo si está dentro de un contenedor */
     width: fit-content; /* Ajusta el ancho al contenido */
     display: block;
-    margin-top: 10px;
+    margin-top: 20px;
 }
 
 .boton:hover {
@@ -181,3 +181,46 @@ input[type="text"]:hover {
     gap: 4px;
 }
 
+ol {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+}
+li{
+    padding: 5px;
+}
+
+.obra-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-width: 350px;
+    font-size: 18px;
+    gap: 16px;
+}
+
+.orden-recorrido {
+    flex: 0 0 60px;
+    text-align: left;
+    font-weight: bold;
+    color: #a57555;
+}
+
+.nombre-obra {
+    flex: 2;
+    text-align: center;
+    font-weight: bold;
+}
+
+.nombre-sala {
+    flex: 1;
+    text-align: right;
+    color: #a57555;
+}
+.header-item {
+    font-weight: bold;
+    background: #f0e6d6;
+    border-bottom: 2px solid #bfa76f;
+}

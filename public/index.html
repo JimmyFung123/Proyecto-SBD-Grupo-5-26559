@@ -66,6 +66,7 @@ async function ingresarMuseo(museoElegido) {
         });
         const data = await peticion.json();
         localStorage.setItem("idMuseo", data);
+        localStorage.setItem("Nombre-museo", museoElegido);
     } catch (error) {
         console.error("Error en la solicitud:", error);
     }

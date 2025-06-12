@@ -121,13 +121,12 @@ router.post('/enviarEmpleado',async (req,res)=>{
 
             for(let i=0;i<idiomas.length;i++){
                 enviarSQL = await pool.query("SELECT i.id FROM IDIOMAS i WHERE i.nombre = $1",[idiomas[i]]);
-                console.log(idIdioma);
                 if(enviarSQL.rowCount === 0){
                     return res.status(404).json({message:"idioma no encontrado"});
                 }else{
                     idIdioma = enviarSQL.rows[0].id 
                 }
-
+                console.log(idIdioma);
                 enviarSQL = await pool.query("INSERT INTO E_I(id_empleado,id_idioma) VALUES($1,$2)",[idEmpleado,idIdioma]);
             }
 
@@ -398,6 +397,14 @@ router.post('/enviarObra', async (req, res) => {
         }
     }
 });
+
+router.get('/buscarObrasDestacadas', async (req,res) =>{
+    console.log("me imprimo para buscar Obras destacadas");
+    const museo=req.query.museo;
+    const obrasDestacadas= await pool.query("select o.nombre NOMBRE_OBRA, hist.orden_recorrido, s.nombre NOMBRE_SALA FROM obras o, historico_obras_mov hist, sala_exp s WHERE hist.id_museo1=$1 AND hist.destacadas='SI' AND hist.fecha_fin IS NULL AND orden_recorrido IS NOT NULL AND o.id=hist.id_obra AND s.id=hist.id_sala_expo ORDER BY hist.orden_recorrido;",[museo]);
+    console.log(obrasDestacadas.rows);
+    return res.json(obrasDestacadas.rows);
+})
 
 export default router;
 

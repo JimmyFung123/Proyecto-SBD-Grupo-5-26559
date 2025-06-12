@@ -257,7 +257,7 @@ CREATE TABLE sala_exp(
 	id_museo NUMERIC(1,0) NOT NULL,
 	id_estructura_fisica NUMERIC(5,0) NOT NULL,
 	id NUMERIC(3,0) DEFAULT nextval('id_sala_exp_secuencia') NOT NULL,
-	nombre varchar(50),
+	nombre varchar(50) NOT NULL,
 	descripcion varchar(150),
 	CONSTRAINT FK_estructura FOREIGN KEY (id_museo,id_estructura_fisica) REFERENCES estructura_fisica(id_museo,id),
 	CONSTRAINT PK_sala PRIMARY KEY (id_museo,id_estructura_fisica,id)
@@ -578,3 +578,4 @@ create trigger verificacion_estructura_organizacional
 before INSERT or UPDATE on estructura_org
 for each row
 EXECUTE FUNCTION verificar_jerarquia_estructura_organizacional();
+

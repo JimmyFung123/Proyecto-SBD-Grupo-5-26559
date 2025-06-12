@@ -2,7 +2,8 @@ let idMuseo = null;
 document.addEventListener("DOMContentLoaded",()=>{
     idMuseo = localStorage.getItem("idMuseo");
     if(idMuseo){
-        console.log(idMuseo);
+        console.log(localStorage.getItem("idMuseo"));
+        console.log(localStorage.getItem("Nombre-museo"));
     }else{
         console.log("no encontrado");
     }

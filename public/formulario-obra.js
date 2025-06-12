@@ -2,7 +2,9 @@ let idMuseo = null;
 document.addEventListener("DOMContentLoaded",()=>{
     idMuseo = localStorage.getItem("idMuseo");
     if(idMuseo){
-        console.log(idMuseo);
+        console.log(localStorage.getItem("idMuseo"));
+        console.log(localStorage.getItem("Nombre-museo"));
+        document.getElementById('anuncio-sala').style.display = 'none';
         cargarColecciones(idMuseo);
         cargarEmpleados(idMuseo);
     }else{
@@ -372,7 +374,8 @@ async function registrarObra() {
 }
 
 function crearSalas(salas){
-const salaContainer = document.getElementById('salas-exposicion');
+    document.getElementById('anuncio-sala').style.display = 'block';
+    const salaContainer = document.getElementById('salas-exposicion');
     salaContainer.innerHTML = ""; // Limpia el contenido anterior
 
     salas.forEach(sala => {
