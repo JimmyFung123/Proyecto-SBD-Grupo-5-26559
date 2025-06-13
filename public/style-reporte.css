@@ -1,42 +1,110 @@
+/* Estilos generales */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f0f4f8;
+  margin: 0;
+  padding: 40px 0;
+  color: #333;
 }
 
+/* Contenedor principal */
 .container {
-    background-color: white;
-    width: 80%;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    text-align: center;
+  max-width: 800px;
+  margin: auto;
+  background-color: #ffffff;
+  padding: 32px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
 }
 
-label, select {
-    margin-bottom: 20px;
+/* Títulos centrados y destacados */
+h1, h2, h3 {
+  text-align: center;
+  font-weight: bold;
+  color: #2a4e8a;
+  margin-top: 32px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #c0d3ec;
+  padding-bottom: 6px;
 }
 
+/* Etiquetas */
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* Select */
+select {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  margin-bottom: 30px;
+  background-color: #fdfdfd;
+}
+
+/* Botón enlace */
+.boton {
+  display: inline-block;
+  margin-bottom: 30px;
+  padding: 10px 16px;
+  background-color: #3b7dd8;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+/* Tabla */
 table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
 }
 
 th, td {
-    border: 1px solid #ccc;
-    padding: 10px;
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
 }
 
 th {
-    background-color: #007bff;
-    color: white;
+  background-color: #e2ecf9;
+  color: #2a4e8a;
+  font-weight: bold;
 }
 
-tbody tr:nth-child(even) {
-    background-color: #f0f0f0;
+/* Reporte de párrafos */
+#reporte p {
+  margin: 12px 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    padding: 20px;
+  }
+
+  table, th, td {
+    font-size: 14px;
+  }
+
+  select {
+    font-size: 14px;
+  }
+}
+
+h1, h2, h3 {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 32px;
+  margin-bottom: 24px;
+  padding: 12px;
+  background-color: #2a4e8a; /* Azul profundo */
+  color: #ffffff; /* Texto blanco */
+  border: none;
+  border-radius: 6px;
 }
