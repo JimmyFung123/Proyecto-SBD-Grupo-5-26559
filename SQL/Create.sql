@@ -683,11 +683,8 @@ execute function validarFechaNuevaHistoricoObras()
 CREATE OR REPLACE FUNCTION validar_fechas_mantenimiento()
 RETURNS TRIGGER AS
 $$
-DECLARE 
-fecha_comienzo DATE;
-fecha_final DATE;
 BEGIN
-	IF NEW.fecha_final IS NOT NULL AND NEW.fecha_final > NEW.fecha_comienzo THEN
+	IF NEW.fecha_fin IS NOT NULL AND (NEW.fecha_fin > NEW.fecha_inicio) THEN
 		RAISE EXCEPTION 'ERROR: la fecha de fin no puede ser mayor que la fecha de inicio';
 	END IF;
 END;
@@ -740,3 +737,31 @@ CREATE TRIGGER validar_fecha_empleados
 BEFORE INSERT OR UPDATE ON historico_empleado
 FOR EACH ROW
 execute function validar_fecha_historico_empleados();
+
+CREATE OR REPLACE FUNCTION validar_cierre()
+RETURNS TRIGGER AS
+$$
+DECLARE 
+fecha_final_mayor DATE;
+BEGIN
+	IF NEW.fecha_fin IS NOT NULL AND NEW.fecha_fin > NEW.fecha_inicio THEN
+		RAISE EXCEPTION 'ERROR: la fecha de fin no puede ser mayor que la fecha de inicio';
+	END IF;
+	IF EXISTS ( SELECT * FROM historico_cierre WHERE id_museo = NEW.id_museo AND id_estructura_fisica = NEW.id_estructura_fisica AND id_sala = NEW.id_sala AND fecha_fin IS NULL
+    ) THEN
+        RAISE EXCEPTION 'ERROR: Ya existe un cierre sin fecha de fin para esta sala';
+    END IF;
+	SELECT max(fecha_fin) INTO fecha_final_mayor FROM historico_cierre WHERE id_museo = NEW.id_museo AND id_estructura_fisica = NEW.id_estructura_fisica AND id_sala = NEW.id_sala;
+	IF fecha_final_mayor IS NOT NULL AND NEW.fecha_inicio <= fecha_final_mayor THEN
+		RAISE EXCEPTION 'ERROR: La fecha de inicio debe ser posterior a la ultima fecha de fin registrada para esta sala';
+	END IF;
+	
+	RETURN NEW;
+END;
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE TRIGGER fechas_historico_cierre
+BEFORE INSERT OR UPDATE ON historico_cierre
+FOR EACH ROW
+EXECUTE FUNCTION validar_cierre();
