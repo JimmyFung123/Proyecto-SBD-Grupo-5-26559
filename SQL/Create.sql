@@ -646,19 +646,24 @@ BEGIN
 	          RAISE EXCEPTION 'ERROR: la fecha fin no esta llena, la obra sigue en el museo y no puedes registrarlo de nuevo hasta que se haya ido del museo';
 	      END IF;
 
-          IF NEW.fecha_adquisicion = fecha_llegada THEN 
-	          RAISE EXCEPTION 'ERROR: la fecha de inicio de un nuevo registro de obra no puede coincidir con el viejo';
+          IF NEW.fecha_adquisicion = fecha_llegada or NEW.fecha_adquisicion > fecha_llegada THEN 
+	          RAISE EXCEPTION 'ERROR: la fecha de inicio de un nuevo registro de obra no puede coincidir o ser antes que con el viejo';
 	      END IF;
-	  END IF;
 
+		  IF NEW.fecha_adqusicion = fecha_salida or NEW.fecha_adqusicion > fecha_salida THEN
+		      RAISE EXCEPTION 'ERROR: la fecha de inicio no puede coincidir con una fecha de salida debido a que una obra no regresa al museo en el mismo dia';
+		  END IF;
+	  END IF;
+	  
 	  IF TG_OP = 'UPDATE' THEN 
-	      IF NEW.fecha_adquisicion = NEW.fecha_fin THEN 
-	          RAISE EXCEPTION 'ERROR: la fecha de inicio no puede coincidir con la fecha de salida';
+	      IF NEW.fecha_adquisicion = NEW.fecha_fin or NEW.fecha_adquisicion < NEW.fecha_fin THEN 
+	          RAISE EXCEPTION 'ERROR: la fecha de inicio no puede coincidir con la fecha de salida o ser menor';
           END IF;
 
-		  IF NEW.fecha_fin = fecha_salida THEN 
+		  IF NEW.fecha_fin = fecha_salida or NEW.fecha_fin > fecha_salida THEN 
 	          RAISE EXCEPTION 'ERROR: la fecha de fin de un nuevo registro de obra no puede coincidir con el viejo';
           END IF;
+		  
 	  END IF;
       
    END;
@@ -693,3 +698,45 @@ CREATE OR REPLACE TRIGGER verificar_historico_mantenimiento
 BEFORE INSERT OR UPDATE ON act_mantenimiento
 FOR EACH ROW
 EXECUTE FUNCTION validar_fechas_mantenimiento();
+
+CREATE OR REPLACE FUNCTION validar_fecha_historico_empleados()
+RETURNS TRIGGER AS 
+$$
+DECLARE
+   fecha_inicio_viejo DATE;
+   fecha_fin_viejo DATE;
+BEGIN
+    IF NEW.fecha_fin IS NOT NULL AND TG_OP = 'INSERT' THEN
+	   RAISE EXCEPTION 'ERROR: si apenas estas insertando a un empleado, la fecha fin de su trabajo debe de estar vacia';
+	ELSE
+	select fecha_inicio, fecha_fin into fecha_inicio_viejo, fecha_fin_viejo from  historico_empleado where id_empleado = NEW.id_empleado; 
+	   IF TG_OP = 'INSERT' THEN
+	       IF fecha_fin_viejo IS NULL THEN
+		       RAISE EXCEPTION 'ERROR: el empleado aun no se le asigno una fecha fin de su trabajo';
+		   END IF;
+
+		   IF NEW.fecha_inicio > fecha_inicio_viejo AND NEW.fecha_inicio > fecha_fin_viejo THEN 
+               RAISE EXCEPTION 'ERROR: la fecha de inicio no puede ser antes que las antiguas fechas de inicio y fin';
+		   END IF;
+	   END IF;
+
+	   IF TG_OP = 'UPDATE' THEN
+	       IF NEW.fecha_inicio = NEW.fecha_fin OR NEW.fecha_inicio < NEW.fecha_fin THEN 
+		       RAISE EXCEPTION 'ERROR: la fecha de fin no puede coincidir con la fecha de inicio o antes';
+		   END IF;
+
+		   IF NEW.fecha_fin = fecha_fin_viejo or NEW.fecha_fin > fecha_fin_viejo THEN
+		       RAISE EXCEPTION 'ERROR: la fecha de fin no puede coincidir con la fecha fin antigua o antes';
+		   END IF;
+	   END IF;
+	END IF;
+
+	RETURN NEW;
+END;
+$$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER validar_fecha_empleados
+BEFORE INSERT OR UPDATE ON historico_empleado
+FOR EACH ROW
+execute function validar_fecha_historico_empleados();
