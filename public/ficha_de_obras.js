@@ -50,6 +50,11 @@ document.addEventListener("DOMContentLoaded",()=>{
         const arrayDeFechasSalidas = arrayDeObraReporte[0].fechasSalidas;
 
         for(let i=0;i<arrayDeFechasLlegadas.length;i++){
+            let crearH2 = document.createElement("h2");
+            crearH2.setAttribute("class","titulo-historico");
+            crearH2.innerHTML = "HISTORIAL DE TRASLADO";
+            crearH2.style.textAlign = "center"
+            
             let crearDiv = document.createElement("div");
             crearDiv.setAttribute("class","campo");
 
@@ -61,6 +66,8 @@ document.addEventListener("DOMContentLoaded",()=>{
             crearP.innerHTML = arrayDeFechasLlegadas[i];
 
             let unirFicha = document.getElementById("ficha");
+            
+            unirFicha.appendChild(crearH2);
             unirFicha.appendChild(crearDiv);
             crearDiv.appendChild(crearSpan);
             crearDiv.appendChild(crearP);
