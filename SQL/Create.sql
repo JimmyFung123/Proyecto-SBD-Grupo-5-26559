@@ -646,21 +646,21 @@ BEGIN
 	          RAISE EXCEPTION 'ERROR: la fecha fin no esta llena, la obra sigue en el museo y no puedes registrarlo de nuevo hasta que se haya ido del museo';
 	      END IF;
 
-          IF NEW.fecha_adquisicion = fecha_llegada or NEW.fecha_adquisicion > fecha_llegada THEN 
+          IF NEW.fecha_adquisicion >= fecha_llegada THEN 
 	          RAISE EXCEPTION 'ERROR: la fecha de inicio de un nuevo registro de obra no puede coincidir o ser antes que con el viejo';
 	      END IF;
 
-		  IF NEW.fecha_adqusicion = fecha_salida or NEW.fecha_adqusicion > fecha_salida THEN
+		  IF NEW.fecha_adqusicion >= fecha_salida THEN
 		      RAISE EXCEPTION 'ERROR: la fecha de inicio no puede coincidir con una fecha de salida debido a que una obra no regresa al museo en el mismo dia';
 		  END IF;
 	  END IF;
 	  
 	  IF TG_OP = 'UPDATE' THEN 
-	      IF NEW.fecha_adquisicion = NEW.fecha_fin or NEW.fecha_adquisicion < NEW.fecha_fin THEN 
+	      IF NEW.fecha_adquisicion <= NEW.fecha_fin THEN 
 	          RAISE EXCEPTION 'ERROR: la fecha de inicio no puede coincidir con la fecha de salida o ser menor';
           END IF;
 
-		  IF NEW.fecha_fin = fecha_salida or NEW.fecha_fin > fecha_salida THEN 
+		  IF NEW.fecha_fin >= fecha_salida THEN 
 	          RAISE EXCEPTION 'ERROR: la fecha de fin de un nuevo registro de obra no puede coincidir con el viejo';
           END IF;
 		  
@@ -718,11 +718,11 @@ BEGIN
 	   END IF;
 
 	   IF TG_OP = 'UPDATE' THEN
-	       IF NEW.fecha_inicio = NEW.fecha_fin OR NEW.fecha_inicio < NEW.fecha_fin THEN 
+	       IF NEW.fecha_inicio <= NEW.fecha_fin THEN 
 		       RAISE EXCEPTION 'ERROR: la fecha de fin no puede coincidir con la fecha de inicio o antes';
 		   END IF;
 
-		   IF NEW.fecha_fin = fecha_fin_viejo or NEW.fecha_fin > fecha_fin_viejo THEN
+		   IF NEW.fecha_fin >= fecha_fin_viejo THEN
 		       RAISE EXCEPTION 'ERROR: la fecha de fin no puede coincidir con la fecha fin antigua o antes';
 		   END IF;
 	   END IF;
