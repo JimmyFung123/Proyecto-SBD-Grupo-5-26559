@@ -628,3 +628,49 @@ BEGIN
 END;
 $$
 LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION validarFechaNuevaHistoricoObras()
+RETURNS TRIGGER AS
+$$
+DECLARE 
+fecha_llegada DATE;
+fecha_salida DATE;
+BEGIN
+   IF NEW.fecha_fin IS NOT NULL AND TG_OP = 'INSERT' THEN
+      RAISE EXCEPTION 'ERROR: si apenas estas registrando una obra al museo, la fecha de salida debe de estar vacio';
+   ELSE
+   BEGIN
+   select fecha_adquisicion,fecha_fin into fecha_llegada, fecha_salida from historico_obras_mov where id_obra = NEW.id_obra;
+      IF TG_OP = 'INSERT' THEN
+	      IF fecha_salida IS NULL THEN 
+	          RAISE EXCEPTION 'ERROR: la fecha fin no esta llena, la obra sigue en el museo y no puedes registrarlo de nuevo hasta que se haya ido del museo';
+	      END IF;
+
+          IF NEW.fecha_adquisicion = fecha_llegada THEN 
+	          RAISE EXCEPTION 'ERROR: la fecha de inicio de un nuevo registro de obra no puede coincidir con el viejo';
+	      END IF;
+	  END IF;
+
+	  IF TG_OP = 'UPDATE' THEN 
+	      IF NEW.fecha_adquisicion = NEW.fecha_fin THEN 
+	          RAISE EXCEPTION 'ERROR: la fecha de inicio no puede coincidir con la fecha de salida';
+          END IF;
+
+		  IF NEW.fecha_fin = fecha_salida THEN 
+	          RAISE EXCEPTION 'ERROR: la fecha de fin de un nuevo registro de obra no puede coincidir con el viejo';
+          END IF;
+	  END IF;
+      
+   END;
+   END IF;
+
+   RETURN NEW;
+   
+END;
+$$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER verificar_fechas_historico_obras
+before INSERT OR UPDATE on historico_obras_mov
+for each row 
+execute function validarFechaNuevaHistoricoObras()
