@@ -674,3 +674,22 @@ CREATE TRIGGER verificar_fechas_historico_obras
 before INSERT OR UPDATE on historico_obras_mov
 for each row 
 execute function validarFechaNuevaHistoricoObras()
+
+CREATE OR REPLACE FUNCTION validar_fechas_mantenimiento()
+RETURNS TRIGGER AS
+$$
+DECLARE 
+fecha_comienzo DATE;
+fecha_final DATE;
+BEGIN
+	IF NEW.fecha_final IS NOT NULL AND NEW.fecha_final > NEW.fecha_comienzo THEN
+		RAISE EXCEPTION 'ERROR: la fecha de fin no puede ser mayor que la fecha de inicio';
+	END IF;
+END;
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE TRIGGER verificar_historico_mantenimiento
+BEFORE INSERT OR UPDATE ON act_mantenimiento
+FOR EACH ROW
+EXECUTE FUNCTION validar_fechas_mantenimiento();
