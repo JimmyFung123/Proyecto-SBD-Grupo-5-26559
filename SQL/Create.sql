@@ -578,4 +578,18 @@ create trigger verificacion_estructura_organizacional
 before INSERT or UPDATE on estructura_org
 for each row
 EXECUTE FUNCTION verificar_jerarquia_estructura_organizacional();
-
+--funcion de calculo de ingresos por tickets en cualquier momento
+CREATE OR REPLACE FUNCTION calcular_ingresos_tickets(idMuseo NUMERIC(1,0), fecha_partida DATE)
+RETURNS NUMERIC (10,2) AS
+$$
+DECLARE
+ingreso_tickets NUMERIC (10,2);
+BEGIN
+	if CURRENT_DATE<fecha_partida THEN
+	RAISE EXCEPTION 'ERROR: La fecha de inicio debe ser antes que la fecha actual'; 
+	END IF;
+	SELECT COALESCE(SUM(monto_dolares),0) INTO ingreso_tickets FROM tickets WHERE id_museo=idMuseo AND fecha_hora_emision>=fecha_partida;
+	RETURN ingreso_tickets;
+END;
+$$
+LANGUAGE plpgsql;
