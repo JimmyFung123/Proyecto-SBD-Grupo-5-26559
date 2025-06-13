@@ -658,13 +658,13 @@ INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcio
 INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES (6, '20-04-2025', '02-06-2025', 'MACARONS MASTERCLASS', 'EVENTO', 'CLASE DE REPOSTERÍA CON UN CHEF EXPERTO EN MACARONS.', 60.00, 150, 'INSTITUTO DE COCINA DE PARÍS');
 INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES (6, '23-05-2024', '01-08-2024', 'TOUR GASTRONÓMICO', 'EVENTO', 'RECORRIDO VIP POR LA GASTRONOMÍA PARISINA EN LE MARAIS.', 85.00, 100, 'ACADEMIA FRANCESA DE GOURMET');
 --del museo nacional de bellas artes
-INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES (1, '07-06-2025', '28-06-2025', 'MUSEO SECRETO', 'EXPOSICION', 'VISITA GUIADA SOBRE LAS OBRAS MENOS MOSTRADAS DEL MUSEO.', 10.00, 100, 'UNIVERSIDAD DE BUENOS AIRES');
+INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES (1, '07-06-2025', '28-06-2025', 'MUSEO SECRETO', 'EXPOSICION', 'VISITA GUIADA SOBRE LAS OBRAS MENOS MOSTRADAS DEL MUSEO.', 10.00, NULL, 'UNIVERSIDAD DE BUENOS AIRES');
 --del museo de arte moderno de buenos aires
-INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes) VALUES (2, '13-06-2025', '17-06-2025', 'ARTE Y COMUNIDAD', 'EVENTO', 'REALIZACIÓN DE TALLERES SOBRE PRÁCTICAS DE ARTE CONTEMPORÁNEO.', 60.00, NULL);
+INSERT INTO EVENTOS (id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes) VALUES (2, '13-06-2025', '17-06-2025', 'ARTE Y COMUNIDAD', 'EVENTO', 'REALIZACIÓN DE TALLERES SOBRE PRÁCTICAS DE ARTE CONTEMPORÁNEO.', NULL, NULL);
 -- stadel museum
-INSERT INTO eventos(id_museo,fecha_inicio,fecha_fin,nombre,tipo,descripcion,costo_dolares,cantidad_visitantes,institucion_educacional)VALUES(3,'22-06-2025','23-06-2025','TALLER INFANTIL','EVENTO','TALLER DE ARTE PARA NIÑOS (6-12 AÑOS)',8.50,50,'ESCUELA PRIMARIA KUNSTFREUNDE');
+INSERT INTO eventos(id_museo,fecha_inicio,fecha_fin,nombre,tipo,descripcion,costo_dolares,cantidad_visitantes,institucion_educacional)VALUES(3,'22-06-2025','23-06-2025','TALLER INFANTIL','EVENTO','TALLER DE ARTE PARA NIÑOS (6-12 AÑOS)',8.50,NULL,'ESCUELA PRIMARIA KUNSTFREUNDE');
 --kunstpalast
-INSERT INTO eventos(id_museo,fecha_inicio,fecha_fin,nombre,tipo,descripcion,costo_dolares,cantidad_visitantes)VALUES(4,'06-06-2025','06-07-2025','GERMAN RENAISSANCE','EXPOSICION','OBRAS MAESTRAS DEL RENACIMIENTO ALEMÁN',16.00,3200);
+INSERT INTO eventos(id_museo,fecha_inicio,fecha_fin,nombre,tipo,descripcion,costo_dolares,cantidad_visitantes)VALUES(4,'06-06-2025','06-07-2025','GERMAN RENAISSANCE','EXPOSICION','OBRAS MAESTRAS DEL RENACIMIENTO ALEMÁN',16.00,NULL);
 
 --HISTORICO HISTORIA MUSEO
 --museo nacional de bellas artes

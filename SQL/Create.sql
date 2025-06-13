@@ -605,8 +605,26 @@ BEGIN
 	if CURRENT_DATE<fecha_partida THEN
 	RAISE EXCEPTION 'ERROR: La fecha de inicio debe ser antes que la fecha actual'; 
 	END IF;
-	SELECT COALESCE(SUM(costo_dolares * cantidad_visitantes),0) INTO ingreso_eventos FROM eventos WHERE id_museo=idMuseo AND fecha_inicio>=fecha_partida AND fecha_fin IS NOT NULL;
+	SELECT COALESCE(SUM(costo_dolares * cantidad_visitantes),0) INTO ingreso_eventos FROM eventos WHERE id_museo=idMuseo AND cantidad_visitantes IS NOT NULL AND CURRENT_DATE>fecha_fin AND fecha_fin>=fecha_partida ;
 	RETURN ingreso_eventos;
+END;
+$$
+LANGUAGE plpgsql;
+
+--funcion de calculo de ingresos por TOTALES en cualquier momento
+CREATE OR REPLACE FUNCTION calcular_ingresos_totales(idMuseo NUMERIC(1,0), fecha_partida DATE)
+RETURNS NUMERIC(10,2) AS
+$$
+DECLARE
+ingreso_tickets NUMERIC(10,2);
+ingreso_eventos NUMERIC(10,2);
+BEGIN
+	IF CURRENT_DATE<fecha_partida THEN
+	RAISE EXCEPTION 'ERROR: la fecha de partida debe ser menor que la fecha actual';
+	END IF;
+	SELECT COALESCE(SUM(monto_dolares),0) INTO ingreso_tickets FROM tickets WHERE id_museo=idMuseo AND fecha_hora_emision>=fecha_partida;
+	SELECT COALESCE(SUM(costo_dolares * cantidad_visitantes),0) INTO ingreso_eventos FROM eventos WHERE id_museo=idMuseo AND cantidad_visitantes IS NOT NULL AND CURRENT_DATE>fecha_fin AND fecha_fin>=fecha_partida ;
+	RETURN ingreso_tickets+ingreso_eventos;
 END;
 $$
 LANGUAGE plpgsql;
