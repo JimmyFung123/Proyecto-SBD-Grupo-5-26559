@@ -471,7 +471,7 @@ router.post("/obtenerDatosDeObraFicha",async (req,res)=>{
     console.log(idObra);
     console.log(idMuseo);
     try{
-        let consultarSQL = pool.query("select m.nombre as nombreMuseo,o.tipo,o.nombre as nombreObra,art.p_nombre ,art.s_nombre,art.p_apellido,art.s_apellido, art.apodo , TO_CHAR(o.fecha_elaboracion,'DD-MM-YYYY') as fecha_elaboracion, o.tematica, o.periodo, o.tamano, o.descrip_mov_art_est, o.descrip_material,TO_CHAR(h.fecha_adquisicion,'DD-MM-YYYY') as fecha_adquisicion,TO_CHAR(h.fecha_fin,'DD-MM-YYYY') as fecha_fin, h.tipo_llegada from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id left join art_ob a on a.id_obra = o.id  left join artistas art on art.id = a.id_artista where m.id = $1 and o.id = $2 order by h.fecha_adquisicion asc, h.fecha_fin",[idMuseo,idObra]);
+        let consultarSQL = pool.query("select m.nombre as nombreMuseo,o.tipo,o.nombre as nombreObra,art.p_nombre ,art.s_nombre,art.p_apellido,art.s_apellido, art.apodo , TO_CHAR(o.fecha_elaboracion,'YYYY') as fecha_elaboracion, o.tematica, o.periodo, o.tamano, o.descrip_mov_art_est, o.descrip_material,TO_CHAR(h.fecha_adquisicion,'DD-MM-YYYY') as fecha_adquisicion,TO_CHAR(h.fecha_fin,'DD-MM-YYYY') as fecha_fin, h.tipo_llegada from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id left join art_ob a on a.id_obra = o.id  left join artistas art on art.id = a.id_artista where m.id = $1 and o.id = $2 order by h.fecha_adquisicion asc, h.fecha_fin",[idMuseo,idObra]);
 
         const obraProcesado = (await consultarSQL).rows;
 
