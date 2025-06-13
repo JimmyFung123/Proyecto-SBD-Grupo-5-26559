@@ -740,3 +740,29 @@ CREATE TRIGGER validar_fecha_empleados
 BEFORE INSERT OR UPDATE ON historico_empleado
 FOR EACH ROW
 execute function validar_fecha_historico_empleados();
+
+CREATE OR REPLACE FUNCTION calculo_de_tiempo_de_trabajo(idEmp NUMERIC(4,0))
+RETURNS VARCHAR(30) AS
+$$
+DECLARE
+   tiempoDeTrabajo INTERVAL;
+   fechaFinalTrabajo DATE;
+   tiempoTraducido VARCHAR(30); 
+BEGIN
+    select AGE(NOW(),fecha_inicio),fecha_fin 
+	into tiempoDeTrabajo, fechaFinalTrabajo 
+	from historico_empleado 
+	where id_empleado = idEmp 
+	order by fecha_inicio desc
+	LIMIT 1;
+	
+	IF fechaFinalTrabajo IS NOT NULL THEN
+	   RAISE EXCEPTION 'ERROR: el empleado probablemente fue despedido';
+	END IF;
+
+	tiempoTraducido := EXTRACT(YEAR FROM tiempoDeTrabajo) || ' años, ' || EXTRACT(MONTH FROM tiempoDeTrabajo) || ' meses, ' || EXTRACT(DAY FROM tiempoDeTrabajo) || ' dias';
+	
+	RETURN tiempoTraducido;
+END;
+$$
+LANGUAGE plpgsql;
