@@ -49,8 +49,6 @@ document.addEventListener("DOMContentLoaded",()=>{
 
         const arrayDeFechasSalidas = arrayDeObraReporte[0].fechasSalidas;
 
-        const arrayDeTipoLLegadas = arrayDeObraReporte[0].tiposLlegadas;
-
         for(let i=0;i<arrayDeFechasLlegadas.length;i++){
             let crearDiv = document.createElement("div");
             crearDiv.setAttribute("class","campo");
@@ -85,20 +83,6 @@ document.addEventListener("DOMContentLoaded",()=>{
                 unirFicha.appendChild(crearDiv);
             }
 
-            crearDiv = document.createElement("div");
-            crearDiv.setAttribute("class","campo");
-            
-            crearSpan = document.createElement("span");
-            crearSpan.innerHTML = "Tipo de llegada al museo:";
-
-            crearP = document.createElement("p");
-            crearP.setAttribute("class","dato");
-            crearP.innerHTML = arrayDeTipoLLegadas[i];
-
-            crearDiv.appendChild(crearSpan);
-            crearDiv.appendChild(crearP);
-            unirFicha = document.getElementById("ficha");
-            unirFicha.appendChild(crearDiv);
         }
 
     }else{
