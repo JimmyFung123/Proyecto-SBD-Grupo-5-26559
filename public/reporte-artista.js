@@ -1,9 +1,16 @@
-document.addEventListener("DOMContentLoaded", async function() {
+let idMuseo = null;
+document.addEventListener("DOMContentLoaded", async function () {
+    idMuseo = localStorage.getItem("idMuseo");
+    console.log(localStorage.getItem("idMuseo"));
+    console.log(localStorage.getItem("Nombre-museo"));
     const artistaSelect = document.getElementById("artista");
+    const reporte = document.getElementById("reporte");
+    reporte.style.display = "none"; // Ocultar el reporte al inicio
 
     try {
-        // 🔹 Obtener lista de artistas
-        const response = await fetch("http://localhost:4000/buscarArtistas");
+        artistaSelect.innerHTML = "<option value=''>Cargando artistas...</option>";
+
+        const response = await fetch(`http://localhost:4000/buscarArtistasMuseo?museo=${idMuseo}`);
         if (!response.ok) throw new Error("Error al obtener artistas");
 
         const artistas = await response.json();
@@ -22,59 +29,69 @@ document.addEventListener("DOMContentLoaded", async function() {
     }
 });
 
-
-document.getElementById("artista").addEventListener("change", async function() {
+document.getElementById("artista").addEventListener("change", async function () {
     const artistaId = this.value;
-    const nombre = document.getElementById("nombre");
+    const nombre = document.getElementById("titulo-artista");
     const nacimiento = document.getElementById("nacimiento");
     const deceso = document.getElementById("deceso");
     const lugarNacimiento = document.getElementById("lugar_nacimiento");
-    if (!artistaId) return;
+    const listaObras = document.getElementById("lista-obras");
+    const reporte = document.getElementById("reporte");
+
+    if (!artistaId) {
+        reporte.style.display = "none";
+        return;
+    }
 
     try {
-        // 🔹 Obtener datos del artista
-        const response= await fetch(`http://localhost:4000/buscarDatosArtistas?artista=${artistaId}`);
-        if (!response.ok) throw new Error("Error al obtener datos del artista");
-        let datos= await response.json();
-        console.log(datos);
-        const nombreCompleto = [datos[0].p_nombre, datos[0].s_nombre, datos[0].p_apellido, datos[0].s_apellido].filter(valor => valor !== null && valor !== undefined).join(" ");
-        const nombreFinal = datos[0].apodo ? `${nombreCompleto} ("${datos[0].apodo}")` : nombreCompleto;
-        console.log("Nombre completo generado:", nombreCompleto);
-        console.log("Nombre final con apodo:", nombreFinal);
+        reporte.style.display = "block";
+        listaObras.innerHTML = "<p>Cargando datos...</p>";
 
-        nombre.textContent = nombreFinal;
+        // 🔹 Obtener datos del artista
+        const response = await fetch(`http://localhost:4000/buscarDatosArtistas?artista=${artistaId}`);
+        if (!response.ok) throw new Error("Error al obtener datos del artista");
+
+        let datos = await response.json();
+
+        const nombreCompleto = [datos[0].p_nombre, datos[0].s_nombre, datos[0].p_apellido, datos[0].s_apellido].filter(v => v).join(" ");
+        nombre.textContent = datos[0].apodo ? `${nombreCompleto} ("${datos[0].apodo}")` : nombreCompleto;
         nacimiento.textContent = datos[0].nacimiento ? new Date(datos[0].nacimiento).toLocaleDateString() : "No disponible";
-        deceso.textContent = datos[0].deceso ? new Date(datos[0].deceso).toLocaleDateString() : "No disponible";
-        console.log(datos[0].id_lugar);
+        deceso.textContent = datos[0].deceso ? new Date(datos[0].deceso).toLocaleDateString() : "---";
+
         // 🔹 Obtener ubicación del artista
         const responseLugar = await fetch(`http://localhost:4000/buscarLugar?artista=${datos[0].id_lugar}`);
         if (!responseLugar.ok) throw new Error("Error al obtener ubicación");
 
         const lugar = await responseLugar.json();
-        console.log(lugar);
-        const lugarFinal = `${lugar[0].lugar || 'Desconocido'}${lugar[0].padre_1 ? ', ' + lugar[0].padre_1 : ''}${lugar[0].padre_2 ? ', ' + lugar[0].padre_2 : ''}`;
-        lugarNacimiento.textContent = lugarFinal;
+        lugarNacimiento.textContent = `${lugar[0].lugar || 'Desconocido'}${lugar[0].padre_1 ? ', ' + lugar[0].padre_1 : ''}${lugar[0].padre_2 ? ', ' + lugar[0].padre_2 : ''}`;
 
-        // 🔹 Obtener obras del artista
+        // 🔹 Obtener obras del artista y agruparlas por museo
         const responseObras = await fetch(`http://localhost:4000/buscarViewObras?artista=${artistaId}`);
         if (!responseObras.ok) throw new Error("Error al obtener obras");
 
         const obras = await responseObras.json();
-        const listaObras = document.getElementById("lista-obras");
-        listaObras.innerHTML = ""; 
+        listaObras.innerHTML = "";
 
+        const museos = {};
         obras.forEach(obra => {
-            const row = document.createElement("tr");
-            row.innerHTML = `
-                <td>${obra.obra}</td>
-                <td>${obra.tipo}</td>
-                <td>${obra.descripcion}</td>
-                <td>${obra.museo}</td>
-            `;
-            listaObras.appendChild(row);
+            if (!museos[obra.museo]) {
+                museos[obra.museo] = [];
+            }
+            museos[obra.museo].push(`• ${obra.obra} (${obra.tipo}, ${obra.descripcion})`);
         });
+
+        for (const [museo, obrasLista] of Object.entries(museos)) {
+            const museoElement = document.createElement("h3");
+            museoElement.textContent = museo;
+            listaObras.appendChild(museoElement);
+
+            const obrasElement = document.createElement("p");
+            obrasElement.innerHTML = obrasLista.join("<br>");
+            listaObras.appendChild(obrasElement);
+        }
 
     } catch (error) {
         console.error("Error al cargar datos:", error);
+        listaObras.innerHTML = "<p>Error al cargar obras</p>";
     }
 });
