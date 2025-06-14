@@ -466,7 +466,7 @@ END;
 $$
 LANGUAGE plpgsql;
 
-create trigger verificacion_lugar_geografico
+create or replace trigger verificacion_lugar_geografico
 before INSERT or UPDATE on lugar_geografico
 for each row
 EXECUTE FUNCTION verificar_jerarquia_lugar();
@@ -517,7 +517,7 @@ END;
 $$
 LANGUAGE plpgsql;
 
-create trigger verificacion_estructura_fisica
+create or replace trigger verificacion_estructura_fisica
 before INSERT or UPDATE on estructura_fisica
 for each row
 EXECUTE FUNCTION verificar_jerarquia_estructura_fisica();
@@ -574,7 +574,7 @@ END;
 $$
 LANGUAGE plpgsql;
 
-create trigger verificacion_estructura_organizacional
+create or replace trigger verificacion_estructura_organizacional
 before INSERT or UPDATE on estructura_org
 for each row
 EXECUTE FUNCTION verificar_jerarquia_estructura_organizacional();
@@ -809,3 +809,73 @@ CREATE OR REPLACE TRIGGER fechas_historico_cierre
 BEFORE INSERT OR UPDATE ON historico_cierre
 FOR EACH ROW
 EXECUTE FUNCTION validar_cierre();
+
+CREATE OR REPLACE FUNCTION validar_fechas_eventos()
+RETURNS TRIGGER AS
+$$
+BEGIN
+	IF new.fecha_inicio>new.fecha_fin THEN
+	RAISE EXCEPTION 'ERROR: la fecha de inicio de un evento debe ser antes que la fecha de fin del mismo';
+	END IF;
+	
+	RETURN NEW;
+END;
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE TRIGGER verificar_evento
+BEFORE INSERT OR UPDATE ON EVENTOS
+for each row
+EXECUTE FUNCTION validar_fechas_eventos();
+
+
+CREATE OR REPLACE FUNCTION verificar_fechas_tipo_tickets()
+RETURNS TRIGGER AS
+$$
+BEGIN
+	IF NEW.fecha_inicio>NEW.fecha_fin THEN
+		RAISE EXCEPTION 'ERROR: La fecha de inicio de un tipo de ticket debe ser anterior a la fecha final';
+	END IF;
+	RETURN NEW;
+END;
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE TRIGGER validar_fechas_tipo_tickets
+BEFORE INSERT OR UPDATE ON tipo_tickets
+for each row
+EXECUTE FUNCTION verificar_fechas_tipo_tickets()
+
+
+CREATE OR REPLACE FUNCTION verificar_fechas_tipo_tickets()
+RETURNS TRIGGER AS
+$$
+DECLARE
+    fecha_vigente DATE;
+    fecha_antiguo_ticket DATE;
+BEGIN
+    IF NEW.fecha_fin IS NOT NULL AND NEW.fecha_inicio >= NEW.fecha_fin THEN
+        RAISE EXCEPTION 'La fecha de inicio debe ser menor a la fecha final';
+    END IF;
+
+    IF TG_OP = 'INSERT' THEN
+        SELECT fecha_inicio INTO fecha_vigente FROM tipo_tickets WHERE id_museo = NEW.id_museo AND tipo = NEW.tipo AND fecha_fin IS NULL;
+        IF fecha_vigente IS NOT NULL THEN
+            RAISE EXCEPTION 'Ya hay un ticket de este tipo vigente, asignele una fecha final y vuelva a intentar';
+        END IF;
+
+        SELECT fecha_inicio INTO fecha_antiguo_ticket FROM tipo_tickets WHERE id_museo = NEW.id_museo AND tipo = NEW.tipo AND NEW.fecha_inicio <= fecha_fin;
+        IF fecha_antiguo_ticket IS NOT NULL THEN
+            RAISE EXCEPTION 'La fecha de inicio debe ser posterior a la fecha final de los anteriores registros de ese tipo de ticket';
+        END IF;
+    END IF;
+
+    RETURN NEW;
+END;
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE TRIGGER validar_fechas_tipo_tickets
+BEFORE INSERT OR UPDATE ON tipo_tickets
+for each row
+EXECUTE FUNCTION verificar_fechas_tipo_tickets()
