@@ -738,6 +738,50 @@ BEFORE INSERT OR UPDATE ON historico_empleado
 FOR EACH ROW
 execute function validar_fecha_historico_empleados();
 
+CREATE OR REPLACE FUNCTION calculo_de_tiempo_de_trabajo(idEmp NUMERIC(4,0))
+RETURNS VARCHAR(70) AS
+$$
+DECLARE
+   tiempoDeTrabajo INTERVAL;
+   fechaFinalTrabajo DATE;
+   tiempoTraducido VARCHAR(70);
+   nombreDelEmpleado VARCHAR(20);
+   apellidoDelEmpleado VARCHAR(20); 
+BEGIN
+    select AGE(NOW(),h.fecha_inicio),h.fecha_fin, e.primer_nombre, e.primer_apellido
+	into tiempoDeTrabajo, fechaFinalTrabajo, nombreDelEmpleado, apellidoDelEmpleado
+	from historico_empleado h, empleado_profesional e
+	where h.id_empleado = idEmp and e.id = h.id_empleado
+	order by fecha_inicio desc
+	LIMIT 1;
+	
+	IF fechaFinalTrabajo IS NOT NULL THEN
+	   RAISE EXCEPTION 'ERROR: el empleado probablemente fue despedido';
+	END IF;
+
+	tiempoTraducido := 'El empleado ' || nombreDelEmpleado  || ' ' || apellidoDelEmpleado || ' trabajó ' || EXTRACT(YEAR FROM tiempoDeTrabajo) || ' años, ' || EXTRACT(MONTH FROM tiempoDeTrabajo) || ' meses, ' || EXTRACT(DAY FROM tiempoDeTrabajo) || ' dias';
+	
+	RETURN tiempoTraducido;
+END;
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION calcular_edad_de_empleado(idEmp NUMERIC(4,0))
+RETURNS VARCHAR(60) AS
+$$
+DECLARE 
+   edadCalculada VARCHAR(60);
+   edadDeEmpleado VARCHAR(10);
+   nombreEmpleado VARCHAR(10);
+   apellidoEmpleado VARCHAR(10);
+BEGIN
+   select EXTRACT(YEAR FROM AGE(NOW(),nacimiento)), primer_nombre, primer_apellido into edadDeEmpleado, nombreEmpleado, apellidoEmpleado from EMPLEADO_PROFESIONAL where id = idEmp limit 1;
+   edadCalculada := 'El empleado ' || nombreEmpleado || ' ' || apellidoEmpleado || ' tiene ' ||  edadDeEmpleado || ' años';
+   return edadCalculada;
+END;
+$$
+LANGUAGE plpgsql;
+
 CREATE OR REPLACE FUNCTION validar_cierre()
 RETURNS TRIGGER AS
 $$
