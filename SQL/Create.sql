@@ -920,3 +920,20 @@ CREATE OR REPLACE TRIGGER control_artista
 BEFORE INSERT ON artistas
 FOR EACH ROW
 EXECUTE FUNCTION validar_artista();
+
+
+
+CREATE OR REPLACE FUNCTION BUSCAR_OBRAS_POR_MUSEO(idMuseo NUMERIC(1,0))
+RETURNS TABLE(
+	id_museo NUMERIC(1,0),
+    nombre varchar,
+    tipo varchar,
+    tipo_llegada varchar,
+    fecha_adquisicion DATE
+) AS
+$$
+BEGIN
+	RETURN QUERY Select hist.id_museo1, o.nombre, o.tipo,hist.tipo_llegada, hist.fecha_adquisicion from obras o, historico_obras_mov hist where hist.id_museo1=idMuseo and o.id=hist.id_obra;
+END
+$$
+LANGUAGE plpgsql;
