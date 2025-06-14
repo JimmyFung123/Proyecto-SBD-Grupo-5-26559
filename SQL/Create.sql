@@ -1021,7 +1021,7 @@ $$
 BEGIN
     RETURN QUERY select m.nombre, e.nombre, o.nombre, o.tipo, TO_CHAR(h.fecha_adquisicion,'DD-MM-YYYY')
 	from museos m, estructura_fisica e, obras o, historico_obras_mov h
-	where m.id = idMuseo and m.id = h.id_museo1 and e.id = idZona and e.tipo <> 'EDIFICIO' and e.id = h.id_estructura_fis and o.id = h.id_obra;
+	where m.id = idMuseo and m.id = h.id_museo1 and e.id = idZona and e.tipo <> 'EDIFICIO' and e.id = h.id_estructura_fis and h.id_obra = o.id and h.fecha_fin IS NULL;
 END;
 $$
 LANGUAGE plpgsql;
