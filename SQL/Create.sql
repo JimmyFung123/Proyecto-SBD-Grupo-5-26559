@@ -988,3 +988,22 @@ BEGIN
 END
 $$
 LANGUAGE plpgsql;
+
+
+CREATE OR REPLACE FUNCTION BUSCAR_OBRAS_POR_COLECCION(idColeccion NUMERIC(3,0), idMuseo NUMERIC(1,0), id_estructura_org NUMERIC(3,0))
+RETURNS TABLE(
+	museo varchar,
+	Coleccion varchar,
+	Obra varchar,
+	Tipo varchar,
+	descripcion varchar,
+	fecha_adquisicion DATE
+) AS
+$$
+BEGIN
+	RETURN QUERY Select mus.nombre Museo, col.nombre Coleccion, o.nombre Obra, o.tipo Tipo, o.descrip_mov_art_est descripcion, h.fecha_adquisicion
+	from museos mus, colecciones col, obras o, historico_obras_mov h
+	where col.id=idColeccion and col.id_museo=idMuseo and col.id_estructura_org=id_estructura_org and mus.id=idMuseo and h.id_museo1=idMuseo and h.id_estructura_org=id_estructura_org and h.id_coleccion=idColeccion and o.id=h.id_obra;
+END
+$$
+LANGUAGE plpgsql;
