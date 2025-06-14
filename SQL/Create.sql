@@ -653,6 +653,10 @@ BEGIN
                     RAISE EXCEPTION 'ERROR: la fecha nueva de adquisicion es antes o igual que la antigua fecha de salida del registro mas reciente';
 				END IF;
 
+				IF NEW.fecha_adquisicion <= NEW.fecha_fin THEN 
+                    RAISE EXCEPTION 'ERROR: la fecha inicio y fin no deben de coincidir o la fecha fin no debe de estar antes que la de inicio';
+				END IF;
+
 		  END IF;
 		  
 	END IF;
@@ -666,14 +670,14 @@ BEGIN
 				RAISE EXCEPTION 'ERROR: La fecha salida mas reciente esta cerrada, intente ingresar un nuevo registro';
 			  END IF;
 
-			  select fecha_adquisicion, fecha_fin into fecha_llegada, fecha_salida from historico_obras_mov where id_obra = NEW.id_obra and fecha_fin IS not NULL order by fecha_adquisicion desc;
+			  select fecha_adquisicion, fecha_fin into fecha_llegada, fecha_salida from historico_obras_mov where id_obra = NEW.id_obra and fecha_fin IS not NULL order by fecha_adquisicion asc;
 
 			  IF NEW.fecha_fin <= fecha_salida THEN 
                 RAISE EXCEPTION 'ERROR: la fecha fin nueva coincide o es antes con la fecha salida antigua mas reciente';
 			  END IF;
 
-			  IF NEW.fecha_fin = NEW.fecha_adquisicion THEN 
-                RAISE EXCEPTION 'ERROR: la fecha fin nueva no debe de coincidir con la fecha adquisicion del mismo registro';
+			  IF NEW.fecha_fin <= NEW.fecha_adquisicion THEN 
+                RAISE EXCEPTION 'ERROR: la fecha fin nueva no debe de coincidir o antes con la fecha adquisicion del mismo registro';
 			  END IF;
 		  END IF;
 		  
@@ -684,6 +688,7 @@ BEGIN
 END;
 $$
 LANGUAGE plpgsql;
+
 
 CREATE TRIGGER verificar_fechas_historico_obras
 before INSERT OR UPDATE on historico_obras_mov
@@ -713,35 +718,47 @@ DECLARE
    fecha_inicio_viejo DATE;
    fecha_fin_viejo DATE;
 BEGIN
-    IF NEW.fecha_fin IS NOT NULL AND TG_OP = 'INSERT' THEN
-	   RAISE EXCEPTION 'ERROR: si apenas estas insertando a un empleado, la fecha fin de su trabajo debe de estar vacia';
-	ELSE
-	select fecha_inicio, fecha_fin into fecha_inicio_viejo, fecha_fin_viejo from  historico_empleado where id_empleado = NEW.id_empleado; 
+    select fecha_inicio, fecha_fin into fecha_inicio_viejo, fecha_fin_viejo from  historico_empleado where id_empleado = NEW.id_empleado order by fecha_inicio asc; 
 	   IF TG_OP = 'INSERT' THEN
-	       IF fecha_fin_viejo IS NULL THEN
-		       RAISE EXCEPTION 'ERROR: el empleado aun no se le asigno una fecha fin de su trabajo';
-		   END IF;
+	       IF NEW.fecha_inicio <= fecha_inicio_viejo THEN 
+		       RAISE EXCEPTION 'ERROR: la nueva fecha de inicio es antes o igual que una de las fechas de inicio antiguas';
+		   ELSE
+		       select fecha_inicio, fecha_fin into fecha_inicio_viejo, fecha_fin_viejo from historico_empleado where id_empleado = NEW.id_empleado order by fecha_inicio desc limit 1; 
+			   IF fecha_inicio_viejo IS NOT NULL AND fecha_fin_viejo IS NULL THEN 
+			       RAISE EXCEPTION 'ERROR: la fecha fin del historico anterior reciente no esta lleno, se debe de llenar para registrar un nuevo cargo';
+			   END IF;
 
-		   IF NEW.fecha_inicio > fecha_inicio_viejo AND NEW.fecha_inicio > fecha_fin_viejo THEN 
-               RAISE EXCEPTION 'ERROR: la fecha de inicio no puede ser antes que las antiguas fechas de inicio y fin';
 		   END IF;
+		   
 	   END IF;
 
 	   IF TG_OP = 'UPDATE' THEN
-	       IF NEW.fecha_inicio <= NEW.fecha_fin THEN 
-		       RAISE EXCEPTION 'ERROR: la fecha de fin no puede coincidir con la fecha de inicio o antes';
-		   END IF;
+	       IF NEW.fecha_fin <= fecha_inicio_viejo THEN 
+		       RAISE EXCEPTION 'la fecha fin no debe de ser antes o igual a la fecha inicio de anteriores registros';
+		   ELSE
+               select fecha_inicio, fecha_fin into fecha_inicio_viejo, fecha_fin_viejo from historico_empleado where id_empleado = NEW.id_empleado order by fecha_inicio desc limit 1;
+		       IF fecha_inicio_viejo IS NOT NULL AND fecha_fin_viejo IS NOT NULL THEN 
+                  RAISE EXCEPTION 'Un registro anterior reciente tiene la fecha fin llena, intente registrar un nuevo registro';
+			   END IF;
 
-		   IF NEW.fecha_fin >= fecha_fin_viejo THEN
-		       RAISE EXCEPTION 'ERROR: la fecha de fin no puede coincidir con la fecha fin antigua o antes';
+               select fecha_inicio, fecha_fin into fecha_inicio_viejo, fecha_fin_viejo from historico_empleado where id_empleado = NEW.id_empleado and fecha_fin IS NOT NULL order by fecha_inicio asc;
+			   IF NEW.fecha_fin <= fecha_fin_viejo THEN
+                  RAISE EXCEPTION 'la fecha fin nueva no debe de coincidir o estar antes de fechas fin anteriores recientes';
+ 			   END IF;
+
+			   IF NEW.fecha_fin <= NEW.fecha_inicio THEN 
+		          RAISE EXCEPTION 'ERROR: la fecha de fin no puede coincidir con la fecha de inicio o antes';
+		       END IF;
+			   
 		   END IF;
+	
 	   END IF;
-	END IF;
 
 	RETURN NEW;
 END;
 $$
 LANGUAGE plpgsql;
+
 
 CREATE TRIGGER validar_fecha_empleados
 BEFORE INSERT OR UPDATE ON historico_empleado
