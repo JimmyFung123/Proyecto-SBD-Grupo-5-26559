@@ -879,3 +879,34 @@ CREATE OR REPLACE TRIGGER validar_fechas_tipo_tickets
 BEFORE INSERT OR UPDATE ON tipo_tickets
 for each row
 EXECUTE FUNCTION verificar_fechas_tipo_tickets()
+
+
+CREATE OR REPLACE FUNCTION validar_artista()
+RETURNS TRIGGER AS
+$$
+BEGIN
+	IF new.p_nombre IS NULL AND new.s_nombre IS NULL AND new.p_apellido IS NULL AND new.s_apellido IS NULL AND new.apodo IS NULL AND new.nacimiento IS NULL AND new.deceso IS NULL AND new.id_lugar IS NULL THEN
+		RAISE EXCEPTION 'ERROR: al menos un campo debe estar lleno';
+	END IF;
+	IF new.p_nombre IS NULL AND new.s_nombre IS NULL AND new.p_apellido IS NULL AND new.s_apellido IS NULL AND new.apodo IS NULL AND new.nacimiento IS NULL AND new.deceso IS NULL AND new.id_lugar IS NOT NULL THEN
+		RAISE EXCEPTION 'ERROR: al menos un campo ademas del lugar debe estar lleno';
+	END IF;
+	IF new.p_nombre IS NULL AND new.s_nombre IS NULL AND new.p_apellido IS NULL AND new.s_apellido IS NULL AND new.apodo IS NULL THEN
+		RAISE EXCEPTION 'ERROR: Debe conocerse algun nombre, apellido o apodo del artista para registrarlo';
+	END IF;
+	IF new.p_nombre IS NULL AND new.s_nombre IS NOT NULL THEN
+		RAISE EXCEPTION 'ERROR: Si se conoce el segundo nombre del artista, debe conocerse el primero para registrarlo';
+	END IF;
+	IF new.p_apellido IS NULL AND new.s_apellido IS NOT NULL THEN
+		RAISE EXCEPTION 'ERROR: Si se conoce el segundo apellido del artista, debe conocerse el primero para registrarlo';
+	END IF;
+
+	RETURN NEW;
+END;
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE TRIGGER control_artista
+BEFORE INSERT ON artistas
+FOR EACH ROW
+EXECUTE FUNCTION validar_artista();
