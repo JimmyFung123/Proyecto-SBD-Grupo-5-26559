@@ -640,29 +640,46 @@ BEGIN
       RAISE EXCEPTION 'ERROR: si apenas estas registrando una obra al museo, la fecha de salida debe de estar vacio';
    ELSE
    BEGIN
-   select fecha_adquisicion,fecha_fin into fecha_llegada, fecha_salida from historico_obras_mov where id_obra = NEW.id_obra;
+   select fecha_adquisicion,fecha_fin into fecha_llegada, fecha_salida from historico_obras_mov where id_obra = NEW.id_obra ORDER BY fecha_adquisicion ASC;
       IF TG_OP = 'INSERT' THEN
-	      IF fecha_salida IS NULL THEN 
-	          RAISE EXCEPTION 'ERROR: la fecha fin no esta llena, la obra sigue en el museo y no puedes registrarlo de nuevo hasta que se haya ido del museo';
-	      END IF;
+	      IF (NEW.fecha_adquisicion <= fecha_llegada) THEN --valida todas las fechas
+		        RAISE EXCEPTION 'ERROR: la fecha llegada nueva que desea ingresar esta por detras de una de las fechas llegadas antiguas';
+		  ELSE
+		        select fecha_adquisicion, fecha_fin into fecha_llegada, fecha_salida from historico_obras_mov where id_obra = NEW.id_obra and fecha_fin IS NULL order by fecha_adquisicion desc limit 1; --busca el ultimo registro para saber si esta null fecha fin
 
-          IF NEW.fecha_adquisicion >= fecha_llegada THEN 
-	          RAISE EXCEPTION 'ERROR: la fecha de inicio de un nuevo registro de obra no puede coincidir o ser antes que con el viejo';
-	      END IF;
+				IF fecha_llegada IS NOT NULL AND fecha_salida IS NULL THEN --Si detecta que llegada es not null y salida null, el registro aun no ha sido cerrado
+			        RAISE EXCEPTION 'ERROR: el registro antiguo más reciente aun no ha sido cerrado';
+				END IF;
 
-		  IF NEW.fecha_adqusicion >= fecha_salida THEN
-		      RAISE EXCEPTION 'ERROR: la fecha de inicio no puede coincidir con una fecha de salida debido a que una obra no regresa al museo en el mismo dia';
+				select fecha_adquisicion, fecha_fin into fecha_llegada, fecha_salida from historico_obras_mov where id_obra = NEW.id_obra and fecha_fin IS NOT NULL order by fecha_adquisicion desc limit 1; --BUSCA EL REGISTRO mas reciente que esta cerrado 
+
+				IF NEW.fecha_adquisicion <= fecha_salida THEN -- evalua si la fecha reciente es antes o igual que la fecha salida mas reciente
+                    RAISE EXCEPTION 'ERROR: la fecha nueva de adquisicion es antes o igual que la antigua fecha de salida del registro mas reciente';
+				END IF;
+
 		  END IF;
+		  
 	  END IF;
-	  
 	  IF TG_OP = 'UPDATE' THEN 
-	      IF NEW.fecha_adquisicion <= NEW.fecha_fin THEN 
-	          RAISE EXCEPTION 'ERROR: la fecha de inicio no puede coincidir con la fecha de salida o ser menor';
-          END IF;
+	      IF (NEW.fecha_fin <= fecha_llegada) THEN
+              RAISE EXCEPTION 'ERROR: la fecha fin nueva que desea ingresar esta por detras de una de las fechas fin antiguas';
+	      ELSE 
+              select fecha_adquisicion, fecha_fin into fecha_llegada, fecha_salida from historico_obras_mov where id_obra = NEW.id_obra order by fecha_adquisicion desc limit 1; 
 
-		  IF NEW.fecha_fin >= fecha_salida THEN 
-	          RAISE EXCEPTION 'ERROR: la fecha de fin de un nuevo registro de obra no puede coincidir con el viejo';
-          END IF;
+			  IF fecha_salida IS NOT NULL THEN 
+				RAISE EXCEPTION 'ERROR: La fecha salida mas reciente esta cerrada, intente ingresar un nuevo registro';
+			  END IF;
+
+			  select fecha_adquisicion, fecha_fin into fecha_llegada, fecha_salida from historico_obras_mov where id_obra = NEW.id_obra and fecha_fin IS not NULL order by fecha_adquisicion desc;
+
+			  IF NEW.fecha_fin <= fecha_salida THEN 
+                RAISE EXCEPTION 'ERROR: la fecha fin nueva coincide o es antes con la fecha salida antigua mas reciente';
+			  END IF;
+
+			  IF NEW.fecha_fin = NEW.fecha_adquisicion THEN 
+                RAISE EXCEPTION 'ERROR: la fecha fin nueva no debe de coincidir con la fecha adquisicion del mismo registro';
+			  END IF;
+		  END IF;
 		  
 	  END IF;
       
