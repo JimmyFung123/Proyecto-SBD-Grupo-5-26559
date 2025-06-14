@@ -863,7 +863,7 @@ INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(4,'05
 --HISTORICO_CIERRE
 --MUSEO DE BELLAS ARTES
 INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio,fecha_fin) VALUES (1,52,22,'05-06-2025',NULL);
-INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio,fecha_fin) VALUES (1,52,22,'03-06-2025','10-07-2025');
+INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio,fecha_fin) VALUES (1,52,23,'03-06-2025','10-07-2025');
 --MUSEO DE ARTE MODERNO
 INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio,fecha_fin) VALUES (2,73,46,'01-05-2025','04-05-2025');
 INSERT INTO HISTORICO_CIERRE (id_museo,id_estructura_fisica,id_sala,fecha_inicio,fecha_fin) VALUES (2,71,47,'04-06-2025',NULL);

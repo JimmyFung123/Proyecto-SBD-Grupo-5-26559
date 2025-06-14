@@ -653,7 +653,7 @@ BEGIN
                     RAISE EXCEPTION 'ERROR: la fecha nueva de adquisicion es antes o igual que la antigua fecha de salida del registro mas reciente';
 				END IF;
 
-				IF NEW.fecha_adquisicion <= NEW.fecha_fin THEN 
+				IF NEW.fecha_adquisicion >= NEW.fecha_fin THEN 
                     RAISE EXCEPTION 'ERROR: la fecha inicio y fin no deben de coincidir o la fecha fin no debe de estar antes que la de inicio';
 				END IF;
 
@@ -690,7 +690,7 @@ $$
 LANGUAGE plpgsql;
 
 
-CREATE TRIGGER verificar_fechas_historico_obras
+CREATE OR REPLACE TRIGGER verificar_fechas_historico_obras
 before INSERT OR UPDATE on historico_obras_mov
 for each row 
 execute function validarFechaNuevaHistoricoObras();
@@ -699,9 +699,10 @@ CREATE OR REPLACE FUNCTION validar_fechas_mantenimiento()
 RETURNS TRIGGER AS
 $$
 BEGIN
-	IF NEW.fecha_fin IS NOT NULL AND (NEW.fecha_fin > NEW.fecha_inicio) THEN
-		RAISE EXCEPTION 'ERROR: la fecha de fin no puede ser mayor que la fecha de inicio';
+	IF NEW.fecha_fin IS NOT NULL AND (NEW.fecha_fin < NEW.fecha_inicio) THEN
+		RAISE EXCEPTION 'ERROR: la fecha de fin no puede ser menor que la fecha de inicio';
 	END IF;
+	return new;
 END;
 $$
 LANGUAGE plpgsql;
@@ -815,8 +816,8 @@ $$
 DECLARE 
 fecha_final_mayor DATE;
 BEGIN
-	IF NEW.fecha_fin IS NOT NULL AND NEW.fecha_fin > NEW.fecha_inicio THEN
-		RAISE EXCEPTION 'ERROR: la fecha de fin no puede ser mayor que la fecha de inicio';
+	IF NEW.fecha_fin IS NOT NULL AND NEW.fecha_fin <= NEW.fecha_inicio THEN
+    	RAISE EXCEPTION 'ERROR: la fecha de fin no puede ser menor o igual que la fecha de inicio';
 	END IF;
 	IF EXISTS ( SELECT * FROM historico_cierre WHERE id_museo = NEW.id_museo AND id_estructura_fisica = NEW.id_estructura_fisica AND id_sala = NEW.id_sala AND fecha_fin IS NULL
     ) THEN
@@ -905,7 +906,7 @@ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER validar_fechas_tipo_tickets
 BEFORE INSERT OR UPDATE ON tipo_tickets
 for each row
-EXECUTE FUNCTION verificar_fechas_tipo_tickets()
+EXECUTE FUNCTION verificar_fechas_tipo_tickets();
 
 
 CREATE OR REPLACE FUNCTION validar_artista()
@@ -942,15 +943,15 @@ EXECUTE FUNCTION validar_artista();
 
 CREATE OR REPLACE FUNCTION BUSCAR_OBRAS_POR_MUSEO(idMuseo NUMERIC(1,0))
 RETURNS TABLE(
-	id_museo NUMERIC(1,0),
-    nombre varchar,
+	Museo varchar,
+    Obra varchar,
     tipo varchar,
     tipo_llegada varchar,
     fecha_adquisicion DATE
 ) AS
 $$
 BEGIN
-	RETURN QUERY Select hist.id_museo1, o.nombre, o.tipo,hist.tipo_llegada, hist.fecha_adquisicion from obras o, historico_obras_mov hist where hist.id_museo1=idMuseo and o.id=hist.id_obra;
+	RETURN QUERY Select mus.nombre Museo, o.nombre Obra, o.tipo,hist.tipo_llegada, hist.fecha_adquisicion from obras o, historico_obras_mov hist, museos mus  where hist.id_museo1=idMuseo and mus.id=idMuseo and o.id=hist.id_obra and mus.id=hist.id_museo1;
 END
 $$
 LANGUAGE plpgsql;
