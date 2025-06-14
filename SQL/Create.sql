@@ -678,7 +678,7 @@ LANGUAGE plpgsql;
 CREATE TRIGGER verificar_fechas_historico_obras
 before INSERT OR UPDATE on historico_obras_mov
 for each row 
-execute function validarFechaNuevaHistoricoObras()
+execute function validarFechaNuevaHistoricoObras();
 
 CREATE OR REPLACE FUNCTION validar_fechas_mantenimiento()
 RETURNS TRIGGER AS
@@ -844,7 +844,7 @@ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER validar_fechas_tipo_tickets
 BEFORE INSERT OR UPDATE ON tipo_tickets
 for each row
-EXECUTE FUNCTION verificar_fechas_tipo_tickets()
+EXECUTE FUNCTION verificar_fechas_tipo_tickets();
 
 
 CREATE OR REPLACE FUNCTION verificar_fechas_tipo_tickets()
