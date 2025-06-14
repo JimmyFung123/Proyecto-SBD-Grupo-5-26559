@@ -636,12 +636,8 @@ DECLARE
 fecha_llegada DATE;
 fecha_salida DATE;
 BEGIN
-   IF NEW.fecha_fin IS NOT NULL AND TG_OP = 'INSERT' THEN
-      RAISE EXCEPTION 'ERROR: si apenas estas registrando una obra al museo, la fecha de salida debe de estar vacio';
-   ELSE
-   BEGIN
-   select fecha_adquisicion,fecha_fin into fecha_llegada, fecha_salida from historico_obras_mov where id_obra = NEW.id_obra ORDER BY fecha_adquisicion ASC;
-      IF TG_OP = 'INSERT' THEN
+    select fecha_adquisicion,fecha_fin into fecha_llegada, fecha_salida from historico_obras_mov where id_obra = NEW.id_obra ORDER BY fecha_adquisicion ASC;
+    IF TG_OP = 'INSERT' THEN
 	      IF (NEW.fecha_adquisicion <= fecha_llegada) THEN --valida todas las fechas
 		        RAISE EXCEPTION 'ERROR: la fecha llegada nueva que desea ingresar esta por detras de una de las fechas llegadas antiguas';
 		  ELSE
@@ -659,8 +655,8 @@ BEGIN
 
 		  END IF;
 		  
-	  END IF;
-	  IF TG_OP = 'UPDATE' THEN 
+	END IF;
+	IF TG_OP = 'UPDATE' THEN 
 	      IF (NEW.fecha_fin <= fecha_llegada) THEN
               RAISE EXCEPTION 'ERROR: la fecha fin nueva que desea ingresar esta por detras de una de las fechas fin antiguas';
 	      ELSE 
@@ -681,10 +677,7 @@ BEGIN
 			  END IF;
 		  END IF;
 		  
-	  END IF;
-      
-   END;
-   END IF;
+	END IF;
 
    RETURN NEW;
    
