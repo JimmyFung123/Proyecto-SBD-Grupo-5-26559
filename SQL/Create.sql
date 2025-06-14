@@ -1007,3 +1007,21 @@ BEGIN
 END
 $$
 LANGUAGE plpgsql;
+
+
+CREATE OR REPLACE FUNCTION buscar_por_zona (idMuseo NUMERIC(4,0),idZona NUMERIC(4,0))
+RETURNS TABLE (
+    museo varchar,
+	zona varchar,
+	obra varchar,
+	tipo varchar,
+	fecha_adquirido text
+) AS
+$$
+BEGIN
+    RETURN QUERY select m.nombre, e.nombre, o.nombre, o.tipo, TO_CHAR(h.fecha_adquisicion,'DD-MM-YYYY')
+	from museos m, estructura_fisica e, obras o, historico_obras_mov h
+	where m.id = idMuseo and m.id = h.id_museo1 and e.id = idZona and e.tipo <> 'EDIFICIO' and e.id = h.id_estructura_fis and o.id = h.id_obra;
+END;
+$$
+LANGUAGE plpgsql;
