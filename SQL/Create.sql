@@ -955,3 +955,18 @@ BEGIN
 END
 $$
 LANGUAGE plpgsql;
+
+
+CREATE OR REPLACE FUNCTION BUSCAR_OBRAS_POR_ARTISTA(idArtista numeric(4,0))
+RETURNS TABLE(
+	Obra varchar,
+    Artista text,
+    fecha_elaboracion TEXT,
+    tipo varchar
+) AS
+$$
+BEGIN
+	RETURN QUERY Select o.nombre Obra, COALESCE(a.p_nombre,'')||' ' || COALESCE(a.s_nombre,'') ||' ' ||  COALESCE(a.p_apellido,'')||' ' || COALESCE(a.s_apellido,'') Artista, TO_CHAR(o.fecha_elaboracion, 'YYYY'), o.tipo from obras o, artistas a, art_ob ao  where ao.id_artista=idArtista and a.id=ao.id_artista and o.id=ao.id_obra;
+END
+$$
+LANGUAGE plpgsql;
