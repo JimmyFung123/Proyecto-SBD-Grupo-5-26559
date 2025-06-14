@@ -970,3 +970,21 @@ BEGIN
 END
 $$
 LANGUAGE plpgsql;
+
+
+CREATE OR REPLACE FUNCTION BUSCAR_OBRAS_POR_EMPLEADO(idEmpleado NUMERIC(4,0))
+RETURNS TABLE(
+	Museo varchar,
+	Empleado text,
+    doc_identidad  varchar,
+    nombre varchar,
+    tipo varchar,
+	cargo varchar) AS
+$$
+BEGIN
+	RETURN QUERY Select mus.nombre Museo, COALESCE(emp.primer_nombre,'')||' ' || COALESCE(emp.segundo_nombre,'') ||' ' ||  COALESCE(emp.primer_apellido,'')||' ' || COALESCE(emp.segundo_apellido,'') Empleado, emp.doc_identidad , o.nombre, o.tipo, hist_emp.cargo 
+	from obras o, empleado_profesional emp , historico_empleado hist_emp, historico_obras_mov hist_ob, museos mus 
+	where  emp.id=idEmpleado and emp.id=hist_emp.id_empleado and o.id=hist_ob.id_obra and emp.id=hist_ob.id_emp_pro and mus.id=hist_ob.id_museo1;
+END
+$$
+LANGUAGE plpgsql;
