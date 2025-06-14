@@ -195,6 +195,11 @@ async function registrarArtista() {
         campos.ciudad = null;
     }
 
+    if((fechaNacimiento !== "" || fechaFallecimiento !== "" || pais !== "" ) && (p_nombre ==="" && p_apellido ==="" && apodo ==="") ){
+        alert("Debe agregar un primer nombre o primer apellido o apodo para agregar el artista.");
+        return;
+    }
+
     try{
         const peticion = await fetch('http://localhost:4000/enviarArtista',{
             method: 'POST',
