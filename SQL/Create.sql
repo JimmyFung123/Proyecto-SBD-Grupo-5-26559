@@ -1055,3 +1055,62 @@ CREATE OR REPLACE TRIGGER control_tickets
 BEFORE INSERT ON tickets
 for each row
 EXECUTE FUNCTION verificar_tickets();
+
+CREATE OR REPLACE FUNCTION calcular_volumen_visitas(idMuseo NUMERIC(1,0))
+RETURNS NUMERIC(8) AS
+$$
+DECLARE
+	volumen NUMERIC(8);
+	volumen_eventos NUMERIC(5);
+BEGIN
+	SELECT COUNT(*) INTO volumen
+	FROM tickets 
+	WHERE id_museo = idMuseo AND fecha_hora_emision >= (CURRENT_DATE - INTERVAL '1 year');
+	SELECT SUM(cantidad_visitantes)
+	FROM eventos INTO volumen_eventos
+	WHERE id_museo = id_museo AND fecha_inicio >= (CURRENT_DATE - INTERVAL '1 year');
+	volumen := volumen + volumen_eventos;
+	RETURN volumen;
+END;
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION calcular_promedio_empleados(idMuseo NUMERIC(1))
+RETURNS NUMERIC(1) AS
+$$
+DECLARE
+	promedio numeric(5,2);
+BEGIN
+	SELECT AVG(EXTRACT(YEAR FROM AGE(CURRENT_DATE,fecha_inicio))) INTO promedio
+	FROM historico_empleado
+	WHERE id_museo = idMuseo AND fecha_fin IS NULL;
+	IF promedio >= 10 THEN
+		RETURN 1;
+	END IF;
+	IF promedio < 10 AND promedio >= 5 THEN
+		RETURN 2;
+	END IF;
+	IF promedio < 5 THEN
+		RETURN 3;
+	END IF;
+	RETURN 0;
+END;
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION calcular_ranking_museos()
+RETURNS TABLE(
+	museo varchar,
+	promedio_empleados numeric(1),
+	volumen_visitas numeric(8)
+) AS
+$$
+BEGIN
+	RETURN QUERY
+	SELECT m.nombre, calcular_promedio_empleados(m.id) AS promedio_empleados, calcular_volumen_visitas(m.id) AS volumen_visitas
+	FROM museos m
+	GROUP BY m.id
+	ORDER BY promedio_empleados ASC, volumen_visitas DESC;
+END;
+$$
+LANGUAGE plpgsql;
