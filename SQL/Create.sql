@@ -1068,7 +1068,7 @@ BEGIN
 	WHERE id_museo = idMuseo AND fecha_hora_emision >= (CURRENT_DATE - INTERVAL '1 year');
 	SELECT SUM(cantidad_visitantes)
 	FROM eventos INTO volumen_eventos
-	WHERE id_museo = id_museo AND fecha_inicio >= (CURRENT_DATE - INTERVAL '1 year');
+	WHERE id_museo = idMuseo AND fecha_inicio >= (CURRENT_DATE - INTERVAL '1 year');
 	volumen := volumen + volumen_eventos;
 	RETURN volumen;
 END;
