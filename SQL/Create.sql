@@ -1098,7 +1098,7 @@ END;
 $$
 LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION calcular_ranking_museos()
+CREATE OR REPLACE FUNCTION calcular_ranking_mundial()
 RETURNS TABLE(
 	museo varchar,
 	promedio_empleados numeric(1),
@@ -1109,6 +1109,27 @@ BEGIN
 	RETURN QUERY
 	SELECT m.nombre, calcular_promedio_empleados(m.id) AS promedio_empleados, calcular_volumen_visitas(m.id) AS volumen_visitas
 	FROM museos m
+	GROUP BY m.id
+	ORDER BY promedio_empleados ASC, volumen_visitas DESC;
+END;
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION calcular_ranking_nacional(idPais numeric(4,0))
+RETURNS TABLE(
+	museo varchar,
+	promedio_empleados numeric(1),
+	volumen_visitas numeric(8)
+) AS
+$$
+BEGIN
+	IF NOT EXISTS (SELECT 1 FROM lugar_geografico WHERE id = idPais AND tipo = 'P') THEN
+    	RAISE EXCEPTION 'ERROR: El idPais debe ser un país válido';
+	END IF;
+	RETURN QUERY
+	SELECT m.nombre, calcular_promedio_empleados(m.id) AS promedio_empleados, calcular_volumen_visitas(m.id) AS volumen_visitas
+	FROM museos m
+	WHERE m.id_lugar IN (SELECT id FROM lugar_geografico WHERE id_padre IN (SELECT id FROM lugar_geografico WHERE id_padre = idPais))
 	GROUP BY m.id
 	ORDER BY promedio_empleados ASC, volumen_visitas DESC;
 END;
