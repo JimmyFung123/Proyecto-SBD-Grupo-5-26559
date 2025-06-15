@@ -1025,3 +1025,33 @@ BEGIN
 END;
 $$
 LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION verificar_tickets()
+RETURNS TRIGGER AS
+$$
+DECLARE
+tipo_nuevo VARCHAR;
+precio_nuevo VARCHAR;
+fecha_vigente DATE;
+BEGIN
+	select tipo into tipo_nuevo from tipo_tickets where id_museo=new.id_museo AND tipo=new.tipo AND (fecha_fin IS NULL OR fecha_fin>CURRENT_DATE);
+	if tipo_nuevo IS NULL THEN
+		RAISE EXCEPTION 'ERROR: el ticket debe pertenecer a algun tipo de ticket registrado y vigente';
+	END IF;
+	select precio_dolares into precio_nuevo from tipo_tickets where id_museo=new.id_museo AND tipo=new.tipo AND (fecha_fin IS NULL OR fecha_fin>CURRENT_DATE) AND precio_dolares=new.monto_dolares;
+	IF precio_nuevo IS NULL THEN
+		RAISE EXCEPTION 'ERROR: el precio del ticket debe pertenecer a algun tipo de ticket ya registrado';
+	END IF;
+	select fecha_inicio into fecha_vigente from tipo_tickets where id_museo=new.id_museo AND tipo=new.tipo AND (fecha_fin IS NULL OR fecha_fin>CURRENT_DATE);
+	IF NEW.fecha_hora_emision < fecha_vigente THEN
+		RAISE EXCEPTION 'ERROR: la fecha de emision del ticket no puede ser menor a la fecha de vigencia del tipo de ticket actual';
+	end if;
+	RETURN NEW;
+END;
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE TRIGGER control_tickets
+BEFORE INSERT ON tickets
+for each row
+EXECUTE FUNCTION verificar_tickets();
