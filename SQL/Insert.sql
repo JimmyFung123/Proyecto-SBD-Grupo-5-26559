@@ -348,31 +348,46 @@ INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id
 -- ESTRUCTURA FISICA
 
 -- MUSEO NACIONAL DART DE CATALUNYA (8), EDIFICIO PRINCIPAL(83)
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DESCRIPCION,DIRECCION) VALUES(8,'PALACIO NACIONAL','EDIFICIO',NULL,'PARQUE DE MONTJUIC,PALAU NACIONAL,08038');
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA) VALUES (8,'PLANTA BAJA','PISO',8,83);
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA) VALUES (8,'PISO 1','PISO',8,83);
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DESCRIPCION,DIRECCION) VALUES(8,'PALACIO NACIONAL','EDIFICIO',NULL,'PARQUE DE MONTJUIC,PALAU NACIONAL,08038');--83
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA) VALUES (8,'PLANTA BAJA','PISO',8,83);--84
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA) VALUES (8,'PISO 1','PISO',8,83);--85
 
 -- AREA
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(8,'BARROCO Y RENACIMIENTO','AREA',8,84);
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(8,'MEDIEVAL-GOTICO','AREA',8,84);
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(8,'MEDIEVAL-ROMANICO','AREA',8,84);
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(8,'ARTE MODERNO','AREA',8,183);
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(8,'NUMISTICA','AREA',8,183);
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DESCRIPCION,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(8,'BARROCO Y RENACIMIENTO','AREA','OBRAS DE ARTE DEL BARROCO Y RENACIMIENTO',8,84);
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DESCRIPCION,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(8,'MEDIEVAL-GOTICO','AREA','OBRAS DE ARTE MEDIEVAL Y GOTICO',8,84);
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DESCRIPCION,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(8,'MEDIEVAL-ROMANICO','AREA','OBRAS DE ARTE MEDIEVAL Y ROMANTICO',8,84);
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DESCRIPCION,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(8,'ARTE MODERNO','AREA', 'OBRAS DE ARTE MODERNO',8,85);
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DESCRIPCION,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(8,'NUMISTICA','AREA','OBRAS EN LA ZONA DE LA NUMISTICA',8,85);
 -- MUSEO NACIONAL DE ARTE ROMANO (7), EDIFICIO PRINCIPAL(85)
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DIRECCION)VALUES(7,'EDIFICIO PRINCIPAL','EDIFICIO','CALLE JOSE RAMON MELIDA,S/N.06800 MÉRIDA(BADAJOZ)');
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES (7,'PLANTA BAJA','PISO',7,85);
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,'PISO 1','PISO',7,85);
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,ID,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,91,'PISO 2','PISO',7,85);
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,ID,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,92,'CRIPTA','PISO',7,85);
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DIRECCION)VALUES(7,'EDIFICIO PRINCIPAL','EDIFICIO','CALLE JOSE RAMON MELIDA,S/N.06800 MÉRIDA(BADAJOZ)');--91
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES (7,'PLANTA BAJA','PISO',7,91);--92
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,'PISO 1','PISO',7,91);--93
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,'PISO 2','PISO',7,91);--94
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,'CRIPTA','PISO',7,91);--95
 
 -- AREAS
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,'PRODUCCIONES ARTISTICAS','AREA',7,87);
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,'EDIFICIOS DE ESPECTACULOS PUBLICOS','AREA',7,86);
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,ID,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,93,'LAS RELIGIONES','AREA',7,86);
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,ID,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,94,'RITOS FUNERARIOS','AREA',7,86);
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,ID,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,95,'LA CASA ROMANA','AREA',7,86);
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,ID,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,96,'EL FORO','AREA',7,86);
-INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,ID,NOMBRE,TIPO,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,97,'LA SOCIEDAD','AREA',7,91);
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DESCRIPCION,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,'PRODUCCIONES ARTISTICAS','AREA','AREA DE PRODUCCIONES ARTISTICAS',7,93);
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DESCRIPCION,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,'EDIFICIOS DE ESPECTACULOS PUBLICOS','AREA','ZONA DE ESPECTACULOS PUBLICOS',7,92);
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DESCRIPCION,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,'LAS RELIGIONES','AREA','OBRAS DE ARTE RELIGIOSAS',7,92);
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DESCRIPCION,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,'RITOS FUNERARIOS','AREA','OBRAS RELACIONADAS A RITOS FUNERARIOS',7,92);
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DESCRIPCION,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,'LA CASA ROMANA','AREA','ARTE DE LA CASA ROMANA',7,92);
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DESCRIPCION,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,'EL FORO','AREA','ARTE DEL AREA DEL FORO',7,92);
+INSERT INTO ESTRUCTURA_FISICA(ID_MUSEO,NOMBRE,TIPO,DESCRIPCION,ID_PADRE_MUSEO,ID_PADRE_ESTRUCTURA)VALUES(7,'LA SOCIEDAD','AREA','ARTE DEL AREA DE LA SOCIEDAD',7,92);
+
+--AREAS DEL KUNST
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES (3,'ÁREA DE ARTE DECORATIVO','AREA','AREA DE OBRAS DECORATIVAS',3,2);--103
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES (3,'ÁREA DE GRABADOS','AREA','AREA DE ESTAMPAS Y GRABADOS (S. XV-XX)',3,4);--104
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES (3,'ÁREA DE FOTOGRAFIA','AREA','AREA DE FOTOGRAFÍA HISTÓRICA (DESDE 1840)',3,4);--105
+
+--AREAS DEL STADEL
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES (4,'ÁREA DE ARTE CONCEPTUAL','AREA','AREA DE OBRAS VANGUARDIAS: BEUYS, JOSEPH KOSUTH',4,9);--106
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES (4,'ÁREA DE ARTE SURREALISTA','AREA','AREA DE OBRAS VANGUARDIAS: DALÍ, MAX ERNST',4,11);--107
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES (4,'ÁREA DE ARTE EXPRESIONISMO ABSTRACTO','AREA','AREA DE OBRAS VANGUARDIAS: POLLOCK, DE KOONING',4,11);--108
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES (4,'ÁREA DE PINTURA ITALIANA','AREA','AREA DE OBRAS DEL RENACIMIENTO ITALIANO',4,10);--colección 13 --109
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES (4,'ÁREA DE BARROCO FLAMENCO','AREA','AREA DE OBRAS DEL BARROCO FLAMENCO',4,10);--colección 13 110
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES (4,'ÁREA DE GABINETE DE MANIERISMO','AREA','AREA DE MANIERISMO EUROPEO',4,10);--111
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES (4,'ÁREA DE ARTE ALEMÁN SIGLO XIX','AREA','AREA DE PINTURA Y ESCULTURA REALISTA Y ROMÁNTICA',4,11);--colección 21 112
+INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura) VALUES (4,'ÁREA DE ARTE NEOCLASICISMO ALEMÁN','AREA','AREA DE OBRAS DE MENGES, SCHILLER Y GOETHE',4,11); --colección 22 113
 
 --artistas
 INSERT INTO ARTISTAS(P_NOMBRE,P_APELLIDO,NACIMIENTO,DECESO,ID_LUGAR)VALUES('ANDREA','VACCARO','1604-01-01','1670-01-01',16);
@@ -641,34 +656,34 @@ INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUE
 INSERT INTO sala_exp (id_museo, id_estructura_fisica, nombre, descripcion) VALUES (2, 82, 'SALA DE EXPOSICIONES INTIMAS', 'SALA DE EXPOSICIONES TEMPORALES DE PÚBLICO REDUCIDO Y ACCESO EXCLUSIVO.');--56
 
 --kunstpalast
-INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,2,'SALA DE ARTE DECORATIVO','VIDRIO, CERÁMICA Y ARTES APLICADAS (1700-1900)');--57
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,103,'SALA DE ARTE DECORATIVO','VIDRIO, CERÁMICA Y ARTES APLICADAS (1700-1900)');--57
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,5,'SALA DE PINTURA FLAMENCA','MAESTROS FLAMENCOS SIGLOS XVI-XVII');--58
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,5,'SALA DE PINTURA BARROCA','MAESTROS DEL BARROCO SIGLOS XVI-XVIII');--59
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,6,'SALA DE EXPRESIONISMO','ARTISTAS DEL JUNGE RHINE Y BLUE REITER Y EXPRESIONISMO');--60
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,6,'SALA BAUHAUS','VANGUARDIAS: KANDINSKY, KLEE');--61
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,6,'SALA DADAÍSMO','VANGUARDIAS: HANNAH HÖCH, MAX ERNST');--62
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,6,'SALA NUEVA OBJETIVIDAD','VANGUARDIAS: OTTO DIX, GROSZ');--63
-INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,4,'GABINETE DE GRABADOS','ESTAMPAS Y GRABADOS (S. XV-XX)');--64
-INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,4,'SALA DE FOTOGRAFÍA','FOTOGRAFÍA HISTÓRICA (DESDE 1840)');--65
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,104,'GABINETE DE GRABADOS','ESTAMPAS Y GRABADOS (S. XV-XX)');--64
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,105,'SALA DE FOTOGRAFÍA','FOTOGRAFÍA HISTÓRICA (DESDE 1840)');--65
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(3,7,'SALA DE ESCULTURAS Y EVENTOS TEMPORALES','ESCULTURAS Y EVENTOS EN EL ATRIO CENTRAL');--66
 --stadel
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,15,'SALA DE ARTE COMTEMPORANEO','ARTE CONTEMPORÁNEO (S. XX-XXI)');--67
-INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,9,'SALA DE ARTE CONCEPTUAL','VANGUARDIAS: BEUYS, JOSEPH KOSUTH');--68
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,106,'SALA DE ARTE CONCEPTUAL','VANGUARDIAS: BEUYS, JOSEPH KOSUTH');--68
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,12,'SALA DE ARTE ALEMAN RENACENTISTA','	PINTURA ALEMANA RENACENTISTA');--69
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,13,'SALA DE ARTE HOLANDES','PINTURA HOLANDESA S. XVII');--70
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,14,'SALA IMPRESIONISTA Y POSTIMPRESIONISTA','IMPRESIONISMO Y POSTIMPRESIONISMO');--71
-INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,11,'SALA DE SURREALISMO','VANGUARDIAS: DALÍ, MAX ERNST');--72
-INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,11,'SALA EXPRESIONISMO ABSTRACTO','VANGUARDIAS: POLLOCK, DE KOONING');--73
-INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,10,'SALA DE PINTURA ITALIANA','RENACIMIENTO ITALIANO');--74
-INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,10,'SALA DE BARROCO FLAMENCO','BARROCO FLAMENCO');--75
-INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,10,'GABINETE DE MANIERISMO','MANIERISMO EUROPEO');--76
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,107,'SALA DE SURREALISMO','VANGUARDIAS: DALÍ, MAX ERNST');--72
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,108,'SALA EXPRESIONISMO ABSTRACTO','VANGUARDIAS: POLLOCK, DE KOONING');--73
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,109,'SALA DE PINTURA ITALIANA','RENACIMIENTO ITALIANO');--74
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,110,'SALA DE BARROCO FLAMENCO','BARROCO FLAMENCO');--75
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,111,'GABINETE DE MANIERISMO','MANIERISMO EUROPEO');--76
 INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,16,'JARDIN CON ESCULTURAS','ESCULTURAS MODERNAS');--77
-INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,11,'SALA DE ARTE ALEMÁN SIGLO XIX','PINTURA Y ESCULTURA REALISTA Y ROMÁNTICA');--78
-INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,11,'SALA DE NEOCLASICISMO ALEMÁN','OBRAS DE MENGES, SCHILLER Y GOETHE');--79
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,112,'SALA DE ARTE ALEMÁN SIGLO XIX','PINTURA Y ESCULTURA REALISTA Y ROMÁNTICA');--78
+INSERT INTO sala_exp(id_museo,id_estructura_fisica,nombre,descripcion) VALUES(4,113,'SALA DE NEOCLASICISMO ALEMÁN','OBRAS DE MENGES, SCHILLER Y GOETHE');--79
 -- MUSEO ROMANO
-INSERT INTO SALA_EXP(ID_MUSEO,ID_ESTRUCTURA_FISICA,NOMBRE,DESCRIPCION)VALUES(7,89,'SALA 6','PRODUCCIONES ARTESANALES');
-INSERT INTO SALA_EXP(ID_MUSEO,ID_ESTRUCTURA_FISICA,NOMBRE,DESCRIPCION)VALUES(7,89,'SALA 7','PRODUCCIONES ARTESANALES');
-INSERT INTO SALA_EXP(ID_MUSEO,ID_ESTRUCTURA_FISICA,NOMBRE,DESCRIPCION)VALUES(7,90,'SALA 2','EDIFICIOS DE ESPECTACULOS PUBLICOS');
+INSERT INTO SALA_EXP(ID_MUSEO,ID_ESTRUCTURA_FISICA,NOMBRE,DESCRIPCION)VALUES(8,89,'SALA 6','PRODUCCIONES ARTESANALES');
+INSERT INTO SALA_EXP(ID_MUSEO,ID_ESTRUCTURA_FISICA,NOMBRE,DESCRIPCION)VALUES(8,89,'SALA 7','PRODUCCIONES ARTESANALES');
+INSERT INTO SALA_EXP(ID_MUSEO,ID_ESTRUCTURA_FISICA,NOMBRE,DESCRIPCION)VALUES(8,90,'SALA 2','EDIFICIOS DE ESPECTACULOS PUBLICOS');
 -- MUSEO CATALUNYA
 INSERT INTO SALA_EXP(ID_MUSEO,ID_ESTRUCTURA_FISICA,NOMBRE,DESCRIPCION)VALUES(8,88,'SALA 31','RENACIMIENTO Y BARROCO');
 INSERT INTO SALA_EXP(ID_MUSEO,ID_ESTRUCTURA_FISICA,NOMBRE,DESCRIPCION)VALUES(8,88,'SALA 38','RENACIMIENTO Y BARROCO');
@@ -686,9 +701,9 @@ INSERT INTO eventos(id_museo,fecha_inicio,fecha_fin,nombre,tipo,descripcion,cost
 --kunstpalast
 INSERT INTO eventos(id_museo,fecha_inicio,fecha_fin,nombre,tipo,descripcion,costo_dolares,cantidad_visitantes)VALUES(4,'06-06-2025','06-07-2025','GERMAN RENAISSANCE','EXPOSICION','OBRAS MAESTRAS DEL RENACIMIENTO ALEMÁN',16.00,NULL);
 --MUSEO NACIONAL DE ARTE ROMANO
-INSERT INTO eventos(id_mueseo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES(7,'15-07-2025','30-07-2025','ROMÁNICO Y MEDITERRÁNEO','EXPOSICION','EXPOSICIÓN TEMPORAL QUE EXPLORA LA INFLUENCIA DEL MEDITERRÁNEO EN EL ARTE ROMÁNICO CATALÁN', 50.00, NULL ,'UNIVERSIDAD DE BARCELONA');
+INSERT INTO eventos(id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES(7,'15-07-2025','30-07-2025','ARTE ROMÁNICO','EXPOSICION','EXPOSICIÓN TEMPORAL QUE EXPLORA LA INFLUENCIA DEL MEDITERRÁNEO EN EL ARTE ROMÁNICO CATALÁN', 50.00, NULL ,'UNIVERSIDAD DE BARCELONA');
 --Museo Nacional d'Art de Catalunya
-INSERT INTO eventos(id_mueseo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES(8,'12-04-2025','15-05-2025','GLADIADORES','EXPOSICION','MUESTRA INTERACTIVA SOBRE LA VIDA Y LOS COMBATES DE LOS GLADIADORES ROMANOS', 35.75, 18000 ,'UNIVERSIDAD DE EXTREMADURA');
+INSERT INTO eventos(id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES(8,'12-04-2025','15-05-2025','GLADIADORES','EXPOSICION','MUESTRA INTERACTIVA SOBRE LA VIDA Y LOS COMBATES DE LOS GLADIADORES ROMANOS', 35.75, 1800 ,'UNIVERSIDAD DE EXTREMADURA');
 
 
 --HISTORICO HISTORIA MUSEO
@@ -782,6 +797,7 @@ INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palab
 --STADEL
 INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,46,'ARTE DEL SIGLO XIX','PINTURA Y ESCULTURA ALEMANA (1800-1900)','SIGLOXIX',5);--21
 INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,46,'ARTE NEOCLASICA Y ROMANTICA','OBRAS NEOCLÁSICAS Y ROMÁNTICAS DEL SIGLO 1800-1900','NEOCLASICO',6);--22
+INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,46,'ARTE MODERNA','OBRAS MODERNAS','MODERNO',7);--23
 
 --col_sal
 INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (5, 2, 1, 5, 40, 1, 1);
@@ -816,11 +832,15 @@ INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estruc
 INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(3,33,11,3,7,66,1);
 --stadel
 INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,45,12,4,12,69,1);
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,45,13,4,10,74,1);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,45,13,4,109,74,1);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,45,13,4,110,75,2);
 INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,46,14,4,14,71,1);
 INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,47,15,4,15,67,1);
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,46,21,4,11,78,1);
-INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,46,22,4,11,79,1);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,46,21,4,112,78,1);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,46,22,4,113,79,1);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,46,23,4,106,68,1);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,46,23,4,107,72,2);
+INSERT INTO col_sal(id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fisica,id_sala,orden) VALUES(4,46,23,4,108,73,3);
 
 --asignacion mensual
 --museo nacional de bellas artes
@@ -954,8 +974,8 @@ INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion,tipo_llegada,destacada
 INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion,tipo_llegada,destacadas,id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin,orden_recorrido,valor_monetario) VALUES(14,'10-05-1955','DONADA','SI',1,3,32,8,3,6,60,NULL,2,1800000);--14
 INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion,tipo_llegada,destacadas,id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin,orden_recorrido,valor_monetario) VALUES(15,'22-09-1901','DONADO POR OTRO MUSEO','NO',18,3,33,11,3,7,66,NULL,NULL,750000);--15
 --STADEL
-INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion,tipo_llegada,destacadas,id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin,orden_recorrido,valor_monetario) VALUES(16,'05-11-1895','COMPRADA','SI',20,4,46,21,4,11,78,NULL,1,3200000);--16
-INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion,tipo_llegada,destacadas,id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin,orden_recorrido,valor_monetario) VALUES(17,'18-02-1810','DONADA','NO',20,4,46,22,4,11,79,NULL,NULL,1200000);--17
+INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion,tipo_llegada,destacadas,id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin,orden_recorrido,valor_monetario) VALUES(16,'05-11-1895','COMPRADA','SI',20,4,46,21,4,112,78,NULL,1,3200000);--16
+INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion,tipo_llegada,destacadas,id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin,orden_recorrido,valor_monetario) VALUES(17,'18-02-1810','DONADA','NO',20,4,46,22,4,113,79,NULL,NULL,1200000);--17
 INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion,tipo_llegada,destacadas,id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin,orden_recorrido,valor_monetario) VALUES(18,'30-07-1932','COMPRADA','NO',20,4,47,15,4,15,67,NULL,NULL,950000);--18
 
 
