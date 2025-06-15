@@ -1066,8 +1066,8 @@ BEGIN
 	SELECT COUNT(*) INTO volumen
 	FROM tickets 
 	WHERE id_museo = idMuseo AND fecha_hora_emision >= (CURRENT_DATE - INTERVAL '1 year');
-	SELECT SUM(cantidad_visitantes)
-	FROM eventos INTO volumen_eventos
+	SELECT  COALESCE(SUM(cantidad_visitantes),0) INTO volumen_eventos
+	FROM eventos 
 	WHERE id_museo = idMuseo AND fecha_inicio >= (CURRENT_DATE - INTERVAL '1 year');
 	volumen := volumen + volumen_eventos;
 	RETURN volumen;
