@@ -1,4 +1,3 @@
-
 -- lugares geograficos CORREN
 INSERT INTO lugar_geografico (nombre, tipo,continente) VALUES ('ARGENTINA','P','AM');
 INSERT INTO lugar_geografico(nombre,tipo,continente)VALUES('ALEMANIA','P','EU');
@@ -526,8 +525,8 @@ INSERT INTO estructura_org (id_museo, nombre, tipo, descripcion, id_padre_museo,
 --Kunstpalast
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion, nivel)VALUES(3,'DIRECCIÓN','DIRECCION','DIRECCIÓN GENERAL DEL MUSEO',1);--30
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(3,'CURADURÍA','DEPARTAMENTO','DEPARTAMENTO DE CURADORES Y CONTENIDO ARTÍSTICO',3,30,2);--31
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(3,'CURADURIA DE ARTE MODERNO','SECCION','SECCIÓN DE ARTE MODERNO Y CONTEMPORÁNEO',3,31,3);--32
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(3,'CURADURIA DE ARTE ANTIGUO','SECCION','SECCIÓN DE ARTE ANTIGUO Y PINTURA CLÁSICA',3,31,3);--33
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(3,'ARTE MODERNO','SECCION','SECCIÓN DE ARTE MODERNO Y CONTEMPORÁNEO',3,31,3);--32
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(3,'ARTE ANTIGUO','SECCION','SECCIÓN DE ARTE ANTIGUO Y PINTURA CLÁSICA',3,31,3);--33
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(3,'CONSERVACIÓN','DEPARTAMENTO','DEPARTAMENTO DE RESTAURACIÓN Y CONSERVACIÓN',3,30,2);--34
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(3,'TALLERES RESTAURACIÓN','SECCION','AGRUPA TALLERES TÉCNICOS',3,34,3);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(3,'LABORATORIOS','SUBDEPARTAMENTO','UNIDAD DE LABORATORIOS',3,35,3);
@@ -540,10 +539,10 @@ INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_pa
 --STADEL
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion, nivel)VALUES(4,'DIRECCIÓN','DIRECCION','DIRECCIÓN GENERAL DEL MUSEO',1);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(4,'CURADURÍA','DEPARTAMENTO','DEPARTAMENTO DE INVESTIGACIÓN Y CURADURÍA',4,43,2);--44
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(4,'CURADURIA DE PINTURA ANTIGUA','SECCION','COLECCIÓN DE PINTURA ANTIGUA (HASTA 1800)',4,44,3);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(4,'CURADURIA DE ARTE MODERNO','SECCION','COLECCIÓN DE ARTE MODERNO (1800-1945)',4,44,3);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(4,'CURADURIA DE ARTE CONTEMPORÁNEO','SECCION','COLECCIÓN DE ARTE CONTEMPORÁNEO (DESDE 1945)',4,44,3);
-INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(4,'CURADURIA DE GRÁFICA','SECCION','GABINETE DE ESTAMPAS Y DIBUJOS',4,44,3);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(4,'PINTURA ANTIGUA','SECCION','COLECCIÓN DE PINTURA ANTIGUA (HASTA 1800)',4,44,3);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(4,'ARTE MODERNO','SECCION','COLECCIÓN DE ARTE MODERNO (1800-1945)',4,44,3);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(4,'ARTE CONTEMPORÁNEO','SECCION','COLECCIÓN DE ARTE CONTEMPORÁNEO (DESDE 1945)',4,44,3);
+INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(4,'GRÁFICA','SECCION','GABINETE DE ESTAMPAS Y DIBUJOS',4,44,3);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(4,'CONSERVACIÓN','DEPARTAMENTO','LABORATORIOS DE CONSERVACIÓN Y RESTAURACIÓN',4,43,2);--restauracion
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(4,'EDUCACIÓN','DEPARTAMENTO','DEPARTAMENTO DE EDUCACIÓN Y PROGRAMAS PÚBLICOS',4,43,2);
 INSERT INTO estructura_org(id_museo,nombre,tipo,descripcion,id_padre_museo,id_padre_estructura, nivel)VALUES(4,'BIBLIOTECA','DEPARTAMENTO','BIBLIOTECA ESPECIALIZADA EN HISTORIA DEL ARTE',4,43,2);
@@ -821,6 +820,14 @@ INSERT INTO colecciones (id_museo, id_estructura_org, nombre, descripcion, palab
 INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,46,'ARTE DEL SIGLO XIX','PINTURA Y ESCULTURA ALEMANA (1800-1900)','SIGLOXIX',5);--21
 INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,46,'ARTE NEOCLASICA Y ROMANTICA','OBRAS NEOCLÁSICAS Y ROMÁNTICAS DEL SIGLO 1800-1900','NEOCLASICO',6);--22
 INSERT INTO colecciones(id_museo,id_estructura_org,nombre,descripcion,palabra_clave,orden_recorrido) VALUES(4,46,'ARTE MODERNA','OBRAS MODERNAS','MODERNO',7);--23
+--MUSEO NACIONAL D'ART DE CATALUNYA
+INSERT INTO COLECCIONES(ID_MUSEO,ID_ESTRUCTURA_ORG,NOMBRE,DESCRIPCION,PALABRA_CLAVE,ORDEN_RECORRIDO) VALUES (8,80,'EXPLORANDO EL ORO','ESTUDIO DE LOS MATERIALES PARA RESTAURACION DE OBRAS','RESTAURACION',1);
+INSERT INTO COLECCIONES(ID_MUSEO,ID_ESTRUCTURA_ORG,NOMBRE,DESCRIPCION,PALABRA_CLAVE,ORDEN_RECORRIDO) VALUES (8,80,'MAJESTAD BATLLÓ','ESTUDIO DEL POLICROMADO DE LA MAJESTAD BATLLÓ','SIGLOXII',2);
+INSERT INTO COLECCIONES(ID_MUSEO,ID_ESTRUCTURA_ORG,NOMBRE,DESCRIPCION,PALABRA_CLAVE,ORDEN_RECORRIDO) VALUES (8,80,'CONVERSION DE SAN PABLO DE JUAN BAUTISTA MAINO','RESTAURACION DE PINTURA TRAS UN INCENDIO','RESTAURACION',3);
+--MUSEO DE ARTE ROMANO
+INSERT INTO COLECCIONES(ID_MUSEO,ID_ESTRUCTURA_ORG,NOMBRE,DESCRIPCION,PALABRA_CLAVE,ORDEN_RECORRIDO) VALUES (7,75,'ARQUITECTURA Y ESCULTURA','PIEZAS QUE SIRVIERON PARA ORNAMENTAR LOS EDIFICIOS','ORNAMENTOS',1);
+INSERT INTO COLECCIONES(ID_MUSEO,ID_ESTRUCTURA_ORG,NOMBRE,DESCRIPCION,PALABRA_CLAVE,ORDEN_RECORRIDO) VALUES (7,75,'PINTURAS Y MOSAICOS','MURALES ORNAMENTALES DE LA ANTIGUEDAD','MURAL',2);
+INSERT INTO COLECCIONES(ID_MUSEO,ID_ESTRUCTURA_ORG,NOMBRE,DESCRIPCION,PALABRA_CLAVE,ORDEN_RECORRIDO) VALUES (7,75,'INSCRIPCIONES','ANTIGUAS INSCRIPCIONES ROMANAS','INFORMACION',3);
 
 --col_sal
 INSERT INTO col_sal (id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fisica, id_sala, orden) VALUES (5, 2, 1, 5, 40, 1, 1);
