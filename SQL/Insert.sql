@@ -1,4 +1,4 @@
- -- lugares geograficos CORREN    
+-- lugares geograficos CORREN    
 INSERT INTO lugar_geografico (nombre, tipo,continente) VALUES ('ARGENTINA','P','AM');
 INSERT INTO lugar_geografico(nombre,tipo,continente)VALUES('ALEMANIA','P','EU');
 INSERT INTO lugar_geografico (nombre, tipo, continente) VALUES ('FRANCIA','P','EU');
@@ -918,14 +918,6 @@ INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_
 
 --HISTORICOS ADICIONALES MUSEOS ARGENTINOS
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (1, 17, 17, '10-10-2015', 'CURADOR', NULL);
-
---ROMANO
-INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(7,70,24,'01-01-1985','DIRECTOR');
-INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(7,73,25,'25-06-2023','ADMINISTRADOR');
-
---CATALUNYA
-INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(8,77,22,'01-01-2013','DIRECTOR');
-INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(8,77,23,'01-07-2021','ADMINISTRADOR');
 --KUNST
 INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(3,30,12,'15-03-2020','DIRECTOR');
 INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(3,32,1,'17-04-2022','CURADOR');
@@ -938,6 +930,12 @@ INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inic
 INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(4,46,20,'30-10-2018','CURADOR');
 INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(4,47,21,'17-07-2021','CURADOR');
 INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(4,49,15,'21-08-2023','RESTAURADOR');
+--ROMANO
+INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(7,70,24,'01-01-1985','DIRECTOR');
+INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(7,73,25,'25-06-2023','ADMINISTRADOR');
+--CATALUNYA
+INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(8,77,22,'01-01-2013','DIRECTOR');
+INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(8,77,23,'01-07-2021','ADMINISTRADOR');
 
 --tipo-ticket
 --MUSEO DE ARTE MODERNO DE BUENOS AIRES (el de bellas artes es gratuito)
@@ -1022,7 +1020,13 @@ INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inic
 --STADEL MUSEUM 
 INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES(4,15,67,'30-09-2025','15-10-2025');
 INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inicio) VALUES(4,12,69,'27-10-2025');
+--ROMANO 
+INSERT INTO HISTORICO_CIERRE(ID_MUSEO,ID_ESTRUCTURA_FISICA,ID_SALA,FECHA_INICIO,FECHA_FIN) VALUES(7,96,80,'19-04-2024','31-01-2025');
+INSERT INTO HISTORICO_CIERRE(ID_MUSEO,ID_ESTRUCTURA_FISICA,ID_SALA,FECHA_INICIO,FECHA_FIN) VALUES(7,96,81,'19-04-2024','31-01-2025');
+INSERT INTO HISTORICO_CIERRE(ID_MUSEO,ID_ESTRUCTURA_FISICA,ID_SALA,FECHA_INICIO,FECHA_FIN) VALUES(7,97,82,'19-04-2024','31-01-2025');
+--CATALUNYA: no tiene 
 
+INSERT INTO HISTORICO_CIERRE(ID)
 --HISTORICO_OBRA_MOV
 --OBRAS DEL MUSEO DE BELLAS ARTES
 INSERT INTO HISTORICO_OBRAS_MOV (id_obra,fecha_adquisicion, tipo_llegada,destacadas, id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin ,valor_monetario,orden_recorrido)
