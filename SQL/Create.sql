@@ -1181,7 +1181,7 @@ SELECT o.id AS id_obra, o.nombre AS obra, o.tipo,
 FROM obras o, art_ob ao, historico_obras_mov h, museos m
 WHERE ao.id_obra = o.id AND o.id = h.id_obra AND h.id_museo1 = m.id;
 
-CREATE OR REPLACE FUNCTION planificar_eventos_exposiciones(idMuseo NUMERIC(4,0),fecha_inicio_evento DATE, fecha_fin_evento DATE, nombre_evento_exp VARCHAR(20), tipo VARCHAR(10), descripcion VARCHAR(100), costo_dolares NUMERIC(4,0),institucion_educacional VARCHAR(30))
+CREATE OR REPLACE FUNCTION planificar_eventos_exposiciones(idMuseo NUMERIC(4,0),fecha_inicio_evento DATE, fecha_fin_evento DATE, nombre_evento_exp VARCHAR(20), tipo VARCHAR(10), descripcion VARCHAR(100), costo_dolares NUMERIC(4,2),institucion_educacional VARCHAR(30))
 RETURNS TEXT AS 
 $$
 BEGIN
