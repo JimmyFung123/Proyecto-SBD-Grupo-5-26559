@@ -1180,3 +1180,50 @@ SELECT o.id AS id_obra, o.nombre AS obra, o.tipo,
     m.nombre AS museo, ao.id_artista
 FROM obras o, art_ob ao, historico_obras_mov h, museos m
 WHERE ao.id_obra = o.id AND o.id = h.id_obra AND h.id_museo1 = m.id;
+
+CREATE OR REPLACE FUNCTION planificar_eventos_exposiciones(idMuseo NUMERIC(4,0),fecha_inicio_evento DATE, fecha_fin_evento DATE, nombre_evento_exp VARCHAR(20), tipo VARCHAR(10), descripcion VARCHAR(100), costo_dolares NUMERIC(4,0),institucion_educacional VARCHAR(30))
+RETURNS TEXT AS 
+$$
+BEGIN
+   IF fecha_inicio_evento < CURRENT_DATE THEN 
+       RAISE EXCEPTION 'ERROR: no puedes crear eventos en una fecha anterior a la actual, solo puedes crear un evento desde la fecha actual hacia delante';
+   ELSIF fecha_inicio_evento >= CURRENT_DATE THEN 
+       IF costo_dolares IS NULL AND institucion_educacional IS NULL THEN
+          INSERT INTO eventos(id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES (idMuseo, fecha_inicio_evento, fecha_fin_evento, nombre_evento_exp, tipo, descripcion, NULL, NULL, NULL);
+	      IF tipo = 'EVENTO' THEN 
+              RETURN 'Evento ' || nombre_evento_exp ||  ' con entrada gratuita ha sido planificado con exito y empieza en ' || TO_CHAR(fecha_inicio_evento,'DD-MM-YYYY') || ' y termina en ' || TO_CHAR(fecha_fin_evento,'DD-MM-YYYY');
+		  ELSIF tipo = 'EXPOSICION'THEN
+              RETURN 'Exposición ' || nombre_evento_exp ||  ' con entrada gratuita ha sido planificado con exito y empieza en ' || TO_CHAR(fecha_inicio_evento,'DD-MM-YYYY') || ' y termina en ' || TO_CHAR(fecha_fin_evento,'DD-MM-YYYY');
+		  END IF;
+	   END IF;
+
+	   IF costo_dolares IS NULL AND institucion_educacional IS NOT NULL THEN
+          INSERT INTO eventos(id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES (idMuseo, fecha_inicio_evento, fecha_fin_evento, nombre_evento_exp, tipo, descripcion, NULL, NULL, institucion_educacional);
+	      IF tipo = 'EVENTO' THEN 
+              RETURN 'Evento ' || nombre_evento_exp ||  ' con entrada gratuita con la institución ' || institucion_educacional  || ' ha sido planificado con exito y empieza en ' || TO_CHAR(fecha_inicio_evento,'DD-MM-YYYY') || ' y termina en ' || TO_CHAR(fecha_fin_evento,'DD-MM-YYYY');
+		  ELSIF tipo = 'EXPOSICION'THEN
+              RETURN 'Exposición ' || nombre_evento_exp ||  ' con entrada gratuita con la institución' || institucion_educacional  || ' ha sido planificado con exito y empieza en ' || TO_CHAR(fecha_inicio_evento,'DD-MM-YYYY') || ' y termina en ' || TO_CHAR(fecha_fin_evento,'DD-MM-YYYY');
+		  END IF;
+	   END IF;
+
+	   IF costo_dolares IS NOT NULL AND institucion_educacional IS NULL THEN
+          INSERT INTO eventos(id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES (idMuseo, fecha_inicio_evento, fecha_fin_evento, nombre_evento_exp, tipo, descripcion, costo_dolares, NULL, NULL);
+	      IF tipo = 'EVENTO' THEN 
+              RETURN 'Evento ' || nombre_evento_exp ||  ' con entrada de pago con un precio de ' || costo_dolares || ' ha sido planificado con exito y empieza en ' || TO_CHAR(fecha_inicio_evento,'DD-MM-YYYY') || ' y termina en ' || TO_CHAR(fecha_fin_evento,'DD-MM-YYYY');
+		  ELSIF tipo = 'EXPOSICION'THEN
+              RETURN 'Exposición ' || nombre_evento_exp ||  ' con entrada de pago con un precio de ' || costo_dolares || ' ha sido planificado con exito y empieza en ' || TO_CHAR(fecha_inicio_evento,'DD-MM-YYYY') || ' y termina en ' || TO_CHAR(fecha_fin_evento,'DD-MM-YYYY');
+		  END IF;
+	   END IF;
+
+	   IF costo_dolares IS NOT NULL AND institucion_educacional IS NOT NULL THEN
+	      INSERT INTO eventos(id_museo, fecha_inicio, fecha_fin, nombre, tipo, descripcion, costo_dolares, cantidad_visitantes, institucion_educacional) VALUES (idMuseo, fecha_inicio_evento, fecha_fin_evento, nombre_evento_exp, tipo, descripcion, costo_dolares, NULL, institucion_educacional);
+	      IF tipo = 'EVENTO' THEN 
+              RETURN 'Evento ' || nombre_evento_exp ||  ' con entrada de pago con un precio de ' || costo_dolares || ' con la institucion ' || institucion_educacional || ' ha sido planificado con exito y empieza en ' || TO_CHAR(fecha_inicio_evento,'DD-MM-YYYY') || ' y termina en ' || TO_CHAR(fecha_fin_evento,'DD-MM-YYYY');
+		  ELSIF tipo = 'EXPOSICION'THEN
+              RETURN 'Exposición ' || nombre_evento_exp ||  ' con entrada de pago con un precio de ' || costo_dolares || ' con la institucion ' || institucion_educacional || ' ha sido planificado con exito y empieza en ' || TO_CHAR(fecha_inicio_evento,'DD-MM-YYYY') || ' y termina en ' || TO_CHAR(fecha_fin_evento,'DD-MM-YYYY');
+		  END IF;
+	   END IF;
+   END IF;
+END;
+$$
+LANGUAGE plpgsql;
