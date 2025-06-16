@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const artistas = await response.json();
         artistaSelect.innerHTML = "<option value=''>Selecciona un artista</option>";
+        console.log(artistas);
 
         artistas.forEach(artista => {
             const option = document.createElement("option");

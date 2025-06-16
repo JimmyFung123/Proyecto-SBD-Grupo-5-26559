@@ -949,6 +949,22 @@ INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(4,'15
 INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES(4,'16-03-2023','31-12-2023',5.0,'INFANTE');
 INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(4,'01-01-2024',7.00,'INFANTE');
 INSERT INTO tipo_tickets(id_museo,fecha_inicio,precio_dolares,tipo) VALUES(4,'17-03-2023',12.00,'ESTUDIANTE');
+--MUSEO NACIONAL DE ARTE ROMANO
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES (7,'01-01-2023','31-12-2023',12.50,'ADULTO');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES (7,'01-01-2024',null,13.00,'ADULTO');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES (7,'01-01-2023','31-12-2023',6.25,'INFANTE');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES (7,'01-01-2024',null,6.50,'INFANTE');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES (7,'01-01-2023','31-12-2023',8.00,'ESTUDIANTE');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES (7,'01-01-2024',null,8.50,'ESTUDIANTE');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES (7,'01-01-2023','31-12-2023',5.00,'TERCERA EDAD');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES (7,'01-01-2024',null,5.25,'TERCERA EDAD');
+--MUSEO NACIONAL DART DE CATALUNYA
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES (8,'15-06-2022','14-06-2023',15.00,'ADULTO');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES (8,'15-06-2023',null,16.00,'ADULTO');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES (8,'15-06-2022','14-06-2023',7.50,'INFANTE');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES (8,'15-06-2023',null,8.00,'INFANTE');
+INSERT INTO tipo_tickets(id_museo,fecha_inicio,fecha_fin,precio_dolares,tipo) VALUES (8,'15-06-2023',null,10.00,'ESTUDIANTE');
+
 --tickets
 --MUSEO DE ARTE MODERNO DE BUENOS AIRES 
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'04-06-2025 12:00:00', 7.00,'ADULTO');
@@ -967,6 +983,15 @@ INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(3,'03
 INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(4,'04-06-2025 13:30:00',20.00,'ADULTO');
 INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(4,'04-06-2025 13:30:00',7.00,'INFANTE');
 INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(4,'05-06-2025 14:30:00',12.00,'ESTUDIANTE');
+--MUSEO NACIONAL DE ARTE ROMANO
+INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (7,'25-06-2025 13:00:00', 13.00,'ADULTO');
+INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (7,'30-06-2025 15:30:00', 6.50,'INFANTE');
+INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (7,'05-07-2025 12:00:00', 8.50,'ESTUDIANTE');
+INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (7,'10-07-2025 11:00:00', 5.25,'TERCERA EDAD');
+--MUSEO NACIONAL DART DE CATALUNYA
+INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(8,'04-08-2025 13:30:00',16.00,'ADULTO');
+INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(8,'04-08-2025 13:30:00',8.00,'INFANTE');
+INSERT INTO tickets(id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES(8,'05-08-2025 14:30:00',10.00,'ESTUDIANTE');
 
 --HISTORICO_CIERRE
 --MUSEO DE BELLAS ARTES
