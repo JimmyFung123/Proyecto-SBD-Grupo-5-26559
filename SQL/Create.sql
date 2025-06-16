@@ -1033,6 +1033,10 @@ DECLARE
 tipo_nuevo VARCHAR;
 precio_nuevo VARCHAR;
 fecha_vigente DATE;
+hora_emision time;
+hora_apertura_dia time;
+hora_cierre_dia time;
+fecha_emision DATE;
 BEGIN
 	select tipo into tipo_nuevo from tipo_tickets where id_museo=new.id_museo AND tipo=new.tipo AND (fecha_fin IS NULL OR fecha_fin>CURRENT_DATE);
 	if tipo_nuevo IS NULL THEN
@@ -1046,6 +1050,20 @@ BEGIN
 	IF NEW.fecha_hora_emision < fecha_vigente THEN
 		RAISE EXCEPTION 'ERROR: la fecha de emision del ticket no puede ser menor a la fecha de vigencia del tipo de ticket actual';
 	end if;
+	fecha_emision := DATE(NEW.fecha_hora_emision);
+	hora_emision := CAST(NEW.fecha_hora_emision AS TIME);
+	SELECT hora_apertura, hora_cierre
+    INTO hora_apertura_dia, hora_cierre_dia
+    FROM dia_horario
+    WHERE id_museo = NEW.id_museo AND TO_CHAR(dia,'DY') = TO_CHAR(fecha_emision,'DY');
+
+	IF hora_emision> hora_cierre_dia OR hora_emision<hora_apertura_dia THEN
+		RAISE EXCEPTION 'ERROR: el museo no se encuentra abierto a la hora asignada';
+	END IF;
+
+	IF hora_apertura_dia IS NULL AND hora_cierre_dia IS NULL THEN
+		RAISE EXCEPTION 'ERROR: el museo no se encuentra abierto el dia de impresion asignada';
+	END IF;
 	RETURN NEW;
 END;
 $$
@@ -1154,7 +1172,7 @@ LANGUAGE PLPGSQL;
 CREATE OR REPLACE TRIGGER VERIFICAR_SALA_EXPOSICION
 BEFORE INSERT OR UPDATE ON sala_exp
 for each row
-EXECUTE FUNCTION VALIDAR_SALA_EXPOSICION()
+EXECUTE FUNCTION VALIDAR_SALA_EXPOSICION();
 
 CREATE OR REPLACE VIEW vista_obras_formulario_artista AS
 SELECT o.id AS id_obra, o.nombre AS obra, o.tipo, 
