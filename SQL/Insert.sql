@@ -899,6 +899,7 @@ INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_ani
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(11,3,5,'01-06-2025','VESPERTINO');
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(12,4,12,'01-06-2025','MATUTINO');
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(13,4,9,'01-06-2025','NOCTURNO');
+--
 --Historico_empleado
 --museo carnavalet
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (6, 7, 6, '01-01-2018', 'DIRECTOR', NULL);
@@ -918,6 +919,13 @@ INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_
 --HISTORICOS ADICIONALES MUSEOS ARGENTINOS
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (1, 17, 17, '10-10-2015', 'CURADOR', NULL);
 
+--ROMANO
+INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(7,70,24,'01-01-1985','DIRECTOR');
+INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(7,73,25,'25-06-2023','ADMINISTRADOR');
+
+--CATALUNYA
+INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(8,77,22,'01-01-2013','DIRECTOR');
+INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(8,77,23,'01-07-2021','ADMINISTRADOR');
 --KUNST
 INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(3,30,12,'15-03-2020','DIRECTOR');
 INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inicio,cargo) VALUES(3,32,1,'17-04-2022','CURADOR');
