@@ -96,7 +96,7 @@ router.get('/conseguirDepartamentos',async (req,res)=>{
         console.log(idmuseo);
         console.log(rol);
         if(rol == "DIRECTOR"){
-            const departamentos = await pool.query("SELECT e.id,e.nombre,e.tipo FROM estructura_org e WHERE e.id_museo=$1 and e.tipo = $2;",[idmuseo,'DIRECCION']);
+            const departamentos = await pool.query("SELECT DISTINCT e.id, e.nombre, e.tipo FROM estructura_org e LEFT JOIN estructura_org hijo ON hijo.id_padre_museo = e.id_museo AND hijo.id_padre_estructura = e.id WHERE (hijo.id IS NULL OR e.tipo = 'DIRECCION') AND e.id_museo = $1",[idmuseo]);
             console.log(departamentos.rows);
             return res.json(departamentos.rows);
         }else if(rol == "CURADOR"){
