@@ -371,7 +371,7 @@ CREATE TABLE historico_obras_mov(
     id_museo1 NUMERIC(1,0) NOT NULL,
     id_estructura_org NUMERIC(3,0) NOT NULL,
     id_coleccion NUMERIC(3,0) NOT NULL,
-    id_mueso2 NUMERIC(1,0) NOT NULL,
+    id_museo2 NUMERIC(1,0) NOT NULL,
     id_estructura_fis NUMERIC(5,0) NOT NULL,
     id_sala_expo NUMERIC(3,0) NOT NULL,
 	fecha_fin date,
@@ -383,7 +383,7 @@ CREATE TABLE historico_obras_mov(
     constraint FK_Obra FOREIGN KEY(id_obra) REFERENCES obras(id),
     constraint FK_emp  FOREIGN KEY(id_emp_pro) REFERENCES EMPLEADO_PROFESIONAL(id),
     constraint FK_coleccion FOREIGN KEY(id_museo1,id_estructura_org,id_coleccion) REFERENCES colecciones(id_museo,id_estructura_org,id),
-    constraint FK_sala_exp FOREIGN KEY(id_mueso2,id_estructura_fis,id_sala_expo) REFERENCES sala_exp(id_museo,id_estructura_fisica,id)
+    constraint FK_sala_exp FOREIGN KEY(id_museo2,id_estructura_fis,id_sala_expo) REFERENCES sala_exp(id_museo,id_estructura_fisica,id)
 );
 
 CREATE SEQUENCE id_programa_mantenimiento_secuencia

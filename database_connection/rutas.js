@@ -387,7 +387,7 @@ router.post('/enviarObra', async (req, res) => {
             console.log("guarde los art_ob");
         }
         console.log("casi abro el historico");
-        await pool.query("INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo1, id_estructura_org, id_coleccion, id_mueso2, id_estructura_fis, id_sala_expo, fecha_fin) VALUES ($1, CURRENT_DATE ,$2,$3,NULL ,$4 ,$5 ,$6 ,$7 ,$8 ,$9 ,$10 ,$11,NULL );",[obraId,tipoLlegada,destacada,valor_obra,empleado,museo,estructuraOrgId,coleccion,museo,estructuraFisId,sala]);
+        await pool.query("INSERT INTO historico_obras_mov (id_obra, fecha_adquisicion, tipo_llegada, destacadas, orden_recorrido, valor_monetario, id_emp_pro, id_museo1, id_estructura_org, id_coleccion, id_museo2, id_estructura_fis, id_sala_expo, fecha_fin) VALUES ($1, CURRENT_DATE ,$2,$3,NULL ,$4 ,$5 ,$6 ,$7 ,$8 ,$9 ,$10 ,$11,NULL );",[obraId,tipoLlegada,destacada,valor_obra,empleado,museo,estructuraOrgId,coleccion,museo,estructuraFisId,sala]);
         console.log("abro el historico");
         return res.status(200).json({message:"Obra agregada con exito"});
     }

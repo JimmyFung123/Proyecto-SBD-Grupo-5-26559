@@ -22,19 +22,19 @@ INSERT INTO E_I(id_empleado,id_idioma)VALUES(1,1);
 --Tabla EMPLEADO_MANT_VIG
 INSERT INTO EMPLEADO_MANT_VIG(doc_identidad,nombre,apellido,tipo)VALUES('T4XL9Z7P2','LUKAS','SCHMIDT','MANTENIMIENTO');
 --Tabla dia_horario
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'TUESDAY','11:00:00','18:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'WEDNESDAY','11:00:00','18:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'THURSDAY','11:00:00','21:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'FRIDAY','11:00:00','18:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'SATURDAY','11:00:00','18:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(3,'SUNDAY','11:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'TUESDAY','11:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'WEDNESDAY','11:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'THURSDAY','11:00:00','21:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'FRIDAY','11:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'SATURDAY','11:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(3,'SUNDAY','11:00:00','18:00:00');
 
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'TUESDAY','10:00:00','18:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'WEDNESDAY','10:00:00','18:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'THURSDAY','10:00:00','21:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'FRIDAY','10:00:00','21:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'SATURDAY','10:00:00','18:00:00');
-INSERT INTO dia_horario(id_mueso,dia,hora_apertura,hora_cierre)VALUES(4,'SUNDAY','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'TUESDAY','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'WEDNESDAY','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'THURSDAY','10:00:00','21:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'FRIDAY','10:00:00','21:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'SATURDAY','10:00:00','18:00:00');
+INSERT INTO dia_horario(id_museo,dia,hora_apertura,hora_cierre)VALUES(4,'SUNDAY','10:00:00','18:00:00');
 
 --Tabla estructura_fisica 
 INSERT INTO estructura_fisica(id_museo,nombre,tipo,descripcion,direccion) VALUES(3,'EDIFICIO KUNSTPALAST','EDIFICIO','Complejo arquitectónico Ehrenhof (2001)','Ehrenhof 4-5, 40479 Düsseldorf');
