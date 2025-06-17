@@ -928,6 +928,12 @@ INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_
 --museo nacional de bellas artes
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (1, 15, 5, '01-12-2015', 'DIRECTOR', NULL);
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (1, 20, 4, '13-09-2014', 'RESTAURADOR', NULL);
+--ROMANO
+INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(7,70,24,'01-01-1985','DIRECTOR');
+INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(7,73,25,'25-06-2023','ADMINISTRADOR');
+--CATALUNYA
+INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(8,77,22,'01-01-2013','DIRECTOR');
+INSERT INTO HISTORICO_EMPLEADO(ID_MUSEO,ID_ESTRUCTURA_ORG,ID_EMPLEADO,FECHA_INICIO,CARGO)VALUES(8,77,23,'01-07-2021','ADMINISTRADOR');
 
 --HISTORICOS ADICIONALES MUSEOS ARGENTINOS
 INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (1, 17, 17, '10-10-2015', 'CURADOR', NULL);
@@ -1028,7 +1034,10 @@ INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inic
 --STADEL MUSEUM 
 INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inicio, fecha_fin) VALUES(4,15,67,'30-09-2025','15-10-2025');
 INSERT INTO historico_cierre(id_museo, id_estructura_fisica, id_sala, fecha_inicio) VALUES(4,12,69,'27-10-2025');
-
+--ROMANO 
+INSERT INTO HISTORICO_CIERRE(ID_MUSEO,ID_ESTRUCTURA_FISICA,ID_SALA,FECHA_INICIO,FECHA_FIN) VALUES(7,96,80,'19-04-2024','31-01-2025');
+INSERT INTO HISTORICO_CIERRE(ID_MUSEO,ID_ESTRUCTURA_FISICA,ID_SALA,FECHA_INICIO,FECHA_FIN) VALUES(7,96,81,'19-04-2024','31-01-2025');
+INSERT INTO HISTORICO_CIERRE(ID_MUSEO,ID_ESTRUCTURA_FISICA,ID_SALA,FECHA_INICIO,FECHA_FIN) VALUES(7,97,82,'19-04-2024','31-01-2025');
 --HISTORICO_OBRA_MOV
 --OBRAS DEL MUSEO DE BELLAS ARTES
 INSERT INTO HISTORICO_OBRAS_MOV (id_obra,fecha_adquisicion, tipo_llegada,destacadas, id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_mueso2,id_estructura_fis,id_sala_expo,fecha_fin ,valor_monetario,orden_recorrido)
