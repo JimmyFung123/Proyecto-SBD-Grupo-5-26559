@@ -1407,7 +1407,7 @@ BEGIN
 	END IF;
 	INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (idMuseo, idEstructura_org, idEmpleado, fecha_partida, cargo_nuevo, NULL);
 END;
-$$
+$$;
 
 --Inserts
 
@@ -2499,3 +2499,48 @@ INSERT INTO ACT_MANTENIMIENTO(ID_PROGRAMA,ID_OBRA,ID_EMPLEADO,IDCATMUSEO,FECHA_I
 INSERT INTO ACT_MANTENIMIENTO(ID_PROGRAMA,ID_OBRA,ID_EMPLEADO,IDCATMUSEO,FECHA_INICIO,DESCRIPCION) VALUES(16,22,26,22,'15-01-2025','ELIMINACION DE POLVO CON ASPIRADORA');
 INSERT INTO ACT_MANTENIMIENTO(ID_PROGRAMA,ID_OBRA,ID_EMPLEADO,IDCATMUSEO,FECHA_INICIO,DESCRIPCION) VALUES(17,23,26,23,'16-02-2025','COMPROBACIÓN DE LA TEMPERATURA PARA EVITAR DAÑOS');
 INSERT INTO ACT_MANTENIMIENTO(ID_PROGRAMA,ID_OBRA,ID_EMPLEADO,IDCATMUSEO,FECHA_INICIO,DESCRIPCION) VALUES(18,24,26,24,'28-01-2025','COLOCACION Y AJUSTE DEL SOPORTE DE LA OBRA');
+
+--SELECTS EMPLEADOS PARA LOS REPORTES
+
+--Reporte de obras destacadas y su orden de recorrido:
+
+select o.nombre NOMBRE_OBRA, hist.orden_recorrido, s.nombre NOMBRE_SALA 
+FROM obras o, historico_obras_mov hist, sala_exp s 
+WHERE hist.id_museo1=1 AND hist.destacadas='SI' AND hist.fecha_fin IS NULL AND orden_recorrido IS NOT NULL AND o.id=hist.id_obra AND s.id=hist.id_sala_expo 
+ORDER BY hist.orden_recorrido;  --El id_museo1 es el párametro para esta búsqueda
+
+--Reporte de orden de recorrido de colecciones:
+
+select id, nombre, orden_recorrido 
+from colecciones 
+where id_museo=1   --El id_museo es el párametro para esta búsqueda
+ORDER BY orden_recorrido; 
+
+select  s.nombre,colsal.orden 
+FROM COL_SAL colsal, sala_exp s 
+WHERE colsal.id_museo1 =1 AND colsal.id_coleccion = 16 AND s.id=colsal.id_sala  --El id_museo y el id_coleccion son los párametros para esta búsqueda
+ORDER BY colsal.orden;
+
+--Reporte de Artistas
+
+SELECT a.id, a.p_nombre, a.s_nombre, a.p_apellido, a.s_apellido, apodo 
+from artistas a, art_ob ao, historico_obras_mov h 
+WHERE a.id = ao.id_artista AND ao.id_obra = h.id_obra AND h.id_museo1 = 1 AND h.fecha_fin IS NULL; --El id_museo1 es el párametro para esta búsqueda
+
+select p_nombre, s_nombre, p_apellido, s_apellido, apodo, nacimiento, deceso, id_lugar 
+from artistas a WHERE a.id = 1 ; --El id del artista en a.id es el párametro para esta búsqueda
+
+SELECT lg1.nombre AS lugar, lg2.nombre AS padre_1, lg3.nombre AS padre_2 
+FROM lugar_geografico lg1 LEFT JOIN lugar_geografico lg2 ON lg1.id_padre = lg2.id LEFT JOIN lugar_geografico lg3 ON lg2.id_padre = lg3.id 
+WHERE lg1.id = 1;  --El id del lugar de nacimiento del artista en lg1.id es el párametro para esta búsqueda
+
+SELECT obra, tipo, descripcion, museo 
+FROM vista_obras_formulario_artista 
+WHERE id_artista = 1 ;  --El id del artista en id_artista es el párametro para esta búsqueda
+
+--Reporte de Pinturas y Esculturas
+
+select m.nombre as nombreMuseo,o.tipo,o.nombre as nombreObra,art.p_nombre ,art.s_nombre,art.p_apellido,art.s_apellido, art.apodo , TO_CHAR(o.fecha_elaboracion,'YYYY') as fecha_elaboracion, o.tematica, o.periodo, o.tamano, o.descrip_mov_art_est, o.descrip_material,TO_CHAR(h.fecha_adquisicion,'DD-MM-YYYY') as fecha_adquisicion,TO_CHAR(h.fecha_fin,'DD-MM-YYYY') as fecha_fin 
+from historico_obras_mov h left join obras o on o.id = h.id_obra left join museos m on h.id_museo1 = m.id left join art_ob a on a.id_obra = o.id  left join artistas art on art.id = a.id_artista 
+where m.id = 1 and o.id = 1 --El id del museo en m.id y el id de la obra en o.id son los párametros para esta búsqueda
+order by h.fecha_adquisicion asc, h.fecha_fin;
