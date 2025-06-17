@@ -1180,7 +1180,7 @@ BEGIN
     SET orden_recorrido = orden_recorrido - 1
     WHERE id_museo = OLD.id_museo  AND orden_recorrido IS NOT NULL 
 	AND orden_recorrido > OLD.orden_recorrido;
-    RETURN NULL;;
+    RETURN NULL;
 END;
 $$ LANGUAGE plpgsql;
 
@@ -1210,7 +1210,6 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER ajustar_orden_obras_al_eliminar
 AFTER DELETE OR UPDATE ON historico_obras_mov 
 FOR EACH ROW
-WHEN (TG_OP = 'DELETE' OR OLD.fecha_fin IS DISTINCT FROM NEW.fecha_fin)
 EXECUTE FUNCTION ajustar_orden_obras_al_eliminar();
 
 CREATE OR REPLACE VIEW vista_obras_formulario_artista AS
