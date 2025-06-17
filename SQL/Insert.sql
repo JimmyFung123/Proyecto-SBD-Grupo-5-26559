@@ -870,6 +870,11 @@ INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_ani
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(11,3,5,'01-06-2025','VESPERTINO');
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(12,4,12,'01-06-2025','MATUTINO');
 INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(13,4,9,'01-06-2025','NOCTURNO');
+--museos españoles 
+INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(1,7,93,'01-06-2025','NOCTURNO');
+INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(2,7,102,'01-06-2025','VESPERTINO');
+INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(3,8,89,'01-06-2025','MATUTINO');
+INSERT INTO ASIGNACION_MENSUAL(id_empleado,id_museo,id_estructura_fisica,mes_anio,turno) VALUES(4,8,90,'01-06-2025','VESPERTINO');
 
 --Historico_empleado
 --museo carnavalet
