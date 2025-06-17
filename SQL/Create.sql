@@ -721,7 +721,7 @@ DECLARE
 BEGIN
     select fecha_inicio, fecha_fin into fecha_inicio_viejo, fecha_fin_viejo from  historico_empleado where id_empleado = NEW.id_empleado order by fecha_inicio asc; 
 	   IF TG_OP = 'INSERT' THEN
-	       IF NEW.fecha_inicio <= fecha_inicio_viejo THEN 
+	       IF NEW.fecha_inicio < fecha_inicio_viejo THEN 
 		       RAISE EXCEPTION 'ERROR: la nueva fecha de inicio es antes o igual que una de las fechas de inicio antiguas';
 		   ELSE
 		       select fecha_inicio, fecha_fin into fecha_inicio_viejo, fecha_fin_viejo from historico_empleado where id_empleado = NEW.id_empleado order by fecha_inicio desc limit 1; 
@@ -1301,3 +1301,14 @@ BEGIN
 END;
 $$
 LANGUAGE plpgsql;
+
+
+CREATE OR REPLACE PROCEDURE actualizar_historico_empleado(idMuseo NUMERIC (1,0), idEstructura_org NUMERIC(4,0), idEmpleado NUMERIC(4,0), cargo_nuevo VARCHAR, fecha_partida DATE)
+LANGUAGE PLPGSQL
+AS
+$$
+BEGIN
+	UPDATE historico_empleado set fecha_fin=CURRENT_DATE WHERE id_empleado=idEmpleado AND fecha_fin IS NULL;
+	INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (idMuseo, idEstructura_org, idEmpleado, fecha_partida, cargo_nuevo, NULL);
+END;
+$$
