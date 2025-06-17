@@ -74,6 +74,7 @@ async function cargarColecciones(colecciones) {
         // Crear una lista de salas para esta colección
         const olSalas = document.createElement('ol');
         olSalas.id = `lista-salas-${coleccion.id}`;
+        
 
         li.appendChild(olSalas); // Agrega la lista de salas debajo
         lista.appendChild(li);
