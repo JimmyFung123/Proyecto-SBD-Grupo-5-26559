@@ -721,7 +721,7 @@ DECLARE
 BEGIN
     select fecha_inicio, fecha_fin into fecha_inicio_viejo, fecha_fin_viejo from  historico_empleado where id_empleado = NEW.id_empleado order by fecha_inicio asc; 
 	   IF TG_OP = 'INSERT' THEN
-	       IF NEW.fecha_inicio < fecha_inicio_viejo THEN 
+	       IF NEW.fecha_inicio < fecha_fin_viejo THEN 
 		       RAISE EXCEPTION 'ERROR: la nueva fecha de inicio es antes o igual que una de las fechas de inicio antiguas';
 		   ELSE
 		       select fecha_inicio, fecha_fin into fecha_inicio_viejo, fecha_fin_viejo from historico_empleado where id_empleado = NEW.id_empleado order by fecha_inicio desc limit 1; 
