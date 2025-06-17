@@ -1156,6 +1156,8 @@ BEFORE INSERT OR UPDATE ON sala_exp
 for each row
 EXECUTE FUNCTION VALIDAR_SALA_EXPOSICION();
 
+--Trigger para ajustar el orden de recorrido de las salas de las colecciones
+
 CREATE OR REPLACE FUNCTION ajustar_orden_col_sal()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -1172,6 +1174,8 @@ CREATE TRIGGER ajustar_orden_col_sal_al_eliminar
 AFTER DELETE ON COL_SAL
 FOR EACH ROW
 EXECUTE FUNCTION ajustar_orden_col_sal();
+
+--Trigger para ajustar el orden de recorrido de colecciones
 
 CREATE OR REPLACE FUNCTION ajustar_orden_coleccion_al_eliminar()
 RETURNS TRIGGER AS $$
