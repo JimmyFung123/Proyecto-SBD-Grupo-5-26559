@@ -1189,29 +1189,6 @@ AFTER DELETE ON colecciones
 FOR EACH ROW
 EXECUTE FUNCTION ajustar_orden_coleccion_al_eliminar();
 
-CREATE OR REPLACE FUNCTION ajustar_orden_obras_al_eliminar()
-RETURNS TRIGGER AS $$
-BEGIN
-	UPDATE historico_obras_mov
-    SET orden_recorrido = orden_recorrido - 1
-    WHERE id_museo1 = OLD.id_museo1
-	AND orden_recorrido IS NOT NULL AND orden_recorrido > OLD.orden_recorrido;
-
-	IF TG_OP = 'UPDATE' AND OLD.fecha_fin IS DISTINCT FROM NEW.fecha_fin THEN
-		UPDATE historico_obras_mov
-		SET orden_recorrido = NULL
-		WHERE id_obra = OLD.id_obra AND idcatmuseo = OLD.idcatmuseo;
-	END IF;
-
-	RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER ajustar_orden_obras_al_eliminar
-AFTER DELETE OR UPDATE ON historico_obras_mov 
-FOR EACH ROW
-EXECUTE FUNCTION ajustar_orden_obras_al_eliminar();
-
 CREATE OR REPLACE VIEW vista_obras_formulario_artista AS
 SELECT o.id AS id_obra, o.nombre AS obra, o.tipo, 
     o.descrip_mov_art_est AS descripcion,
