@@ -108,3 +108,13 @@ h1, h2, h3 {
   border: none;
   border-radius: 6px;
 }
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-weight: bold;
+  font-family: 'Garamond', 'Poppins', sans-serif; /* O puedes probar 'Georgia', 'Times New Roman' */
+  font-size: 25px;
+  margin-top: 40px;
+  color: black; /* Esto asegura que el texto sea negro */
+}
