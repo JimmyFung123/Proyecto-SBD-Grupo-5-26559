@@ -1362,8 +1362,33 @@ CREATE OR REPLACE PROCEDURE actualizar_historico_empleado(idMuseo NUMERIC (1,0),
 LANGUAGE PLPGSQL
 AS
 $$
+DECLARE
+museo_viejo NUMERIC(1,0);
+cargo_viejo VARCHAR;
+estructura_vieja NUMERIC(4,0);
 BEGIN
-	UPDATE historico_empleado set fecha_fin=CURRENT_DATE WHERE id_empleado=idEmpleado AND fecha_fin IS NULL;
+	IF fecha_partida IS NULL OR idEmpleado IS NULL THEN
+		RAISE EXCEPTION 'ERROR: idEmpleado y fecha_partida deben ser ingresados';
+	END IF;
+	IF cargo_nuevo IS NULL AND idEstructura_org IS NULL AND idMuseo IS NULL THEN
+		RAISE EXCEPTION 'ERROR: debe cambiar el museo, la estructura organizacional o el cargo para abrir otro historico';
+	END IF;
+	select id_museo,id_estructura_org, cargo into museo_viejo,estructura_vieja,cargo_viejo from historico_empleado where id_empleado=idEmpleado AND fecha_fin IS NULL;
+	if  estructura_vieja IS NOT NULL THEN
+		UPDATE historico_empleado set fecha_fin=CURRENT_DATE WHERE id_empleado=idEmpleado AND fecha_fin IS NULL;
+	END IF;
+	IF idEstructura_org IS NULL THEN
+		idEstructura_org:=estructura_vieja;
+	END IF;
+	IF cargo_nuevo IS NULL THEN
+		cargo_nuevo:=cargo_viejo;
+	END IF;
+	IF idMuseo IS NULL THEN
+		idMuseo:=museo_viejo;
+	END IF;
+	IF idEstructura_org IS NULL OR idMuseo  IS NULL THEN
+		RAISE EXCEPTION 'ERROR: debe asignar un museo y una estructura organizacional para abrir otro historico';
+	END IF;
 	INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (idMuseo, idEstructura_org, idEmpleado, fecha_partida, cargo_nuevo, NULL);
 END;
 $$
