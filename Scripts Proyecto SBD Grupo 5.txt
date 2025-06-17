@@ -3,6 +3,9 @@
 --Grupo 5
 --INTEGRANTES: Jharold Panza C.I. 30.871.276, Jimmy Fung C.I. 30.165.542, Marco Cegarra C.I 30.967.516, Carlos Greham C.I. 30.111.978 
 
+
+
+--Secuencia para la PK de la tabla EMPLEADO_PROFESIONAL
 CREATE SEQUENCE id_empleado_profesional_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -21,6 +24,7 @@ CREATE TABLE EMPLEADO_PROFESIONAL(
 	segundo_nombre VARCHAR(15)
 );
 
+--Secuencia para la PK de la tabla FORMACION_PROFESIONAL
 CREATE SEQUENCE id_formacion_profesional_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -38,6 +42,8 @@ CREATE TABLE FORMACION_PROFESIONAL(
 	CONSTRAINT PK_formacion PRIMARY KEY (id_empleado,id)
 );
 
+
+--Secuencia para la PK de la tabla IDIOMAS
 CREATE SEQUENCE id_idiomas_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -58,6 +64,7 @@ CREATE TABLE E_I(
 	CONSTRAINT PK_E_I PRIMARY KEY (id_empleado,id_idioma)
 );
 
+--Secuencia para la PK de la tabla EMPLEADO_MANT_VIG
 CREATE SEQUENCE id_empleado_mant_vig_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -74,6 +81,7 @@ CREATE TABLE EMPLEADO_MANT_VIG(
 	CONSTRAINT tipo_empleado CHECK(tipo IN ('VIGILANCIA','MANTENIMIENTO'))
 );
 
+--Secuencia para la PK de la tabla lugar_geografico
 CREATE SEQUENCE id_lugar_geografico_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -92,6 +100,7 @@ CREATE TABLE lugar_geografico (
     CONSTRAINT continente_lugar CHECK (continente IN ('AM','AF','AS','EU','OC'))
 );
 
+--Secuencia para la PK de la tabla museos
 CREATE SEQUENCE id_museos_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -110,6 +119,8 @@ CREATE TABLE museos(
 	CONSTRAINT tipo_de_institucion CHECK(tipo_institucion IN ('PUBLICA','PRIVADA'))
 ); 
 
+
+--Secuencia para la PK de la tabla EVENTOS 
 CREATE SEQUENCE id_eventos_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -144,7 +155,7 @@ CREATE TABLE tipo_tickets(
     constraint PK_museo Primary Key(id_museo,fecha_inicio)
 );
 
-
+--Secuencia para la PK de la tabla tickets
 CREATE SEQUENCE id_tickets_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -163,6 +174,7 @@ CREATE TABLE tickets(
 );
 
 
+--Secuencia para la PK de la tabla artistas 
 CREATE SEQUENCE id_artistas_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -193,6 +205,8 @@ CREATE TABLE dia_horario(
     constraint PK_dia_horario Primary Key(id_museo,dia)
 );
 
+
+--Secuencia para la PK de la tabla obras
 CREATE SEQUENCE id_obras_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -228,6 +242,8 @@ CREATE TABLE historico_historia_museo(
 	CONSTRAINT FK_museo FOREIGN KEY(id_museo) REFERENCES museos(id),
 	CONSTRAINT PK_historico_historia_museo PRIMARY KEY(id_museo, anio)
 );
+
+--Secuencia para la PK de la tabla estructura_fisica
 CREATE SEQUENCE id_estructura_fisica_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -250,6 +266,7 @@ CREATE TABLE estructura_fisica(
 	CONSTRAINT FK_padre_museo FOREIGN KEY (id_padre_museo, id_padre_estructura) REFERENCES estructura_fisica(id_museo, id)
 );
 
+--Secuencia para la PK de la tabla sala_exp
 CREATE SEQUENCE id_sala_exp_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -267,6 +284,7 @@ CREATE TABLE sala_exp(
 	CONSTRAINT PK_sala PRIMARY KEY (id_museo,id_estructura_fisica,id)
 );
 
+--Secuencia para la PK de la tabla estructura_org
 CREATE SEQUENCE id_estructura_org_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -289,6 +307,7 @@ CREATE TABLE estructura_org(
 	CONSTRAINT FK_padre FOREIGN KEY (id_padre_museo,id_padre_estructura) REFERENCES estructura_org(id_museo,id)
 );
 
+--Secuencia para la PK de la tabla colecciones
 CREATE SEQUENCE id_colecciones_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -358,6 +377,8 @@ CREATE TABLE COL_SAL(
 	CONSTRAINT FK_coleccion FOREIGN KEY (id_museo1, id_estructura_org, id_coleccion) REFERENCES COLECCIONES (id_museo,id_estructura_org,id),
 	CONSTRAINT PK_col_sal PRIMARY KEY(id_museo1,id_estructura_org,id_coleccion,id_museo2, id_estructura_fisica,id_sala)
 );
+
+--Secuencia para la PK de la tabla historico_obras_mov
 CREATE SEQUENCE idcatmuseo_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -390,6 +411,7 @@ CREATE TABLE historico_obras_mov(
     constraint FK_sala_exp FOREIGN KEY(id_museo2,id_estructura_fis,id_sala_expo) REFERENCES sala_exp(id_museo,id_estructura_fisica,id)
 );
 
+--Secuencia para la PK de la tabla programa_mantenimiento
 CREATE SEQUENCE id_programa_mantenimiento_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -410,6 +432,7 @@ CREATE TABLE programa_mantenimiento(
     constraint PK_programa Primary Key(idcatmuseo,id_obra,id)
 );
 
+--Secuencia para la PK de la tabla ACT_MANTENIMIENTO
 CREATE SEQUENCE id_act_mantenimiento_secuencia
 START WITH 1
 INCREMENT BY 1
@@ -431,9 +454,10 @@ CREATE TABLE ACT_MANTENIMIENTO(
     CONSTRAINT PK_act PRIMARY KEY (id_programa,id,id_obra,idcatmuseo) 
 );
 
---TRIGGERS Y PROGRAMAS ALMACENADOS: PostgreSQL requiere que cada trigger tenga un programa almacenado
+--TRIGGERS Y PROGRAMAS ALMACENADOS:
 
 --verificar jerarquia de lugar_geografico
+
 CREATE OR REPLACE FUNCTION verificar_jerarquia_lugar()
 RETURNS TRIGGER AS
 $$
@@ -476,6 +500,7 @@ for each row
 EXECUTE FUNCTION verificar_jerarquia_lugar();
 
 --verificar jerarquia de estructura fisica
+
 CREATE OR REPLACE FUNCTION verificar_jerarquia_estructura_fisica()
 RETURNS TRIGGER AS
 $$
@@ -527,6 +552,7 @@ for each row
 EXECUTE FUNCTION verificar_jerarquia_estructura_fisica();
 
 --verificar jerarquia en estructura organizacional
+
 CREATE OR REPLACE FUNCTION verificar_jerarquia_estructura_organizacional()
 RETURNS TRIGGER AS
 $$
@@ -583,7 +609,8 @@ before INSERT or UPDATE on estructura_org
 for each row
 EXECUTE FUNCTION verificar_jerarquia_estructura_organizacional();
 
---funcion de calculo de ingresos por TICKETS en cualquier momento
+--funcion de cálculo de ingresos por TICKETS en cualquier momento
+
 CREATE OR REPLACE FUNCTION calcular_ingresos_tickets(idMuseo NUMERIC(1,0), fecha_partida DATE)
 RETURNS NUMERIC (10,2) AS
 $$
@@ -599,7 +626,8 @@ END;
 $$
 LANGUAGE plpgsql;
 
---funcion de calculo de ingresos por EVENTOS en cualquier momento
+--funcion de cálculo de ingresos por EVENTOS en cualquier momento
+
 CREATE OR REPLACE FUNCTION calcular_ingresos_eventos(idMuseo NUMERIC(1,0), fecha_partida DATE)
 RETURNS NUMERIC (10,2) AS
 $$
@@ -615,7 +643,8 @@ END;
 $$
 LANGUAGE plpgsql;
 
---funcion de calculo de ingresos por TOTALES en cualquier momento
+--funcion de cálculo de ingresos por TOTALES en cualquier momento
+
 CREATE OR REPLACE FUNCTION calcular_ingresos_totales(idMuseo NUMERIC(1,0), fecha_partida DATE)
 RETURNS NUMERIC(10,2) AS
 $$
@@ -632,6 +661,8 @@ BEGIN
 END;
 $$
 LANGUAGE plpgsql;
+
+--Trigger para el control del historico de obras y su movilidad
 
 CREATE OR REPLACE FUNCTION validarFechaNuevaHistoricoObras()
 RETURNS TRIGGER AS
@@ -699,6 +730,8 @@ before INSERT OR UPDATE on historico_obras_mov
 for each row 
 execute function validarFechaNuevaHistoricoObras();
 
+--Trigger para el control de fechas en ACT_MANTENIMIENTO 
+
 CREATE OR REPLACE FUNCTION validar_fechas_mantenimiento()
 RETURNS TRIGGER AS
 $$
@@ -715,6 +748,8 @@ CREATE OR REPLACE TRIGGER verificar_historico_mantenimiento
 BEFORE INSERT OR UPDATE ON act_mantenimiento
 FOR EACH ROW
 EXECUTE FUNCTION validar_fechas_mantenimiento();
+
+--Trigger para el control de HISTORICO_EMPLEADO
 
 CREATE OR REPLACE FUNCTION validar_fecha_historico_empleados()
 RETURNS TRIGGER AS 
@@ -764,11 +799,12 @@ END;
 $$
 LANGUAGE plpgsql;
 
-
 CREATE TRIGGER validar_fecha_empleados
 BEFORE INSERT OR UPDATE ON historico_empleado
 FOR EACH ROW
 execute function validar_fecha_historico_empleados();
+
+--Función para el cálculo del tiempo de trabajo de un empleado en el museo
 
 CREATE OR REPLACE FUNCTION calculo_de_tiempo_de_trabajo(idEmp NUMERIC(4,0))
 RETURNS VARCHAR(70) AS
@@ -798,6 +834,8 @@ END;
 $$
 LANGUAGE plpgsql;
 
+--Función para el cálculo de la edad de un empleado
+
 CREATE OR REPLACE FUNCTION calcular_edad_de_empleado(idEmp NUMERIC(4,0))
 RETURNS VARCHAR(60) AS
 $$
@@ -813,6 +851,8 @@ BEGIN
 END;
 $$
 LANGUAGE plpgsql;
+
+--Trigger para el control de historico_cierre 
 
 CREATE OR REPLACE FUNCTION validar_cierre()
 RETURNS TRIGGER AS
@@ -842,6 +882,8 @@ BEFORE INSERT OR UPDATE ON historico_cierre
 FOR EACH ROW
 EXECUTE FUNCTION validar_cierre();
 
+--Trigger para el control de las fechas de eventos
+
 CREATE OR REPLACE FUNCTION validar_fechas_eventos()
 RETURNS TRIGGER AS
 $$
@@ -861,23 +903,7 @@ for each row
 EXECUTE FUNCTION validar_fechas_eventos();
 
 
-CREATE OR REPLACE FUNCTION verificar_fechas_tipo_tickets()
-RETURNS TRIGGER AS
-$$
-BEGIN
-	IF NEW.fecha_inicio>NEW.fecha_fin THEN
-		RAISE EXCEPTION 'ERROR: La fecha de inicio de un tipo de ticket debe ser anterior a la fecha final';
-	END IF;
-	RETURN NEW;
-END;
-$$
-LANGUAGE plpgsql;
-
-CREATE OR REPLACE TRIGGER validar_fechas_tipo_tickets
-BEFORE INSERT OR UPDATE ON tipo_tickets
-for each row
-EXECUTE FUNCTION verificar_fechas_tipo_tickets();
-
+--Trigger para el control de tipo_tickets
 
 CREATE OR REPLACE FUNCTION verificar_fechas_tipo_tickets()
 RETURNS TRIGGER AS
@@ -912,6 +938,7 @@ BEFORE INSERT OR UPDATE ON tipo_tickets
 for each row
 EXECUTE FUNCTION verificar_fechas_tipo_tickets();
 
+--Trigger para el control de Artistas
 
 CREATE OR REPLACE FUNCTION validar_artista()
 RETURNS TRIGGER AS
@@ -944,6 +971,7 @@ FOR EACH ROW
 EXECUTE FUNCTION validar_artista();
 
 
+--Función para buscar las obras por museo
 
 CREATE OR REPLACE FUNCTION BUSCAR_OBRAS_POR_MUSEO(idMuseo NUMERIC(1,0))
 RETURNS TABLE(
@@ -960,6 +988,7 @@ END
 $$
 LANGUAGE plpgsql;
 
+--Función para buscar las obras por artista
 
 CREATE OR REPLACE FUNCTION BUSCAR_OBRAS_POR_ARTISTA(idArtista numeric(4,0))
 RETURNS TABLE(
@@ -975,6 +1004,7 @@ END
 $$
 LANGUAGE plpgsql;
 
+--Función para buscar las obras por Empleado
 
 CREATE OR REPLACE FUNCTION BUSCAR_OBRAS_POR_EMPLEADO(idEmpleado NUMERIC(4,0))
 RETURNS TABLE(
@@ -993,6 +1023,7 @@ END
 $$
 LANGUAGE plpgsql;
 
+--Función para buscar las obras por Colección
 
 CREATE OR REPLACE FUNCTION BUSCAR_OBRAS_POR_COLECCION(idColeccion NUMERIC(3,0), idMuseo NUMERIC(1,0), id_estructura_org NUMERIC(3,0))
 RETURNS TABLE(
@@ -1012,6 +1043,7 @@ END
 $$
 LANGUAGE plpgsql;
 
+--Función para buscar las obras por Estructura fisica
 
 CREATE OR REPLACE FUNCTION buscar_por_zona (idMuseo NUMERIC(4,0),idZona NUMERIC(4,0))
 RETURNS TABLE (
@@ -1029,6 +1061,9 @@ BEGIN
 END;
 $$
 LANGUAGE plpgsql;
+
+
+--Trigger para controlar la impresión de tickets
 
 CREATE OR REPLACE FUNCTION verificar_tickets()
 RETURNS TRIGGER AS
@@ -1078,6 +1113,8 @@ BEFORE INSERT ON tickets
 for each row
 EXECUTE FUNCTION verificar_tickets();
 
+--Función para calcular el volumen de visitas
+
 CREATE OR REPLACE FUNCTION calcular_volumen_visitas(idMuseo NUMERIC(1,0))
 RETURNS NUMERIC(8) AS
 $$
@@ -1096,6 +1133,8 @@ BEGIN
 END;
 $$
 LANGUAGE plpgsql;
+
+--Función para calcular el promedio de tiempo de trabajo de los empleados en el museo
 
 CREATE OR REPLACE FUNCTION calcular_promedio_empleados(idMuseo NUMERIC(1))
 RETURNS NUMERIC(1) AS
@@ -1120,6 +1159,8 @@ END;
 $$
 LANGUAGE plpgsql;
 
+--Función para calcular el ranking de todos los museos
+
 CREATE OR REPLACE FUNCTION calcular_ranking_mundial()
 RETURNS TABLE(
 	museo varchar,
@@ -1136,6 +1177,8 @@ BEGIN
 END;
 $$
 LANGUAGE plpgsql;
+
+--Función para calcular el ranking de los museos de un país
 
 CREATE OR REPLACE FUNCTION calcular_ranking_nacional(idPais numeric(4,0))
 RETURNS TABLE(
@@ -1158,6 +1201,8 @@ END;
 $$
 LANGUAGE plpgsql;
 
+--Trigger para controlar sala_exp
+
 CREATE OR REPLACE FUNCTION VALIDAR_SALA_EXPOSICION()
 RETURNS TRIGGER AS
 $$
@@ -1178,12 +1223,16 @@ BEFORE INSERT OR UPDATE ON sala_exp
 for each row
 EXECUTE FUNCTION VALIDAR_SALA_EXPOSICION();
 
+--Vista para el reporte de artistas
+
 CREATE OR REPLACE VIEW vista_obras_formulario_artista AS
 SELECT o.id AS id_obra, o.nombre AS obra, o.tipo, 
     o.descrip_mov_art_est AS descripcion,
     m.nombre AS museo, ao.id_artista
 FROM obras o, art_ob ao, historico_obras_mov h, museos m
 WHERE ao.id_obra = o.id AND o.id = h.id_obra AND h.id_museo1 = m.id;
+
+--Función para agregar eventos o exposiciones
 
 CREATE OR REPLACE FUNCTION planificar_eventos_exposiciones(idMuseo NUMERIC(4,0),fecha_inicio_evento DATE, fecha_fin_evento DATE, nombre_evento_exp VARCHAR(20), tipo VARCHAR(10), descripcion VARCHAR(100), costo_dolares NUMERIC(4,2),institucion_educacional VARCHAR(30))
 RETURNS TEXT AS 
@@ -1239,6 +1288,7 @@ END;
 $$
 LANGUAGE plpgsql;
 
+--Función para calcular el ingreso por un evento en especifico
 
 CREATE OR REPLACE FUNCTION calcular_cantidad_ganada(idEvento NUMERIC(4,0))
 RETURNS NUMERIC(4,2) AS
@@ -1306,6 +1356,7 @@ END;
 $$
 LANGUAGE plpgsql;
 
+--Función para ingresar actualizar el historico de empleados
 
 CREATE OR REPLACE PROCEDURE actualizar_historico_empleado(idMuseo NUMERIC (1,0), idEstructura_org NUMERIC(4,0), idEmpleado NUMERIC(4,0), cargo_nuevo VARCHAR, fecha_partida DATE)
 LANGUAGE PLPGSQL

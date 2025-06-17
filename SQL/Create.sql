@@ -860,24 +860,6 @@ EXECUTE FUNCTION validar_fechas_eventos();
 CREATE OR REPLACE FUNCTION verificar_fechas_tipo_tickets()
 RETURNS TRIGGER AS
 $$
-BEGIN
-	IF NEW.fecha_inicio>NEW.fecha_fin THEN
-		RAISE EXCEPTION 'ERROR: La fecha de inicio de un tipo de ticket debe ser anterior a la fecha final';
-	END IF;
-	RETURN NEW;
-END;
-$$
-LANGUAGE plpgsql;
-
-CREATE OR REPLACE TRIGGER validar_fechas_tipo_tickets
-BEFORE INSERT OR UPDATE ON tipo_tickets
-for each row
-EXECUTE FUNCTION verificar_fechas_tipo_tickets();
-
-
-CREATE OR REPLACE FUNCTION verificar_fechas_tipo_tickets()
-RETURNS TRIGGER AS
-$$
 DECLARE
     fecha_vigente DATE;
     fecha_antiguo_ticket DATE;
