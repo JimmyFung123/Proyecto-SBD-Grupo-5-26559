@@ -115,7 +115,7 @@ async function registrarArtista() {
         campos.apodo = null;
     }
 
-    if (apodo === "" && p_nombre !== "" && p_apellido !== "") {
+    if (apodo === "" && p_nombre === "" && p_apellido === "") {
         alert("Debe ingresar al menos un nombre, apellido o apodo.");
         return;
     }
