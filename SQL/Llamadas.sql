@@ -51,3 +51,18 @@ SELECT * from planificar_eventos_exposiciones(
 null::NUMERIC(4,2), --costo dolares del evento
 null::VARCHAR(30) --institucion educacional del evento
 );
+
+--Funcion para terminar eventos
+SELECT evento_terminado(5,200);
+
+--Funcion para calcular el ingreso de un evento en concreto
+SELECT calcular_cantidad_ganada(1);
+
+--Funcion para actualizar historicos de empleados
+CALL actualizar_historico_empleado(2,57,2,'DIRECTOR','17-06-2025');
+CALL actualizar_historico_empleado(2,59,3,'CURADOR',CURRENT_DATE);
+CALL actualizar_historico_empleado(5,1,9,'CURADOR',CURRENT_DATE);
+CALL actualizar_historico_empleado(7,70,24,'RESTAURADOR','18-06-2025');
+
+--Insert de tickets (cambiar la hora a una que no pertenezca al museo, el precio o el tipo a alguno no registrado en tipo_tickets caeran en el trigger)
+INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'04-06-2025 12:00:00', 7.00,'ADULTO');
