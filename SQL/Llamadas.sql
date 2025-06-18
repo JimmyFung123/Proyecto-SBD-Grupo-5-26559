@@ -66,3 +66,7 @@ CALL actualizar_historico_empleado(7,70,24,'RESTAURADOR','18-06-2025');
 
 --Insert de tickets (cambiar la hora a una que no pertenezca al museo, el precio o el tipo a alguno no registrado en tipo_tickets caeran en el trigger)
 INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'04-06-2025 12:00:00', 7.00,'ADULTO');
+
+--insert para mostrar el historial de movilidad 
+INSERT INTO HISTORICO_OBRAS_MOV (id_obra,fecha_adquisicion, tipo_llegada,destacadas, id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fis,id_sala_expo,fecha_fin ,valor_monetario,orden_recorrido)
+VALUES (2,'06-10-2025','DONADA','NO',4,1,16,16,1,53,26,null,null,NULL);
