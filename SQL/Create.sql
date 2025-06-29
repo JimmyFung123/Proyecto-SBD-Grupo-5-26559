@@ -1355,4 +1355,24 @@ BEGIN
 	END IF;
 	INSERT INTO historico_empleado (id_museo, id_estructura_org, id_empleado, fecha_inicio, cargo, fecha_fin) VALUES (idMuseo, idEstructura_org, idEmpleado, fecha_partida, cargo_nuevo, NULL);
 END;
+$$;
+
+CREATE OR REPLACE PROCEDURE ASIGNAR_TURNO (idMuseo NUMERIC(4,0),id_empleado_mant_vig NUMERIC (4,0), id_estructura_fisica_nueva NUMERIC (5,0), turnoNuevo VARCHAR (10), mes_anio_nuevo DATE)
+LANGUAGE PLPGSQL AS
+$$
+DECLARE 
+tipo_estructura VARCHAR(8);
+mes_anio_actual DATE;
+BEGIN
+	SELECT tipo INTO tipo_estructura FROM ESTRUCTURA_FISICA where id_museo=idMuseo AND id=id_estructura_fisica_nueva;
+	IF tipo_estructura<>'AREA' THEN
+		RAISE EXCEPTION 'La estructura provista debe ser un Area';
+	END IF;
+	SELECT mes_anio INTO mes_anio_actual FROM ASIGNACION_MENSUAL 
+	WHERE id_museo=idMuseo AND id_estructura_fisica=id_estructura_fisica_nueva AND id_empleado=id_empleado_mant_vig AND turno=turnoNuevo AND EXTRACT (MONTH FROM mes_anio)=EXTRACT(MONTH FROM mes_anio_nuevo) AND EXTRACT (YEAR FROM mes_anio)=EXTRACT(YEAR FROM mes_anio_nuevo);
+	IF mes_anio_actual IS NOT NULL THEN
+		RAISE EXCEPTION 'Esta asignacion ya esta hecha para este mes, por favor realice otra asignacion o cambie la fecha';
+	END IF;
+	INSERT INTO ASIGNACION_MENSUAL(mes_anio,id_museo,id_empleado,id_estructura_fisica,turno) VALUES (mes_anio_nuevo,idMuseo,id_empleado_mant_vig,id_estructura_fisica_nueva,turnoNuevo);
+END;
 $$

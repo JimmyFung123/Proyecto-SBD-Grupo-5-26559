@@ -70,3 +70,8 @@ INSERT INTO tickets (id_museo,fecha_hora_emision,monto_dolares,tipo) VALUES (2,'
 --insert para mostrar el historial de movilidad 
 INSERT INTO HISTORICO_OBRAS_MOV (id_obra,fecha_adquisicion, tipo_llegada,destacadas, id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fis,id_sala_expo,fecha_fin ,valor_monetario,orden_recorrido)
 VALUES (2,'06-10-2025','DONADA','NO',4,1,16,16,1,53,26,null,null,NULL);
+
+--funcion para asignar turnos a los empleados de mantenimiento y vigilancia
+CALL ASIGNAR_TURNO (1,5,56,'MATUTINO','02-06-2025'); --este deberia dar error porque ya existe una asignacion para ese mes
+CALL ASIGNAR_TURNO (1,5,56,'MATUTINO','02-08-2025'); --este deberia funcionar
+CALL ASIGNAR_TURNO (1,5,48,'MATUTINO','02-09-2025'); --este deberia dar error porque la estructura no es un area
