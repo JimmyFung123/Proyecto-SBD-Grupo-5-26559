@@ -1376,3 +1376,65 @@ BEGIN
 	INSERT INTO ASIGNACION_MENSUAL(mes_anio,id_museo,id_empleado,id_estructura_fisica,turno) VALUES (mes_anio_nuevo,idMuseo,id_empleado_mant_vig,id_estructura_fisica_nueva,turnoNuevo);
 END;
 $$
+
+CREATE OR REPLACE PROCEDURE public.movimientosobra(IN tipooperacion character varying, IN idobra numeric, IN fechaadquisicionnueva date, IN tipollegar character varying, IN destacada character varying, IN idemppro numeric, IN idmuseo1 numeric, IN idestructuraorg numeric, IN idcoleccion numeric, IN idmuseo2 numeric, IN idestructurafisica numeric, IN idsalaexp numeric, IN fechafinnueva date, IN ordenrecorrido numeric, IN valormonetario numeric)
+LANGUAGE plpgsql
+AS 
+$$
+DECLARE 
+   obra NUMERIC;
+   fechasLlegadasViejas DATE;
+   fechaFinVieja DATE;
+   obraCatalogo NUMERIC;
+BEGIN 
+   select id into obra from obras where id = idObra;
+   IF obra is null THEN
+        RAISE EXCEPTION 'ERROR: la obra no esta registrada';
+   END IF;
+   IF UPPER(tipoOperacion) = 'INSERT' THEN
+        select fecha_adquisicion,fecha_fin into fechasLlegadasViejas, fechaFinVieja from historico_obras_mov where id_obra = idObra order by fecha_fin desc limit 1;
+        IF fechasLlegadasViejas IS NOT NULL AND fechaFinVieja IS NULL THEN 
+            RAISE EXCEPTION 'ERROR: el historico actual de la obra aun no ha sido cerrado';
+        END IF;
+        
+		select fecha_adquisicion into fechasLlegadasViejas from historico_obras_mov where id_obra = idObra order by fecha_adquisicion asc;
+        IF (fechasLlegadasViejas IS NOT NULL AND fechaAdquisicionNueva <= fechasLlegadasViejas) THEN 
+            RAISE EXCEPTION 'ERROR: la fecha adqusicion nueva del historico es previo a las fechas de antiguos historicos';
+        END IF;
+
+		select fecha_fin into fechaFinVieja from historico_obras_mov where id_obra = idObra;
+		IF fechaFinVieja IS NOT NULL AND fechaAdquisicionNueva <= fechaFinVieja THEN 
+            RAISE EXCEPTION 'ERROR: la fecha adqusicion nueva del historico es previo o coincide con la fecha fin del historico antiguo reciente';
+		END IF;
+
+		IF fechaFinNueva IS NOT NULL AND fechaAdquisicionNueva >= fechaFinNueva THEN
+            RAISE EXCEPTION 'ERROR: la fecha adqusicion nueva del historico coincide o es mayor a la fecha fin nueva del historico';
+		END IF;
+
+		IF destacada = 'SI' AND ordenrecorrido IS NULL THEN
+            RAISE EXCEPTION 'ERROR: si la obra es destacada, se le debe de asignar un orden de recorrido';
+		END IF;
+
+		INSERT INTO historico_obras_mov(id_obra,fecha_adquisicion, tipo_llegada,destacadas, id_emp_pro,id_museo1,id_estructura_org,id_coleccion,id_museo2,id_estructura_fis,id_sala_expo,fecha_fin ,valor_monetario,orden_recorrido)VALUES(idObra,fechaAdquisicionNueva,tipoLlegar,destacada,idEmpPro,idmuseo1,idEstructuraOrg,idColeccion,idmuseo2,idEstructuraFisica,idSalaExp,fechaFinNueva,valorMonetario,ordenRecorrido);
+   END IF;
+
+   IF UPPER(tipoOperacion) = 'UPDATE' THEN
+        select fecha_adquisicion,fecha_fin into fechasLlegadasViejas, fechaFinVieja from historico_obras_mov where id_obra = idObra order by fecha_fin desc limit 1;  
+		IF fechasLlegadasViejas IS NOT NULL AND fechaFinVieja IS NOT NULL THEN
+            RAISE EXCEPTION 'ERROR: el historico reciente esta cerrado, intente registrar un nuevo historico';
+		END IF;
+		
+		select fecha_adquisicion into fechasLlegadasViejas from historico_obras_mov where id_obra = idObra order by fecha_adquisicion asc;
+		IF fechaFinNueva <= fechasLlegadasViejas THEN
+            RAISE EXCEPTION 'ERROR: la fecha fin nueva es anterior a las fechas llegadas anteriores o igual a la mas reciente';
+		END IF;
+
+		select fecha_fin into fechaFinVieja from historico_obras_mov where id_obra = idObra order by fecha_adquisicion asc;
+		IF fechaFinNueva <= fechaFinVieja THEN 
+            RAISE EXCEPTION 'ERROR: la fecha fin nueva coincide o es antes con la fecha salida antigua mas reciente';
+		END IF; 
+
+		select idcatmuseo into obraCatalogo from historico_obras_mov where id_obra = idObra limit 1;
+		UPDATE historico_obras_mov set fecha_fin = fechaFinNueva where id_obra = idObra and idcatmuseo = obraCatalogo;
+   END IF;
+END;
