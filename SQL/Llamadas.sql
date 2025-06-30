@@ -75,3 +75,5 @@ VALUES (2,'06-10-2025','DONADA','NO',4,1,16,16,1,53,26,null,null,NULL);
 CALL ASIGNAR_TURNO (1,5,56,'MATUTINO','02-06-2025'); --este deberia dar error porque ya existe una asignacion para ese mes
 CALL ASIGNAR_TURNO (1,5,56,'MATUTINO','02-08-2025'); --este deberia funcionar
 CALL ASIGNAR_TURNO (1,5,48,'MATUTINO','02-09-2025'); --este deberia dar error porque la estructura no es un area
+
+CALL generar_ticket (1, 'ADULTO', 35); --debería generar 35 tickets de tipo adulto en el museo nacional de bellas artes

@@ -1438,3 +1438,27 @@ BEGIN
 		UPDATE historico_obras_mov set fecha_fin = fechaFinNueva where id_obra = idObra and idcatmuseo = obraCatalogo;
    END IF;
 END;
+
+
+CREATE OR REPLACE PROCEDURE generar_ticket(idMuseo NUMERIC(1,0), tipoTicket VARCHAR(20), cantidad NUMERIC(4,0))
+LANGUAGE PLPGSQL
+AS
+$$
+DECLARE
+	costo NUMERIC(8,2);
+	x NUMERIC (4,0) :=1;
+BEGIN
+	SELECT precio_dolares INTO costo FROM  tipo_tickets
+	WHERE id_museo = idMuseo AND tipo = UPPER(tipoTicket) AND fecha_fin IS NULL;	
+	IF NOT FOUND THEN
+  		RAISE EXCEPTION 'No se encontró precio para el tipo de ticket % en el museo %', tipoTicket, idMuseo;
+	END IF;
+	LOOP
+		INSERT INTO tickets (id_museo, tipo, costo, fecha_emision) VALUES (idMuseo, UPPER(tipoTicket), costo, CURRENT_TIMESTAMP);
+		x := x + 1;
+		IF x > cantidad THEN
+			EXIT;
+		END IF;
+	END LOOP;
+END;
+$$
