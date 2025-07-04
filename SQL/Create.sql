@@ -579,52 +579,88 @@ before INSERT or UPDATE on estructura_org
 for each row
 EXECUTE FUNCTION verificar_jerarquia_estructura_organizacional();
 
---funcion de calculo de ingresos por TICKETS en cualquier momento
-CREATE OR REPLACE FUNCTION calcular_ingresos_tickets(idMuseo NUMERIC(1,0), fecha_partida DATE)
-RETURNS NUMERIC (10,2) AS
+--funcion de calculo de ingresos por TICKETS ANUALES
+CREATE OR REPLACE FUNCTION calcular_ingresos_tickets_anuales(idMuseo NUMERIC(1,0))
+RETURNS TABLE(
+	nombre_museo VARCHAR(50),
+	ingresos_anuales NUMERIC(10,2)
+) AS
 $$
-DECLARE
-ingreso_tickets NUMERIC (10,2);
 BEGIN
-	if CURRENT_DATE<fecha_partida THEN
-	RAISE EXCEPTION 'ERROR: La fecha de inicio debe ser antes que la fecha actual'; 
-	END IF;
-	SELECT COALESCE(SUM(monto_dolares),0) INTO ingreso_tickets FROM tickets WHERE id_museo=idMuseo AND fecha_hora_emision>=fecha_partida;
-	RETURN ingreso_tickets;
+	RETURN QUERY SELECT m.nombre nombre_museo, COALESCE(SUM(t.monto_dolares),0) ingresos_anuales FROM museos m, tickets t WHERE t.id_museo=idMuseo AND m.id=t.id_museo AND t.fecha_hora_emision >= (CURRENT_DATE - INTERVAL '1 year') GROUP BY m.id, m.nombre;
 END;
 $$
 LANGUAGE plpgsql;
 
---funcion de calculo de ingresos por EVENTOS en cualquier momento
-CREATE OR REPLACE FUNCTION calcular_ingresos_eventos(idMuseo NUMERIC(1,0), fecha_partida DATE)
-RETURNS NUMERIC (10,2) AS
+CREATE OR REPLACE FUNCTION calcular_ingresos_tickets_semestrales(idMuseo NUMERIC(1,0))
+RETURNS TABLE(
+	nombre_museo VARCHAR(50),
+	ingresos_semestrales NUMERIC(10,2)
+) AS
 $$
-DECLARE
-ingreso_eventos NUMERIC (10,2);
 BEGIN
-	if CURRENT_DATE<fecha_partida THEN
-	RAISE EXCEPTION 'ERROR: La fecha de inicio debe ser antes que la fecha actual'; 
-	END IF;
-	SELECT COALESCE(SUM(costo_dolares * cantidad_visitantes),0) INTO ingreso_eventos FROM eventos WHERE id_museo=idMuseo AND cantidad_visitantes IS NOT NULL AND CURRENT_DATE>fecha_fin AND fecha_fin>=fecha_partida ;
-	RETURN ingreso_eventos;
+	RETURN QUERY SELECT m.nombre nombre_museo, COALESCE(SUM(t.monto_dolares),0) ingresos_semestrales FROM museos m, tickets t WHERE t.id_museo=idMuseo AND m.id=t.id_museo AND t.fecha_hora_emision >= (CURRENT_DATE - INTERVAL '6 months') GROUP BY m.id, m.nombre;
+END;
+$$
+LANGUAGE plpgsql;
+
+--funcion de calculo de ingresos por TICKETS TOTALES
+CREATE OR REPLACE FUNCTION calcular_ingresos_tickets_totales(idMuseo NUMERIC(1,0))
+RETURNS TABLE(
+	nombre_museo VARCHAR(50),
+	ingresos_tickets NUMERIC(10,2)
+) AS
+$$
+BEGIN
+	RETURN QUERY SELECT m.nombre nombre_museo, COALESCE(SUM(t.monto_dolares),0) ingresos_tickets FROM museos m, tickets t WHERE m.id=idMuseo AND m.id=t.id_museo  GROUP BY m.id, m.nombre;
+END;
+$$
+LANGUAGE plpgsql;
+
+--funcion de calculo de ingresos totales por EVENTOS 
+CREATE OR REPLACE FUNCTION calcular_ingresos_eventos_totales(idMuseo NUMERIC(1,0))
+RETURNS TABLE(
+	nombre_museo VARCHAR(50),
+	ingresos_eventos NUMERIC(10,2)
+) AS
+$$
+BEGIN
+	RETURN QUERY SELECT m.nombre nombre_museo, COALESCE(SUM(e.costo_dolares * e.cantidad_visitantes),0) ingresos_eventos FROM museos m, eventos e WHERE m.id=idMuseo AND e.cantidad_visitantes IS NOT NULL AND e.fecha_fin IS NOT NULL AND m.id=e.id_museo  GROUP BY m.id, m.nombre;
 END;
 $$
 LANGUAGE plpgsql;
 
 --funcion de calculo de ingresos por TOTALES en cualquier momento
-CREATE OR REPLACE FUNCTION calcular_ingresos_totales(idMuseo NUMERIC(1,0), fecha_partida DATE)
-RETURNS NUMERIC(10,2) AS
+CREATE OR REPLACE FUNCTION calcular_ingresos_totales_anuales(idMuseo NUMERIC(1,0))
+RETURNS TABLE(
+	nombre_museo VARCHAR(50),
+	ingresos_totales NUMERIC(10,2)
+) AS
 $$
 DECLARE
 ingreso_tickets NUMERIC(10,2);
 ingreso_eventos NUMERIC(10,2);
 BEGIN
-	IF CURRENT_DATE<fecha_partida THEN
-	RAISE EXCEPTION 'ERROR: la fecha de partida debe ser menor que la fecha actual';
-	END IF;
-	SELECT COALESCE(SUM(monto_dolares),0) INTO ingreso_tickets FROM tickets WHERE id_museo=idMuseo AND fecha_hora_emision>=fecha_partida;
-	SELECT COALESCE(SUM(costo_dolares * cantidad_visitantes),0) INTO ingreso_eventos FROM eventos WHERE id_museo=idMuseo AND cantidad_visitantes IS NOT NULL AND CURRENT_DATE>fecha_fin AND fecha_fin>=fecha_partida ;
-	RETURN ingreso_tickets+ingreso_eventos;
+	SELECT COALESCE(SUM(t.monto_dolares),0) INTO ingreso_tickets FROM museos m, tickets t WHERE t.id_museo=idMuseo AND m.id=t.id_museo AND t.fecha_hora_emision >= (CURRENT_DATE - INTERVAL '1 year');
+	SELECT COALESCE(SUM(costo_dolares * cantidad_visitantes),0) INTO ingreso_eventos FROM eventos WHERE id_museo=idMuseo AND cantidad_visitantes IS NOT NULL AND fecha_fin >= (CURRENT_DATE - INTERVAL '1 year');
+	RETURN QUERY SELECT m.nombre nombre_museo, (COALESCE(ingreso_tickets,0) + COALESCE(ingreso_eventos,0)) ingresos_totales FROM museos m WHERE m.id=idMuseo;
+END;
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION calcular_ingresos_totales_semestrales(idMuseo NUMERIC(1,0))
+RETURNS TABLE(
+	nombre_museo VARCHAR(50),
+	ingresos_totales NUMERIC(10,2)
+) AS
+$$
+DECLARE
+ingreso_tickets NUMERIC(10,2);
+ingreso_eventos NUMERIC(10,2);
+BEGIN
+	SELECT COALESCE(SUM(t.monto_dolares),0) INTO ingreso_tickets FROM museos m, tickets t WHERE t.id_museo=idMuseo AND m.id=t.id_museo AND t.fecha_hora_emision >= (CURRENT_DATE - INTERVAL '6 months');
+	SELECT COALESCE(SUM(costo_dolares * cantidad_visitantes),0) INTO ingreso_eventos FROM eventos WHERE id_museo=idMuseo AND cantidad_visitantes IS NOT NULL AND fecha_fin >= (CURRENT_DATE - INTERVAL '6 months');
+	RETURN QUERY SELECT m.nombre nombre_museo, (COALESCE(ingreso_tickets,0) + COALESCE(ingreso_eventos,0)) ingresos_totales FROM museos m WHERE m.id=idMuseo;
 END;
 $$
 LANGUAGE plpgsql;
@@ -1375,7 +1411,7 @@ BEGIN
 	END IF;
 	INSERT INTO ASIGNACION_MENSUAL(mes_anio,id_museo,id_empleado,id_estructura_fisica,turno) VALUES (mes_anio_nuevo,idMuseo,id_empleado_mant_vig,id_estructura_fisica_nueva,turnoNuevo);
 END;
-$$
+$$;
 
 CREATE OR REPLACE PROCEDURE public.movimientosobra(IN tipooperacion character varying, IN idobra numeric, IN fechaadquisicionnueva date, IN tipollegar character varying, IN destacada character varying, IN idemppro numeric, IN idmuseo1 numeric, IN idestructuraorg numeric, IN idcoleccion numeric, IN idmuseo2 numeric, IN idestructurafisica numeric, IN idsalaexp numeric, IN fechafinnueva date, IN ordenrecorrido numeric, IN valormonetario numeric)
 LANGUAGE plpgsql
@@ -1438,6 +1474,7 @@ BEGIN
 		UPDATE historico_obras_mov set fecha_fin = fechaFinNueva where id_obra = idObra and idcatmuseo = obraCatalogo;
    END IF;
 END;
+$$;
 
 
 CREATE OR REPLACE PROCEDURE generar_ticket(idMuseo NUMERIC(1,0), tipoTicket VARCHAR(20), cantidad NUMERIC(4,0))

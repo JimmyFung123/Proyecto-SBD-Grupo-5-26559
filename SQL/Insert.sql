@@ -914,7 +914,7 @@ INSERT INTO historico_empleado(id_museo,id_estructura_org,id_empleado,fecha_inic
 
 --tipo-ticket
 --MUSEO DE ARTE MODERNO DE BUENOS AIRES (el de bellas artes es gratuito)
-INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'01-04-2025',NULL,7.00,'ADULTO');
+INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'01-04-2023',NULL,7.00,'ADULTO');
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'02-04-2025',NULL,3.00,'INFANTE');
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'03-04-2025',NULL,3.00,'ESTUDIANTE');
 INSERT INTO tipo_tickets (id_museo,fecha_inicio, fecha_fin, precio_dolares, tipo) VALUES (2,'04-04-2025',NULL,3.00,'TERCERA EDAD');
