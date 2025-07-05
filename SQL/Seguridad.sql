@@ -95,3 +95,11 @@ GRANT EXECUTE ON FUNCTION BUSCAR_OBRAS_POR_MUSEO(idMuseo NUMERIC(1,0)) TO CURADO
 CREATE USER CURADOR1 WITH PASSWORD "curador1";
 GRANT CURADOR TO CURADOR1;
 
+
+
+--Empleado mant_vig
+CREATE ROLE empleados_mant_vig;
+GRANT CONNECT ON DATABASE "ProyectoBD" TO empleados_mant_vig;
+GRANT SELECT ON EMPLEADO_MANT_VIG, ASIGNACION_MENSUAL, estructura_fisica, museos TO empleados_mant_vig;
+CREATE USER emp_mant_vig1 WITH PASSWORD 'emp_mant_vig1';
+GRANT empleados_mant_vig TO emp_mant_vig1;
