@@ -631,7 +631,7 @@ $$
 LANGUAGE plpgsql;
 
 --funcion de calculo de ingresos por TOTALES en cualquier momento
-CREATE OR REPLACE FUNCTION calcular_ingresos_totales_anuales(idMuseo NUMERIC(1,0))
+CREATE OR REPLACE FUNCTION calcular_ingresos_totales_anuales(idMuseo NUMERIC(1,0), anio NUMERIC(4,0))
 RETURNS TABLE(
 	nombre_museo VARCHAR(50),
 	ingresos_totales NUMERIC(10,2)
@@ -641,8 +641,8 @@ DECLARE
 ingreso_tickets NUMERIC(10,2);
 ingreso_eventos NUMERIC(10,2);
 BEGIN
-	SELECT COALESCE(SUM(t.monto_dolares),0) INTO ingreso_tickets FROM museos m, tickets t WHERE t.id_museo=idMuseo AND m.id=t.id_museo AND t.fecha_hora_emision >= (CURRENT_DATE - INTERVAL '1 year');
-	SELECT COALESCE(SUM(costo_dolares * cantidad_visitantes),0) INTO ingreso_eventos FROM eventos WHERE id_museo=idMuseo AND cantidad_visitantes IS NOT NULL AND fecha_fin >= (CURRENT_DATE - INTERVAL '1 year');
+	SELECT COALESCE(SUM(t.monto_dolares),0) INTO ingreso_tickets FROM museos m, tickets t WHERE t.id_museo=idMuseo AND m.id=t.id_museo AND EXTRACT (YEAR FROM t.fecha_hora_emision) = anio;
+	SELECT COALESCE(SUM(costo_dolares * cantidad_visitantes),0) INTO ingreso_eventos FROM eventos WHERE id_museo=idMuseo AND cantidad_visitantes IS NOT NULL AND EXTRACT (YEAR FROM fecha_fin) = anio;
 	RETURN QUERY SELECT m.nombre nombre_museo, (COALESCE(ingreso_tickets,0) + COALESCE(ingreso_eventos,0)) ingresos_totales FROM museos m WHERE m.id=idMuseo;
 END;
 $$
