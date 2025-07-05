@@ -83,7 +83,7 @@ CALL generar_ticket (1, 'ADULTO', 35); --debería generar 35 tickets de tipo adu
 
 
 --funcion para calcular los ingresos TOTALES anuales 
-SELECT * FROM calcular_ingresos_totales_anuales(5,2024); --no hay otros tickets registrados que no sean de este año, sin embargo probe registrando un tipoticket de hace años para probar y funciona, pero solo para este museo
+SELECT * FROM calcular_ingresos_totales_anuales(5,2025); --no hay otros tickets registrados que no sean de este año, sin embargo probe registrando un tipoticket de hace años para probar y funciona, pero solo para este museo
 
 --funcion para calcular los ingresos TOTALES semestrales
 select * from calcular_ingresos_totales_semestrales(5);--se puede probar ingresando un nuevo evento de hace mas de 6 meses, este deberia notarse en el anual pero no en el 
