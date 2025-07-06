@@ -24,7 +24,7 @@ GRANT EXECUTE ON FUNCTION calcular_ingresos_tickets_anuales(NUMERIC(1,0)) TO DIR
 GRANT EXECUTE ON FUNCTION calcular_ingresos_tickets_semestrales(NUMERIC(1,0)) TO DIRECTOR;
 GRANT EXECUTE ON FUNCTION calcular_ingresos_tickets_totales(NUMERIC(1,0)) TO DIRECTOR;
 GRANT EXECUTE ON FUNCTION calcular_ingresos_eventos_totales(NUMERIC(1,0)) TO DIRECTOR;
-GRANT EXECUTE ON FUNCTION calcular_ingresos_totales_anuales(NUMERIC(1,0)) TO DIRECTOR;
+GRANT EXECUTE ON FUNCTION calcular_ingresos_totales_anuales(NUMERIC(1,0), NUMERIC(4,0)) TO DIRECTOR;
 GRANT EXECUTE ON FUNCTION calcular_ingresos_totales_semestrales(NUMERIC(1,0)) TO DIRECTOR;
 GRANT EXECUTE ON FUNCTION calculo_de_tiempo_de_trabajo(NUMERIC(4,0)) TO DIRECTOR;
 GRANT EXECUTE ON FUNCTION calcular_edad_de_empleado(NUMERIC(4,0)) TO DIRECTOR;
@@ -34,7 +34,7 @@ GRANT EXECUTE ON FUNCTION calcular_ranking_mundial() TO DIRECTOR;
 GRANT EXECUTE ON FUNCTION calcular_ranking_nacional(numeric(4,0)) TO DIRECTOR;
 GRANT EXECUTE ON FUNCTION calcular_cantidad_ganada(NUMERIC(4,0)) TO DIRECTOR;
 
-CREATE USER DIRECTOR1 WITH PASSWORD "director1";
+CREATE USER DIRECTOR1 WITH PASSWORD 'director1';
 GRANT DIRECTOR TO DIRECTOR1;
 
 --RESTAURADOR
@@ -56,13 +56,14 @@ GRANT SELECT ON colecciones TO RESTAURADOR;
 GRANT SELECT ON COL_SAL TO RESTAURADOR;
 GRANT SELECT ON programa_mantenimiento TO RESTAURADOR;
 GRANT SELECT,UPDATE ON ACT_MANTENIMIENTO TO RESTAURADOR;
+GRANT SELECT ON vista_obras_formulario_artista TO RESTAURADOR;
 GRANT EXECUTE ON FUNCTION BUSCAR_OBRAS_POR_MUSEO(NUMERIC(1,0)) TO RESTAURADOR;
 GRANT EXECUTE ON FUNCTION BUSCAR_OBRAS_POR_ARTISTA(numeric(4,0)) TO RESTAURADOR;
 GRANT EXECUTE ON FUNCTION BUSCAR_OBRAS_POR_EMPLEADO(NUMERIC(4,0)) TO RESTAURADOR;
 GRANT EXECUTE ON FUNCTION BUSCAR_OBRAS_POR_COLECCION(NUMERIC(3,0), NUMERIC(1,0), NUMERIC(3,0)) TO RESTAURADOR;
 GRANT EXECUTE ON FUNCTION buscar_por_zona (NUMERIC(4,0),NUMERIC(4,0)) TO RESTAURADOR;
 
-CREATE USER RESTAURADOR1 WITH PASSWORD "restaurador1";
+CREATE USER RESTAURADOR1 WITH PASSWORD 'restaurador1';
 GRANT RESTAURADOR TO RESTAURADOR1;
 
 --CURADOR
@@ -75,24 +76,25 @@ GRANT SELECT,UPDATE,DELETE,INSERT ON OBRAS TO CURADOR;
 GRANT USAGE ON SEQUENCE id_artistas_secuencia TO CURADOR;
 GRANT SELECT,UPDATE,INSERT ON ARTISTAS TO CURADOR;
 GRANT SELECT,UPDATE,DELETE,INSERT ON ART_OB TO CURADOR;
-GRANT USAGE ON SEQUENCE ON id_lugar_geografico_secuencia TO CURADOR
+GRANT USAGE ON SEQUENCE id_lugar_geografico_secuencia TO CURADOR;
 GRANT SELECT,UPDATE,INSERT ON lugar_geografico TO CURADOR;
 GRANT SELECT ON EMPLEADO_PROFESIONAL TO CURADOR;
-GRANT SELECT ON COLECCION TO CURADOR;
+GRANT SELECT ON COLECCIONES TO CURADOR;
 GRANT SELECT ON SALA_EXP TO CURADOR;
 GRANT USAGE ON SEQUENCE id_programa_mantenimiento_secuencia TO CURADOR;
 GRANT SELECT,INSERT,UPDATE ON programa_mantenimiento TO CURADOR;
 GRANT USAGE ON SEQUENCE id_act_mantenimiento_secuencia TO CURADOR;
 GRANT SELECT,INSERT,UPDATE,DELETE ON ACT_MANTENIMIENTO TO CURADOR;
 GRANT SELECT ON estructura_fisica TO CURADOR;
-GRANT EXECUTE ON FUNCTION public.movimientosobra (IN tipooperacion character varying, IN idobra numeric, IN fechaadquisicionnueva date, IN tipollegar character varying, IN destacada character varying, IN idemppro numeric, IN idmuseo1 numeric, IN idestructuraorg numeric, IN idcoleccion numeric, IN idmuseo2 numeric, IN idestructurafisica numeric, IN idsalaexp numeric, IN fechafinnueva date, IN ordenrecorrido numeric, IN valormonetario numeric) TO CURADOR;
+GRANT SELECT ON vista_obras_formulario_artista TO CURADOR;
+GRANT EXECUTE ON PROCEDURE public.movimientosobra (IN tipooperacion character varying, IN idobra numeric, IN fechaadquisicionnueva date, IN tipollegar character varying, IN destacada character varying, IN idemppro numeric, IN idmuseo1 numeric, IN idestructuraorg numeric, IN idcoleccion numeric, IN idmuseo2 numeric, IN idestructurafisica numeric, IN idsalaexp numeric, IN fechafinnueva date, IN ordenrecorrido numeric, IN valormonetario numeric) TO CURADOR;
 GRANT EXECUTE ON FUNCTION buscar_por_zona (idMuseo NUMERIC(4,0),idZona NUMERIC(4,0)) TO CURADOR;
 GRANT EXECUTE ON FUNCTION BUSCAR_OBRAS_POR_COLECCION(idColeccion NUMERIC(3,0), idMuseo NUMERIC(1,0), id_estruct_org NUMERIC(3,0)) TO CURADOR;
 GRANT EXECUTE ON FUNCTION BUSCAR_OBRAS_POR_EMPLEADO(idEmpleado NUMERIC(4,0)) TO CURADOR;
 GRANT EXECUTE ON FUNCTION BUSCAR_OBRAS_POR_ARTISTA(idArtista numeric(4,0)) TO CURADOR;
 GRANT EXECUTE ON FUNCTION BUSCAR_OBRAS_POR_MUSEO(idMuseo NUMERIC(1,0)) TO CURADOR;
 
-CREATE USER CURADOR1 WITH PASSWORD "curador1";
+CREATE USER CURADOR1 WITH PASSWORD 'curador1';
 GRANT CURADOR TO CURADOR1;
 
 
