@@ -28,7 +28,7 @@ GRANT EXECUTE ON FUNCTION calcular_ingresos_tickets_semestrales(NUMERIC(1,0)) TO
 GRANT EXECUTE ON FUNCTION calcular_ingresos_tickets_totales(NUMERIC(1,0)) TO DIRECTOR;
 GRANT EXECUTE ON FUNCTION calcular_ingresos_eventos_totales(NUMERIC(1,0)) TO DIRECTOR;
 GRANT EXECUTE ON FUNCTION calcular_ingresos_totales_anuales(NUMERIC(1,0), NUMERIC(4,0)) TO DIRECTOR;
-GRANT EXECUTE ON FUNCTION calcular_ingresos_totales_semestrales(NUMERIC(1,0)) TO DIRECTOR;
+GRANT EXECUTE ON FUNCTION calcular_ingresos_totales_semestrales(NUMERIC(1,0), NUMERIC(4,0), NUMERIC(1,0)) TO DIRECTOR;
 GRANT EXECUTE ON FUNCTION calculo_de_tiempo_de_trabajo(NUMERIC(4,0)) TO DIRECTOR;
 GRANT EXECUTE ON FUNCTION calcular_edad_de_empleado(NUMERIC(4,0)) TO DIRECTOR;
 GRANT EXECUTE ON FUNCTION calcular_volumen_visitas(NUMERIC(1,0)) TO DIRECTOR;
@@ -147,3 +147,5 @@ grant execute on function calcular_edad_de_empleado(NUMERIC(4,0)) to admin_rh;
 grant execute on function calculo_de_tiempo_de_trabajo(NUMERIC(4,0)) to admin_rh;
 GRANT EXECUTE ON PROCEDURE actualizar_historico_empleado(NUMERIC (1,0), NUMERIC(4,0), NUMERIC(4,0), VARCHAR, DATE) TO admin_rh;
 GRANT EXECUTE ON PROCEDURE ASIGNAR_TURNO (NUMERIC(4,0),NUMERIC (4,0), NUMERIC (5,0), VARCHAR (10), DATE) TO admin_rh;
+CREATE USER administrador1 WITH PASSWORD 'administrador1';
+GRANT admin_rh TO administrador1;
