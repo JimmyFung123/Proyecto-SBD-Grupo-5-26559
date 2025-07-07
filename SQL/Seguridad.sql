@@ -114,3 +114,25 @@ GRANT CONNECT ON DATABASE "ProyectoBD" TO empleados_mant_vig;
 GRANT SELECT ON EMPLEADO_MANT_VIG, ASIGNACION_MENSUAL, estructura_fisica, museos TO empleados_mant_vig;
 CREATE USER emp_mant_vig1 WITH PASSWORD 'emp_mant_vig1';
 GRANT empleados_mant_vig TO emp_mant_vig1;
+
+
+--admin rh
+create role admin_rh;
+grant connect on database "ProyectoBD" to admin_rh;
+grant select, insert, delete, update on empleado_profesional to admin_rh;
+grant select, insert, delete, update on formacion_profesional to admin_rh;
+grant select, insert, delete, update on historico_empleado to admin_rh;
+grant select on estructura_org to admin_rh;
+grant select, insert, delete, update on e_i to admin_rh;
+grant select, insert, delete, update on empleado_mant_vig to admin_rh;
+grant select, insert, delete, update on asignacion_mensual to admin_rh;
+grant select on act_mantenimiento to admin_rh;
+grant select on programa_mantenimiento to admin_rh;
+grant select on historico_obras_mov to admin_rh;
+grant select, insert, delete, update on idiomas to admin_rh;
+grant select, usage on sequence id_empleado_profesional_secuencia to admin_rh;
+grant select, usage on sequence id_formacion_profesional_secuencia to admin_rh;
+grant select, usage on sequence id_empleado_mant_vig_secuencia to admin_rh;
+grant execute on function calcular_promedio_empleados(numeric(1,0)) to admin_rh;
+grant execute on function calcular_edad_de_empleado(NUMERIC(4,0)) to admin_rh;
+grant execute on function calculo_de_tiempo_de_trabajo(NUMERIC(4,0)) to admin_rh;
