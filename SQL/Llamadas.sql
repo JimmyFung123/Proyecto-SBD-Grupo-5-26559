@@ -76,7 +76,7 @@ CALL ASIGNAR_TURNO (1,5,56,'MATUTINO','02-06-2025'); --este deberia dar error po
 CALL ASIGNAR_TURNO (1,5,56,'MATUTINO','02-08-2025'); --este deberia funcionar
 CALL ASIGNAR_TURNO (1,5,48,'MATUTINO','02-09-2025'); --este deberia dar error porque la estructura no es un area
 
-CALL generar_ticket (1, 'ADULTO', 35); --debería generar 35 tickets de tipo adulto en el museo nacional de bellas artes
+CALL generar_ticket (2, 'ADULTO', 35); --debería generar 35 tickets de tipo adulto en el museo nacional de bellas artes
 
 
 --FUNCIONES TERCERA ENTREGA: MUSEOS CON ID 1 Y 6 NO INGRESAN POR TICKETS Y APARTE DE 5 6 Y 8 NO HAY MUSEOS CON EVENTOC CONCLUIDOS
@@ -86,7 +86,7 @@ CALL generar_ticket (1, 'ADULTO', 35); --debería generar 35 tickets de tipo adu
 SELECT * FROM calcular_ingresos_totales_anuales(5,2025); --no hay otros tickets registrados que no sean de este año, sin embargo probe registrando un tipoticket de hace años para probar y funciona, pero solo para este museo
 
 --funcion para calcular los ingresos TOTALES semestrales
-select * from calcular_ingresos_totales_semestrales(5);--se puede probar ingresando un nuevo evento de hace mas de 6 meses, este deberia notarse en el anual pero no en el 
+select * from calcular_ingresos_totales_semestrales(5,2025,1);--se puede probar ingresando un nuevo evento de hace mas de 6 meses, este deberia notarse en el anual pero no en el 
 
 --funcion para calcular los ingresos por eventos totales
 select * from calcular_ingresos_eventos_totales(8); --se puede probar con el museo 5,6 y 8, los demas tienen eventos no concluidos

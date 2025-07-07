@@ -648,7 +648,7 @@ END;
 $$
 LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION calcular_ingresos_totales_semestrales(idMuseo NUMERIC(1,0))
+CREATE OR REPLACE FUNCTION calcular_ingresos_totales_semestrales(idMuseo NUMERIC(1,0), anio NUMERIC(4,0), semestre NUMERIC(1,0))
 RETURNS TABLE(
 	nombre_museo VARCHAR(50),
 	ingresos_totales NUMERIC(10,2)
@@ -658,8 +658,17 @@ DECLARE
 ingreso_tickets NUMERIC(10,2);
 ingreso_eventos NUMERIC(10,2);
 BEGIN
-	SELECT COALESCE(SUM(t.monto_dolares),0) INTO ingreso_tickets FROM museos m, tickets t WHERE t.id_museo=idMuseo AND m.id=t.id_museo AND t.fecha_hora_emision >= (CURRENT_DATE - INTERVAL '6 months');
-	SELECT COALESCE(SUM(costo_dolares * cantidad_visitantes),0) INTO ingreso_eventos FROM eventos WHERE id_museo=idMuseo AND cantidad_visitantes IS NOT NULL AND fecha_fin >= (CURRENT_DATE - INTERVAL '6 months');
+	IF semestre!=1 AND semestre!=2 THEN
+		RAISE EXCEPTION 'El semestre debe estar entre 1 y 2';
+	END IF;
+	IF semestre=1 THEN
+		SELECT COALESCE(SUM(t.monto_dolares),0) INTO ingreso_tickets FROM museos m, tickets t WHERE t.id_museo=idMuseo AND m.id=t.id_museo AND EXTRACT(YEAR FROM t.fecha_hora_emision)=anio AND EXTRACT(MONTH FROM t.fecha_hora_emision)IN (1,2,3,4,5,6); 
+		SELECT COALESCE(SUM(costo_dolares * cantidad_visitantes),0) INTO ingreso_eventos FROM eventos WHERE id_museo=idMuseo AND cantidad_visitantes IS NOT NULL AND EXTRACT(YEAR FROM fecha_fin)=anio AND EXTRACT(MONTH FROM fecha_fin)IN (1,2,3,4,5,6);
+	END IF;
+	IF semestre=2 THEN
+		SELECT COALESCE(SUM(t.monto_dolares),0) INTO ingreso_tickets FROM museos m, tickets t WHERE t.id_museo=idMuseo AND m.id=t.id_museo AND EXTRACT(YEAR FROM t.fecha_hora_emision)=anio AND EXTRACT(MONTH FROM t.fecha_hora_emision)IN (7,8,9,10,11,12); 
+		SELECT COALESCE(SUM(costo_dolares * cantidad_visitantes),0) INTO ingreso_eventos FROM eventos WHERE id_museo=idMuseo AND cantidad_visitantes IS NOT NULL AND EXTRACT(YEAR FROM fecha_fin)=anio AND EXTRACT(MONTH FROM fecha_fin)IN (7,8,9,10,11,12);
+	END IF;
 	RETURN QUERY SELECT m.nombre nombre_museo, (COALESCE(ingreso_tickets,0) + COALESCE(ingreso_eventos,0)) ingresos_totales FROM museos m WHERE m.id=idMuseo;
 END;
 $$
@@ -1491,7 +1500,7 @@ BEGIN
   		RAISE EXCEPTION 'No se encontró precio para el tipo de ticket % en el museo %', tipoTicket, idMuseo;
 	END IF;
 	LOOP
-		INSERT INTO tickets (id_museo, tipo, costo, fecha_emision) VALUES (idMuseo, UPPER(tipoTicket), costo, CURRENT_TIMESTAMP);
+		INSERT INTO tickets (id_museo, tipo, monto_dolares, fecha_hora_emision) VALUES (idMuseo, UPPER(tipoTicket), costo, CURRENT_TIMESTAMP);
 		x := x + 1;
 		IF x > cantidad THEN
 			EXIT;
